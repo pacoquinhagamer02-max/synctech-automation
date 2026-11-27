@@ -894,3 +894,198 @@ body::after{display:none}
 :root .tabs button[data-aba="novo"],:root[data-tema="sol"] .tabs button[data-aba="novo"][aria-current="page"],:root .tabs button[data-aba="novo"][aria-current="page"]{background:var(--laranja);color:#fff}
 .raio button{white-space:nowrap}
 :root:not([data-tema="sol"]) .raio button[aria-pressed="true"],:root:not([data-tema="sol"]) .raio button[aria-checked="true"]{background:#FFFFFF;color:#14151A}
+
+/* ============ Estrutura do modelo (27/11/2026): Início e Rastreio da empresa, cabeçalho do motoboy, cartão de oferta ============ */
+.tabs button[data-aba]{order:0}
+.tabs button[data-aba="novo"]{width:54px;height:54px;margin-top:-2px}
+
+/* Início da empresa */
+.cab-inicio{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.chip-icone{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--asfalto2);box-shadow:var(--cartao-sombra);color:var(--laranja);flex:none}
+.chip-icone svg{width:20px;height:20px}
+.cab-inicio small{display:block;font-size:12px;color:var(--mudo)}
+.cab-inicio b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.busca{display:flex;align-items:center;gap:10px;background:var(--asfalto2);border-radius:999px;padding:0 18px;min-height:52px;box-shadow:var(--cartao-sombra);margin-bottom:14px;color:var(--mudo)}
+.busca svg{width:20px;height:20px;flex:none}
+.busca input{flex:1;border:0;background:transparent;font-size:16px;min-height:50px;outline:none;color:var(--faixa)}
+.busca input::placeholder{color:var(--placeholder)}
+.busca:focus-within{box-shadow:0 0 0 2px var(--laranja)}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.atalho{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:16px;border-radius:24px;background:var(--asfalto2);box-shadow:var(--cartao-sombra);text-align:left;overflow:hidden;transition:transform .15s}
+.atalho:active{transform:scale(.97)}
+.atalho b{font-size:18px;font-weight:800;line-height:1.15;max-width:7ch;letter-spacing:-.02em}
+.atalho-arte{position:absolute;right:-6px;bottom:-6px;width:96px;height:96px;border-radius:24px;display:grid;place-items:center;
+  background:repeating-linear-gradient(135deg,rgba(255,90,31,.10) 0 6px,rgba(255,90,31,.04) 6px 12px);color:var(--laranja)}
+.atalho-arte svg{width:52px;height:52px;opacity:.9}
+.atalho-seta{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--faixa);color:var(--asfalto2)}
+.atalho-seta.laranja{background:var(--laranja);color:#fff}
+.atalho-seta svg{width:18px;height:18px;transform:rotate(-45deg)}
+.titulo-secao{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 10px}
+.titulo-secao h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.titulo-secao .link{color:var(--mudo);text-decoration:none;font-weight:600}
+.pedido{display:block;width:100%;text-align:left;background:var(--asfalto2);border-radius:24px;padding:16px;box-shadow:var(--cartao-sombra);margin-bottom:16px}
+.vazio-pedido{display:flex;align-items:center;gap:12px}
+.vazio-pedido small{display:block;color:var(--mudo)}
+.pedido-cab{display:flex;align-items:center;gap:12px}
+.pedido-icone{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--laranja-tinta);color:var(--laranja);flex:none}
+.pedido-icone svg{width:22px;height:22px}
+.pedido-icone.cinza{background:var(--asfalto3);color:var(--faixa)}
+.pedido-txt{flex:1;min-width:0}
+.pedido-txt b{display:block;font-size:16px;font-weight:800}
+.pedido-txt small,.recente-txt small{display:block;color:var(--mudo);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pedido-pe{display:flex;justify-content:space-between;gap:12px;margin-top:4px}
+.pedido-pe small{display:block;color:var(--mudo);font-size:12px}
+.pedido-pe b{display:block;font-size:14px;font-weight:700}
+.pedido-pe .dir{text-align:right}
+/* Linha do tempo de bolinhas */
+.linha-tempo{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 8px;position:relative}
+.linha-tempo li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mudo)}
+.linha-tempo li:first-child{align-items:flex-start}
+.linha-tempo li:last-child{align-items:flex-end}
+.linha-tempo li i{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--asfalto2);border:2px solid var(--linha)}
+.linha-tempo li::before{content:"";position:absolute;top:5px;left:-50%;right:50%;border-top:2px dashed var(--linha)}
+.linha-tempo li:first-child::before{display:none}
+.linha-tempo li:last-child::before{right:6px;left:-100%}
+.linha-tempo li:nth-child(2)::before{left:-100%}
+.linha-tempo li.feito i{background:var(--laranja);border-color:var(--laranja)}
+.linha-tempo li.feito::before,.linha-tempo li.agora::before{border-top:2px solid var(--laranja)}
+.linha-tempo li.agora i{border-color:var(--laranja);background:var(--asfalto2);box-shadow:0 0 0 4px var(--laranja-tinta)}
+.linha-tempo li.agora span{color:var(--faixa);font-weight:700}
+.linha-tempo span{white-space:nowrap}
+/* Recentes */
+.recentes{list-style:none;display:grid;gap:10px;margin-bottom:12px}
+.recente{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--asfalto2);border-radius:20px;padding:12px 14px;box-shadow:var(--cartao-sombra)}
+.recente-txt{flex:1;min-width:0}
+.recente-txt b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Rastreio da empresa: mapa grande e painel escuro */
+.escolha-pedido{margin-bottom:12px}
+.rastreio-tela .mapa-vivo,.rastreio-tela .mapa-canvas{height:300px}
+.rastreio-tela .mapa-vivo{border-radius:24px 24px 0 0;margin-bottom:0}
+.rastreio-tela .mapa-legenda{margin:4px 6px 0}
+.folha-escura{background:var(--carvao);color:#F4F5F7;border-radius:28px;padding:16px 18px 18px;margin-top:-26px;position:relative;z-index:2;box-shadow:0 -10px 30px -10px rgba(0,0,0,.4);
+  --faixa:#F4F5F7;--mudo:#9CA1AA;--asfalto2:var(--carvao);--asfalto3:var(--carvao2);--asfalto4:var(--carvao3);--linha:#4A4D55;--sinal-texto:#FF7A45}
+.folha-escura::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--carvao3);margin:0 auto 12px}
+.folha-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.folha-topo small{display:block;color:#9CA1AA;font-size:12px}
+.codigo-grande{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.folha-topo .direita{text-align:right;display:grid;gap:6px;justify-items:end}
+.pill.cheia{background:var(--laranja);color:#fff}
+.pill.cheia.entregue{background:var(--verde)}
+.dados{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:14px 0}
+.dados dt{font-size:12px;color:#9CA1AA}
+.dados dd{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.dados .dir{text-align:right}
+.codigo-mini{color:#FF7A45;letter-spacing:.18em}
+.motoboy-linha{display:flex;align-items:center;gap:12px;border-top:1px solid var(--carvao3);padding-top:14px}
+.motoboy-linha > div{flex:1;min-width:0}
+.motoboy-linha b{display:block;font-size:16px}
+.motoboy-linha small{display:block;color:#9CA1AA;font-size:13px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--carvao3);font-weight:800;font-size:18px;flex:none}
+.redondo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--carvao2);color:#fff;flex:none;text-decoration:none}
+.redondo svg{width:20px;height:20px}
+.redondo.laranja{background:var(--laranja)}
+
+/* Motoboy: cabeçalho e ganhos */
+.saudacao{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px}
+.saudacao small{display:block;color:var(--mudo);font-size:13px}
+.saudacao b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.online-pill{display:flex;align-items:center;gap:10px;background:var(--carvao);color:#fff;border-radius:999px;padding:6px 6px 6px 16px;font-weight:700;font-size:15px;min-height:48px}
+.chave-mini{position:relative;width:50px;height:32px;border-radius:999px;background:#3A3D45;transition:background .2s}
+.chave-mini::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .22s var(--mola)}
+.online-pill.ligado .chave-mini{background:var(--laranja)}
+.online-pill.ligado .chave-mini::after{transform:translateX(18px)}
+.status-linha{margin:-4px 2px 12px;font-size:13px;color:var(--mudo)}
+.status-linha .txt b{display:none}
+.status-linha .txt small{display:block;color:var(--mudo);font-size:13px}
+.ganhos-hoje .topo{display:flex;justify-content:space-between;align-items:baseline}
+.ganhos-hoje .topo b{font-size:34px}
+.meta-rodape{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px}
+.meta-rodape b{font-size:14px}
+.rotulo-secao{font-size:15px;font-weight:800;margin:4px 2px 8px}
+.raio.segmentado{background:var(--asfalto2);border-radius:999px;padding:5px;gap:4px;box-shadow:var(--cartao-sombra);margin-bottom:14px}
+
+/* Oferta: cartão do modelo */
+.cartao-oferta{background:var(--asfalto2);border:2px solid var(--laranja);border-radius:26px;padding:16px;box-shadow:0 16px 32px -20px rgba(255,90,31,.7)}
+.oferta-topo{display:flex;justify-content:space-between;align-items:center}
+.chip-nova{display:inline-flex;align-items:center;gap:6px;background:var(--laranja-tinta);color:var(--sinal-texto);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.chip-nova svg{width:14px;height:14px}
+.cronometro{font-size:14px;color:var(--mudo);font-weight:600}
+.oferta-valor{display:flex;justify-content:space-between;align-items:flex-end;margin:10px 0 8px}
+.oferta-valor b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.oferta-valor small{color:var(--mudo);font-weight:600;font-size:14px}
+.oferta-rota{list-style:none;display:grid;gap:8px;margin:6px 0 14px}
+.oferta-rota li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding-left:20px;position:relative}
+.oferta-rota li::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--faixa)}
+.oferta-rota li.loja-ponto::before{background:var(--asfalto2);border:2.5px solid var(--laranja);width:9px;height:9px}
+.oferta-rota small{color:var(--mudo);white-space:nowrap}
+.oferta-rota span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cartao-oferta .deslize{height:60px}
+.cartao-oferta .deslize-alca{top:5px;left:5px;width:50px;height:50px}
+.recusar{display:block;margin:12px auto 0;color:var(--mudo);text-decoration:none;font-weight:600}
+.oferta-extra{text-align:center;margin:10px 4px 0}
+.oferta-extra b{color:var(--sinal-texto)}
+
+/* Corrida: título com SOS */
+.corrida-cab{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}
+.corrida-cab h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sos-mini{background:var(--asfalto2);color:var(--freio);font-weight:800;font-size:13px;box-shadow:var(--cartao-sombra)}
+/* Etapas da corrida em bolinhas */
+.passos li{position:relative;padding-top:4px}
+.passos li::before{width:12px;height:12px;border-radius:50%;margin:0 auto 6px;background:var(--asfalto2);border:2px solid var(--linha);box-shadow:none}
+.passos li.feito::before{background:var(--laranja);border-color:var(--laranja)}
+.passos li.agora::before{background:var(--asfalto2);border-color:var(--laranja);animation:none;box-shadow:0 0 0 4px var(--laranja-tinta)}
+.passos li::after{content:"";position:absolute;top:9px;left:calc(-50% + 8px);right:calc(50% + 8px);border-top:2px dashed var(--linha)}
+.passos li:first-child::after{display:none}
+.passos li.feito::after,.passos li.agora::after{border-top:2px solid var(--laranja)}
+.folha-escura .pill.cheia,.folha-escura .pill.cheia.andando,.folha-escura .pill.cheia.aberto{background:var(--laranja);color:#fff}
+.folha-escura .pill.cheia.entregue{background:var(--verde);color:#fff}
+
+/* Revisão do agente de design (27/11): painel escuro sobre o mapa em corrida e rastreio, aba ativa branca, etc. */
+.folha-escura .btn-fantasma,:root[data-tema="sol"] .folha-escura .btn-fantasma{--cor:var(--carvao2);--tinta:#fff}
+.folha-escura .btn-azul{--cor:var(--carvao2)}
+.folha-escura .aviso,.folha-escura .rastreio,.folha-escura .espera-box{background:var(--carvao2)}
+.folha-escura .passos{margin-bottom:14px}
+.folha-escura .passos li.agora{color:#fff}
+.rastreio-tela{display:flex;flex-direction:column}
+.rastreio-tela .mapa-aviso{order:3;margin-top:10px}
+.rastreio-tela .mapa-legenda{order:4}
+.rastreio-tela .radar + .folha-escura{margin-top:0}
+.rastreio-tela .mapa-vivo{margin-inline:-16px;border-radius:0}
+.rastreio-tela .mapa-vivo,.rastreio-tela .mapa-canvas{height:340px}
+.tabs button[aria-current="page"]:not([data-aba="novo"]),:root[data-tema="sol"] .tabs button[aria-current="page"]:not([data-aba="novo"]){color:#fff;background:var(--carvao3)}
+:root:not([data-tema="sol"]) .tabs,:root:not([data-tema="sol"]) .folha-escura{box-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 36px -14px rgba(0,0,0,.6)}
+.cab-inicio > div{flex:1;min-width:0}
+.chip-icone{position:relative}
+button.chip-icone{color:var(--faixa)}
+.chip-icone .ponto{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 2px var(--asfalto2)}
+.oferta > .mapa-vivo{margin-bottom:6px}
+.oferta > .mapa-legenda{margin-bottom:10px}
+.cartao-oferta .contagem{height:4px;margin:0 0 12px}
+.cartao-oferta .contagem-linha{margin:10px 0 0}
+.cartao-oferta .recusar{display:inline;margin:0}
+
+/* Revisão do agente de acessibilidade (27/11): contraste AA, foco visível, alvos de 44px. */
+:root[data-tema="sol"]{--mudo:#5F6470;--placeholder:#5F6470;--sinal-texto:#B93C0B;--info-texto:#B93C0B;--ok-texto:#0F6B35}
+/* Branco sobre o laranja do modelo só passa em texto grande e negrito (≥19px): botões e deslize ficam grandes;
+   texto pequeno sobre laranja usa um laranja mais fundo. */
+.btn-sinal{font-size:19px}
+.btn-sinal.btn-sm{font-size:19px}
+.deslize-texto,.deslize-texto span{font-size:19px}
+.pill.cheia,.folha-escura .pill.cheia,.folha-escura .pill.cheia.andando,.folha-escura .pill.cheia.aberto,.chips button[aria-pressed="true"],.pular{background:#C93F0C}
+.btn-ok{--cor:#15803D}
+.pill.cheia.entregue,.folha-escura .pill.cheia.entregue{background:#15803D}
+.sos-mini{color:#C62D22}
+.chave-mini{box-shadow:inset 0 0 0 2px #8D919A}
+.online-pill.ligado .chave-mini{box-shadow:none}
+:root[data-tema="sol"] :focus-visible{outline-color:#14151A}
+:root[data-tema="sol"] .busca:focus-within{box-shadow:0 0 0 2px #14151A}
+.tabs :focus-visible,.folha-escura :focus-visible,.saldo :focus-visible{outline-color:#FF7A45}
+html{scroll-padding-top:72px;scroll-padding-bottom:calc(170px + var(--safe-b))}
+.titulo-secao .link,.contagem-linha .link,.cartao-oferta .recusar{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin-inline:-12px}
+/* Cartão do pedido: o botão do título cobre o cartão inteiro */
+.pedido{position:relative}
+.pedido-abrir{font:inherit;color:inherit;text-align:left;padding:0;background:none}
+.pedido-abrir::after{content:"";position:absolute;inset:0;border-radius:24px}
+.pedido-abrir:focus-visible{outline:none}
+.pedido:has(.pedido-abrir:focus-visible){outline:3px solid var(--faixa);outline-offset:3px}

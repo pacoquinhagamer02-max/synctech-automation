@@ -1,6 +1,6 @@
 // Rede primeiro: com internet, sempre a versão nova; sem internet, a última cópia boa.
 // Mude VERSAO a cada publicação pra limpar o cache antigo.
-const VERSAO = 'marcaai-v23';
+const VERSAO = 'marcaai-v25';
 const ARQUIVOS = [
   './', 'index.html', 'rastreio.html', 'manifest.json', 'icon.svg', 'css/app.css',
   'js/app.js', 'js/gps.js', 'js/rota.js', 'js/mapa-vivo.js', 'js/efeitos.js', 'js/rastreio.js', 'js/instalar.js', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'js/nuvem.js', 'js/config.js', 'js/corridas.js', 'js/turnos.js', 'js/armazens.js', 'js/regras.js', 'js/esquema.js', 'js/store.js', 'js/ui.js',
@@ -22,7 +22,8 @@ self.addEventListener('fetch', e => {
   // Só arquivos do próprio app; nada de terceiros entra no cache.
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request).then(r => {
+    // no-cache: confere com o servidor (o GitHub Pages guarda arquivo por 10 min e o app ficava velho).
+    fetch(e.request.mode === 'navigate' ? e.request : new Request(e.request, { cache: 'no-cache' })).then(r => {
       // Guarda só respostas boas e do mesmo site (sem erro 404/500 nem resposta opaca).
       if (r.ok && r.type === 'basic') {
         const copia = r.clone();

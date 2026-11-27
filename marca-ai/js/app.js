@@ -102,9 +102,9 @@ function textoCobranca(c, paraMotoboy) {
 /* ============ Navegação ============ */
 const ABAS = {
   moto: [['corridas', 'Corridas', 'moto'], ['ganhos', 'Ganhos', 'carteira'], ['apoio', 'Apoio', 'escudo'], ['perfil', 'Perfil', 'perfil']],
-  empresa: [['novo', 'Chamar', 'mais'], ['chamados', 'Chamados', 'lista'], ['loja', 'Empresa', 'loja']]
+  empresa: [['inicio', 'Início', 'casa'], ['chamados', 'Pedidos', 'lista'], ['novo', 'Chamar', 'mais'], ['rastreio', 'Rastreio', 'rota'], ['loja', 'Perfil', 'perfil']]
 };
-const TITULOS = { corridas: 'Corridas', ganhos: 'Seus ganhos', apoio: 'Apoio e segurança', perfil: 'Seu perfil', novo: 'Chamar motoboy', chamados: 'Seus chamados', loja: 'Dados da empresa' };
+const TITULOS = { corridas: 'Corridas', ganhos: 'Seus ganhos', apoio: 'Apoio e segurança', perfil: 'Seu perfil', novo: 'Chamar motoboy', chamados: 'Seus pedidos', loja: 'Dados da empresa', inicio: 'Início', rastreio: 'Rastreio' };
 // Modo sol: preferência deste aparelho (só conveniência, não é dado do app).
 let tema = (() => { try { return localStorage.getItem('marcaai:tema') === 'noite' ? 'noite' : 'sol'; } catch { return 'sol'; } })();
 function aplicarTema() {
@@ -328,7 +328,7 @@ function cartaoConta() {
 
 const VIEWS = {
   moto: {
-    corridas: () => `<div data-live="mb-status"></div><div data-live="mb-meta"></div><div data-live="mb-main" class="cascata"></div>`,
+    corridas: () => `<div data-live="mb-status"></div><div data-live="mb-meta"></div><div data-live="mb-raio"></div><div data-live="mb-main" class="cascata"></div>`,
     ganhos: () => `<div data-live="mb-ganhos" class="cascata"></div>`,
     apoio: () => `
       <button class="sos" data-act="sos">${ic('alerta')}<span><b>SOS</b>Emergência, acidente ou assalto. Liga pra polícia, SAMU ou manda sua localização pro seu contato.</span></button>
@@ -364,6 +364,9 @@ const VIEWS = {
     }
   },
   empresa: {
+    inicio: () => (S().empresa.nome ? '<div data-live="em-inicio" class="cascata"></div>'
+      : formEmpresa('Comece pelos dados da sua empresa', 'Leva 30 segundos. O motoboy vê o nome e o endereço de retirada antes de aceitar.', 'Salvar dados')),
+    rastreio: () => '<div data-live="em-rastreio"></div>',
     novo: () => {
       // Primeiro uso: a empresa se cadastra aqui mesmo, sem ser mandada pra outra aba.
       if (!S().empresa.nome) return formEmpresa('Comece pelos dados da sua empresa', 'Leva 30 segundos. O motoboy vê o nome e o endereço de retirada antes de aceitar.', 'Salvar e chamar motoboy');
@@ -458,9 +461,12 @@ const LIVE = {
   },
   'mb-status': el => {
     const s = S();
-    html(el, `<div class="status ${s.online && !emPausa() ? 'on' : ''}">
-      <button class="chave" role="switch" aria-checked="${s.online}" aria-label="Receber chamados" data-act="online"></button>
-      <div class="txt">${emPausa()
+    // Na corrida a tela é só dela (como no modelo): o cabeçalho volta quando ele estiver livre.
+    if (corridaAtiva()) { html(el, ''); return; }
+    const h = new Date().getHours();
+    html(el, `<div class="saudacao"><div><small>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'},</small><b>${esc(s.profile.nome || 'motoboy')}</b></div>
+      <button class="online-pill ${s.online ? 'ligado' : ''}" role="switch" aria-checked="${s.online}" data-act="online"><span>Online</span><i class="chave-mini" aria-hidden="true"></i></button></div>
+      <div class="status-linha ${s.online && !emPausa() ? 'on' : ''}"><div class="txt">${emPausa()
         ? `<b>Em pausa</b><small>Volta em <span class="num" data-ate="${s.pausaAte}">--:--</span>. Água, alongamento, respira.</small>`
         : s.online
           ? `<b>Online</b><small>Recebendo chamados há <span class="num" data-desde="${s.onlineDesde}">--:--</span></small>`
@@ -469,20 +475,24 @@ const LIVE = {
           const g = estadoGps(), pos = posicaoAtual();
           const t = { ligado: `GPS ligado${pos ? `, precisão de ${pos.precisao} m` : ''}`, pedindo: 'Ligando o GPS…', negado: 'GPS bloqueado. Libere a localização pro app no navegador.', 'sem-gps': 'GPS indisponível agora.', desligado: 'GPS desligado.' }[g];
           return `<small class="gps gps-${g}">${t}</small>`;
-        })() : ''}</div></div>
-      ${s.online ? `<div class="raio" role="group" aria-label="Raio de atuação: até quantos km você vai buscar">
-        <span>Buscar até</span>${RAIOS_MOTOBOY.map(n => `<button type="button" data-act="raio" data-r="${n}" aria-pressed="${s.profile.raio === n}">${n} km</button>`).join('')}</div>` : ''}`);
+        })() : ''}</div></div>`);
+  },
+  'mb-raio': el => {
+    if (!S().online || corridaAtiva() || aAvaliar()) { html(el, ''); return; }
+    html(el, `<h2 class="rotulo-secao">Raio de corridas</h2><div class="raio segmentado" role="group" aria-label="Raio de atuação: até quantos km você vai buscar">${RAIOS_MOTOBOY.map(n =>
+      `<button type="button" data-act="raio" data-r="${n}" aria-pressed="${S().profile.raio === n}">${n} km</button>`).join('')}</div>`);
   },
   'mb-meta': el => {
-    // Durante oferta ou corrida, a tela é só dela: a meta volta quando o motoboy estiver livre.
-    if (corridaAtiva() || aAvaliar() || (S().online && !emPausa() && ofertaAtual())) { html(el, ''); return; }
-    const h =resumoDia(S().calls, S().profile), meta = S().profile.meta;
+    // Durante a corrida, a tela é só dela: os ganhos voltam quando o motoboy estiver livre.
+    if (corridaAtiva() || aAvaliar()) { html(el, ''); return; }
+    const h = resumoDia(S().calls, S().profile), meta = S().profile.meta;
     const pct = meta ? Math.min(100, h.bruto / meta * 100) : 0;
-    html(el, `<section class="bloco meta">
-      <div class="topo"><span>Hoje <b class="num">${brl(h.bruto)}</b></span><small class="mudo">meta ${brl(meta)}</small></div>
+    html(el, `<section class="bloco meta ganhos-hoje">
+      <small class="mudo">Ganhos de hoje</small>
+      <div class="topo"><b class="num">${brl(h.bruto)}</b><small class="mudo">${h.n} ${h.n === 1 ? 'corrida' : 'corridas'}</small></div>
       <div class="barra" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100" aria-label="Meta do dia"><i data-w="${pct}"></i></div>
-      <small class="mudo">${h.n} ${h.n === 1 ? 'entrega' : 'entregas'}, ${km(h.km)} km. Lucro depois da gasolina: <b class="claro">${brl(h.bruto - h.comb)}</b></small>
-      ${meta ? `<p class="falta">${h.bruto >= meta ? 'Meta batida. O que vier agora é extra.' : `Faltam <b>${brl(meta - h.bruto)}</b>, umas ${Math.ceil((meta - h.bruto) / ticketMedio(S().calls))} corridas.`}</p>` : ''}
+      <div class="meta-rodape"><small class="mudo">Meta do dia: ${brl(meta)}</small><b>${Math.round(pct)}%</b></div>
+      <small class="mudo">Lucro depois da gasolina: <b class="claro">${brl(h.bruto - h.comb)}</b>${meta && h.bruto < meta ? `. Faltam umas ${Math.ceil((meta - h.bruto) / ticketMedio(S().calls))} corridas.` : ''}</small>
     </section>`);
   },
   'mb-main': el => {
@@ -589,6 +599,70 @@ const LIVE = {
       <div class="total"><span>Você paga</span><b>${brl(v + taxa)}</b></div>
     </div>`);
     const cta = $('[data-cta]'); if (cta) cta.textContent = `Chamar motoboy por ${brl(v + taxa)}`;
+  },
+  'em-inicio': el => {
+    const e = S().empresa, minhas = S().calls.filter(c => c.empresa === e.nome && !c.teste).sort((a, b) => b.criadoEm - a.criadoEm);
+    const atual = minhas.find(c => c.status === 'aberto' || ATIVOS.includes(c.status));
+    const recentes = minhas.filter(c => c !== atual).slice(0, 6);
+    const b0 = el.querySelector('[data-busca]'), q = b0?.value || '', foco = document.activeElement === b0;
+    html(el, `<div class="cab-inicio">
+        <span class="chip-icone">${ic('pin')}</span>
+        <div><small>Retirar em</small><b>${esc(e.endereco || 'Cadastre o endereço da loja')}</b></div>
+        <button class="chip-icone" data-act="aba" data-aba="chamados" aria-label="Ver pedidos${atual ? ', 1 em andamento' : ''}">${ic('lista')}${atual ? '<i class="ponto"></i>' : ''}</button>
+      </div>
+      <label class="busca">${ic('busca')}<input type="search" data-busca placeholder="Buscar pedido ou endereço" aria-label="Buscar pedido ou endereço" autocomplete="off"></label>
+      <p class="vh" role="status" data-busca-status></p>
+      <div class="atalhos">
+        <button class="atalho" data-act="aba" data-aba="novo"><b>Nova entrega</b><span class="atalho-arte">${ic('moto')}</span><i class="atalho-seta laranja">${ic('seta')}</i></button>
+        <button class="atalho" data-act="aba" data-aba="rastreio"><b>Rastrear pedido</b><span class="atalho-arte">${ic('caixa')}</span><i class="atalho-seta">${ic('seta')}</i></button>
+      </div>
+      ${pertoHtml()}
+      <div class="titulo-secao"><h2>Entrega atual</h2><button class="link pq" data-act="aba" data-aba="chamados">Ver todas</button></div>
+      ${atual ? cartaoPedido(atual) : `<div class="pedido vazio-pedido"><span class="pedido-icone">${ic('moto')}</span><div><b>Nenhuma entrega em andamento</b><small>Toque no + pra chamar um motoboy.</small></div></div>`}
+      ${recentes.length ? `<div class="titulo-secao"><h2>Recentes</h2><button class="link pq" data-act="aba" data-aba="chamados">Ver todas</button></div>
+      <ul class="recentes">${recentes.map(c => `<li data-busca-texto="${esc(`${codigoPedido(c)} ${c.cliente} ${c.entrega}`.toLowerCase())}">
+        <button class="recente" data-act="verPedido" data-id="${esc(c.id)}"><span class="pedido-icone cinza">${ic('caixa')}</span>
+        <span class="recente-txt"><b>${codigoPedido(c)} · ${esc(c.cliente || 'Entrega')}</b><small>${dia(c.criadoEm)}, ${hora(c.criadoEm)} · ${brl(c.valor)}</small></span>
+        <span class="pill ${ROTULO_PEDIDO[c.status][1]}">${ROTULO_PEDIDO[c.status][0]}</span></button></li>`).join('')}</ul>` : ''}`);
+    const b = el.querySelector('[data-busca]');
+    if (q) { b.value = q; b.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (foco) { b.focus(); b.setSelectionRange(q.length, q.length); }
+  },
+  'em-rastreio': el => {
+    const e = S().empresa, ativos = S().calls.filter(c => c.empresa === e.nome && !c.teste && (c.status === 'aberto' || ATIVOS.includes(c.status))).sort((a, b) => b.criadoEm - a.criadoEm);
+    const c = ativos.find(x => x.id === rastreioId) || ativos[0];
+    if (!c) {
+      html(el, `<div class="vazio"><b>Nenhuma entrega em andamento</b>Quando um motoboy aceitar, você acompanha ele aqui no mapa.</div>
+        <button class="btn btn-sinal" data-act="aba" data-aba="novo">${ic('mais')}Chamar motoboy</button>`);
+      return;
+    }
+    const pos = posDoMotoboy(c), alvo = c.status === 'aceito' ? c.lojaGeo : c.clienteGeo;
+    const f = pos && alvo && ['aceito', 'coletado'].includes(c.status) ? faltaAte(c, pos, alvo) : null;
+    const [rot, cls] = ROTULO_PEDIDO[c.status];
+    html(el, `${ativos.length > 1 ? `<div class="raio segmentado escolha-pedido" role="group" aria-label="Escolher entrega">${ativos.map(x =>
+        `<button type="button" data-act="verPedido" data-id="${esc(x.id)}" aria-pressed="${x.id === c.id}">${codigoPedido(x)}</button>`).join('')}</div>` : ''}
+      <div class="rastreio-tela">
+        ${ATIVOS.includes(c.status) ? mapaCorrida(c, FASE_MAPA[c.status], pos) : `<div class="radar"><div class="onda">${ic('moto')}</div></div>`}
+        <section class="folha-escura">
+          <div class="folha-topo"><div><small>Pedido</small><b class="codigo-grande">${codigoPedido(c)}</b></div>
+            <div class="direita"><small>${f ? `Chega em ~${f.min} min` : c.status === 'aberto' ? `Buscando a até ${raioOnda(c)} km` : ''}</small><span class="pill cheia ${cls}">${rot}</span></div></div>
+          ${linhaTempo(c)}
+          <dl class="dados">
+            <div><dt>De</dt><dd>${esc(c.coleta)}</dd></div>
+            <div class="dir"><dt>Para</dt><dd>${esc(c.entrega)}</dd></div>
+            <div><dt>Destinatário</dt><dd>${esc(c.cliente || '–')}</dd></div>
+            <div class="dir"><dt>Valor da corrida</dt><dd>${brl(c.valor)}</dd></div>
+            <div><dt>Código de entrega</dt><dd class="codigo-mini">${c.codigo}</dd></div>
+            <div class="dir"><dt>Distância</dt><dd>${km(c.km)} km</dd></div>
+          </dl>
+          ${c.motoboy ? `<div class="motoboy-linha"><span class="avatar">${esc((c.motoboy[0] || 'M').toUpperCase())}</span>
+            <div><b>${esc(c.motoboy)}</b><small>Motoboy${c.moto ? ` · ${esc(c.moto)}` : ''}${c.placa ? ` · ${esc(c.placa)}` : ''}</small></div>
+            <a class="redondo" href="${esc(linkCliente(c))}" target="_blank" rel="noopener noreferrer" aria-label="Mandar código e mapa pro cliente no WhatsApp">${ic('balao')}</a>
+            ${fone(c.telCliente) ? `<a class="redondo laranja" href="tel:+${fone(c.telCliente)}" aria-label="Ligar pro cliente">${ic('fone')}</a>` : ''}</div>`
+          : `<p class="mudo pq">Avisando os motoboys perto da loja. Assim que um aceitar, ele aparece aqui.</p>`}
+          ${podeIr(c.status, 'cancelado') ? `<button class="btn btn-fantasma btn-sm mt10" data-act="cancelar" data-id="${esc(c.id)}">Cancelar chamado</button>` : ''}
+        </section>
+      </div>`);
   },
   'em-perto': el => {
     if (!el) return;
@@ -721,6 +795,44 @@ const LIVE = {
   }
 };
 
+// Código curto do pedido, como "#MA-20481" (sai do id, sempre o mesmo pro mesmo pedido).
+function codigoPedido(c) {
+  let h = 7;
+  for (const ch of String(c.id)) h = (h * 31 + ch.charCodeAt(0)) % 100000;
+  return `#MA-${String(h).padStart(5, '0')}`;
+}
+const bairroDe = end => { const p = String(end || '').split(',').map(x => x.trim()).filter(Boolean); return p.length > 1 ? p[p.length - 1] : (p[0] || ''); };
+const ROTULO_PEDIDO = { aberto: ['Procurando', 'aberto'], aceito: ['A caminho', 'andando'], coleta: ['Na loja', 'andando'], coletado: ['Saiu pra entrega', 'andando'], entregue: ['Entregue', 'entregue'], cancelado: ['Cancelado', 'cancelado'] };
+// Linha do tempo com bolinhas (Chamado → Aceito → Coletado → Entregue), como no modelo.
+function linhaTempo(c) {
+  const n = { aberto: 0, aceito: 1, coleta: 1, coletado: 2, entregue: 3, cancelado: 0 }[c.status];
+  const nomes = ['Chamado', 'Aceito', 'Saiu', 'Entregue'];
+  const lbl = c.status === 'cancelado' ? 'Cancelado' : nomes[n];
+  return `<ol class="linha-tempo" aria-label="Situação: ${lbl}">${nomes.map((x, i) => {
+    const st = i < n || c.status === 'entregue' ? 'feito' : i === n && c.status !== 'cancelado' ? 'agora' : '';
+    return `<li class="${st}" ${st === 'agora' ? 'aria-current="step"' : ''}><i aria-hidden="true"></i><span>${x}${st === 'feito' ? '<span class="vh"> (concluído)</span>' : ''}</span></li>`;
+  }).join('')}</ol>`;
+}
+function cartaoPedido(c) {
+  const [rot, cls] = ROTULO_PEDIDO[c.status];
+  const prev = (c.aceitoEm || c.criadoEm) + (etaMin(c.km) + 12) * 60000;
+  return `<article class="pedido" data-busca-texto="${esc(`${codigoPedido(c)} ${c.cliente} ${c.entrega}`.toLowerCase())}">
+    <div class="pedido-cab"><span class="pedido-icone">${ic('moto')}</span><span class="pedido-txt"><b><button class="pedido-abrir" data-act="verPedido" data-id="${esc(c.id)}">Pedido ${codigoPedido(c)}</button></b><small>${esc(c.cliente || 'Cliente')}${c.motoboy ? ` · ${esc(c.motoboy)}` : ''}</small></span><span class="pill ${cls}">${rot}</span></div>
+    ${linhaTempo(c)}
+    <div class="pedido-pe"><span><small>Chamado · ${hora(c.criadoEm)}</small><b>${esc(bairroDe(c.coleta))}</b></span><span class="dir"><small>Previsão · ${hora(prev)}</small><b>${esc(bairroDe(c.entrega))}</b></span></div>
+  </article>`;
+}
+const pertoHtml = () => {
+  const loja = S().empresa.geo, raio = S().empresa.raioBusca;
+  if (!nuvem.nuvemLigada()) return '';
+  if (!loja) return `<div class="perto">${ic('nav')}<span>Salve a localização da loja no Perfil pra ver quantos motoboys estão perto.</span></div>`;
+  const n = disponiveisNoRaio(nuvem.disponiveisAgora(), loja, raio);
+  return `<div class="perto ${n ? 'tem' : ''}">${ic('moto')}<span>${n
+    ? `<b>${n} ${n === 1 ? 'motoboy livre' : 'motoboys livres'}</b> a até ${raio} km da loja agora.`
+    : `Nenhum motoboy livre a até ${raio} km agora. Pode chamar assim mesmo: quem ficar online recebe.`}</span></div>`;
+};
+let rastreioId = null;
+
 // Onde está o motoboy agora, visto pela empresa (nesta versão, entre abas do mesmo aparelho).
 const posDoMotoboy = c => (c.posMotoboy && Date.now() - c.posMotoboy.em < 120000 ? c.posMotoboy : (c.nuvem ? null : posicaoAtual()));
 function rastreio(c) {
@@ -756,19 +868,25 @@ function telaOferta(c) {
   const est = estimativaCorrida(c, ateLoja(c));
   return `<section class="oferta cascata" data-tela="oferta-${esc(c.id)}">
     <h2 class="vh">Novo chamado</h2>
-    <div class="placa" data-3d="8" data-giro>
-      <div class="faixa-azul"><span>Novo chamado</span><span>${esc(c.empresa)}</span></div>
-      <div class="valor num">${brl(c.valor)}</div>
-      <div class="porkm">${brl(porKm)} por km, sobra ${brl(lucro)} depois da gasolina</div>
-      <div class="porhora">≈ ${est.min} min no total · <b>${brl(est.porHora)}/hora</b></div>
-    </div>
-    <div class="bloco mt14">
-      ${mapaCorrida(c, 'oferta', posicaoAtual())}
-      <ul class="rota">
-        <li><b>${esc(c.empresa)}</b><small>${esc(c.coleta)}${ateLoja(c) != null ? `. Você está a ${km(ateLoja(c))} km, uns ${etaMin(ateLoja(c))} min` : ''}</small></li>
-        <li><b>${esc(c.entrega)}</b><small>${km(c.km)} km da loja até o cliente${(() => { const r = c.lojaGeo && c.clienteGeo && infoRota(c.id); return r ? `. Pelas ruas: ${km(r.km)} km, ${minTxt(r.min)}` : c.clienteGeo ? ', ponto exato no mapa' : ''; })()}</small></li>
-        ${c.paradas.slice(1).map((p, i) => `<li><b>${esc(p.entrega)}</b><small>${i + 2}ª entrega da rota</small></li>`).join('')}
+    ${mapaCorrida(c, 'oferta', posicaoAtual())}
+    <div class="cartao-oferta">
+      <div class="oferta-topo"><span class="chip-nova">${ic('alerta')}Nova corrida</span><span class="cronometro num" data-oferta-resta>${mmss(resta)}</span></div>
+      <div class="oferta-valor"><b class="num">${brl(c.valor)}</b><small>${brl(porKm)}/km</small></div>
+      <ul class="oferta-rota">
+        <li class="loja-ponto"><span><b>${esc(c.empresa)}</b> · ${esc(bairroDe(c.coleta))}</span><small>${ateLoja(c) != null ? `${km(ateLoja(c))} km de você` : 'sem GPS'}</small></li>
+        <li><span><b>${esc(c.paradas.length > 1 ? `${c.paradas.length} entregas` : bairroDe(c.entrega))}</b></span><small>${km(c.km)} km total</small></li>
       </ul>
+      <div class="contagem"><i data-oferta data-w="${resta / (TABELA.tempoOferta * 10)}"></i></div>
+      <div class="deslize">
+        <div class="deslize-rastro"></div>
+        <div class="deslize-texto"><span>Deslize pra aceitar</span></div>
+        <button class="deslize-alca" data-act="armar" data-id="${esc(c.id)}" aria-label="Aceitar corrida de ${brl(c.valor)}. Arraste até o fim ou toque duas vezes.">${ic('seta')}</button>
+      </div>
+      <div class="contagem-linha"><button class="link recusar" data-act="recusar" data-id="${esc(c.id)}">Recusar sem punição</button><button class="link pq" data-act="maisTempo">+${TABELA.maisTempoOferta} s</button></div>
+    </div>
+    <p class="oferta-extra mudo pq">Sobra ${brl(lucro)} depois da gasolina · ≈ ${est.min} min no total · <b>${brl(est.porHora)}/hora</b></p>
+    <div class="bloco mt14">
+      <p class="sub mb12">${esc(c.coleta)} → ${esc(c.entrega)}${(() => { const r = c.lojaGeo && c.clienteGeo && infoRota(c.id); return r ? `. Pelas ruas: ${km(r.km)} km, ${minTxt(r.min)}` : ''; })()}</p>
       <div class="rep">
         ${r ? `<span class="tag ${r.nota >= 4 ? 'boa' : r.nota < 3 ? 'ruim' : ''}">★ ${r.nota.toFixed(1).replace('.', ',')} pelos motoboys</span>${r.espera != null ? `<span class="tag ${r.espera > TABELA.esperaGratisMin ? 'ruim' : 'boa'}">espera média ${Math.round(r.espera)} min</span>` : ''}` : '<span class="tag">Empresa ainda sem avaliação</span>'}
         ${c.chuva ? `<span class="tag info">+${brl(TABELA.chuva)} de chuva incluso</span>` : ''}
@@ -778,15 +896,6 @@ function telaOferta(c) {
         ${c.preferidos.includes(S().profile.nome) ? '<span class="tag boa">Esta loja te favoritou</span>' : ''}
       </div>
       ${c.obs ? `<div class="aviso">${esc(c.obs)}</div>` : ''}
-      <div class="contagem"><i data-oferta data-w="${resta / (TABELA.tempoOferta * 10)}"></i></div>
-      <div class="contagem-linha"><small class="mudo">Tempo pra decidir</small><button class="link pq" data-act="maisTempo">+${TABELA.maisTempoOferta} segundos</button></div>
-      <div class="deslize">
-        <div class="deslize-rastro"></div>
-        <div class="deslize-texto"><span>Deslize pra aceitar</span></div>
-        <button class="deslize-alca" data-act="armar" data-id="${esc(c.id)}" aria-label="Aceitar corrida de ${brl(c.valor)}. Arraste até o fim ou toque duas vezes.">${ic('seta')}</button>
-      </div>
-      <button class="btn btn-fantasma btn-sm mt10" data-act="recusar" data-id="${esc(c.id)}">Recusar</button>
-      <p class="semPunicao">Recusar não te prejudica em nada.</p>
     </div>
     ${outras.length ? `<div class="outras"><h3>Outros chamados abertos (${outras.length})</h3>${outras.map(o =>
       `<button class="item-oferta" data-act="escolher" data-id="${esc(o.id)}"><span>${esc(o.empresa)}<small>${ateLoja(o) != null ? `Loja a ${km(ateLoja(o))} km de você. ` : ''}Entrega de ${km(o.km)} km, ${brl(o.valor / o.km)} por km</small></span><b>${brl(o.valor)}</b></button>`).join('')}</div>` : ''}
@@ -804,10 +913,12 @@ function telaCorrida(c) {
   const alvoGeo = naLoja ? c.lojaGeo : c.clienteGeo, pos = posicaoAtual();
   const destinoNav = alvoGeo ? coordTxt(alvoGeo) : alvo;
   const falta = c.status !== 'coleta' ? faltaAte(c, pos, alvoGeo) : null;
-  return `<ol class="passos" data-tela="corrida-${esc(c.id)}-${c.status}" aria-label="Etapa ${passo + 1} de 4: ${etapas[passo]}">${etapas.map((n, i) =>
-      `<li class="${i < passo ? 'feito' : i === passo ? 'agora' : ''}" ${i === passo ? 'aria-current="step"' : ''}>${n}</li>`).join('')}</ol>
+  return `<div class="corrida-cab"><h2>Corrida ${codigoPedido(c)}</h2><button class="redondo sos-mini" data-act="sos" aria-label="SOS, emergência">SOS</button></div>
+    <div class="rastreio-tela">
     ${mapaCorrida(c, FASE_MAPA[c.status], pos)}
-    <section class="bloco">
+    <section class="folha-escura">
+      <ol class="passos" data-tela="corrida-${esc(c.id)}-${c.status}" aria-label="Etapa ${passo + 1} de 4: ${etapas[passo]}">${etapas.map((n, i) =>
+        `<li class="${i < passo ? 'feito' : i === passo ? 'agora' : ''}" ${i === passo ? 'aria-current="step"' : ''}>${n}</li>`).join('')}</ol>
       <h2 class="sub">${titulo}</h2>
       <p class="destino">${esc(naLoja ? c.empresa : (c.cliente || 'Cliente'))}</p>
       <p class="mudo">${esc(alvo)}</p>
@@ -825,11 +936,12 @@ function telaCorrida(c) {
         <a class="btn btn-azul btn-sm" href="${esc(mapsUrl(destinoNav))}" target="_blank" rel="noopener noreferrer">${ic('nav')}Google Maps</a>
         <a class="btn btn-azul btn-sm" href="${esc(wazeUrl(destinoNav))}" target="_blank" rel="noopener noreferrer">${ic('nav')}Waze</a>
       </div>
-      ${tel ? `<div class="acoes"><a class="btn btn-fantasma btn-sm" href="tel:+${tel}">${ic('fone')}Ligar pra loja</a><a class="btn btn-fantasma btn-sm" href="https://wa.me/${tel}" target="_blank" rel="noopener noreferrer">${ic('balao')}WhatsApp</a></div>` : ''}
+      <dl class="dados"><div><dt>Frete garantido</dt><dd>${brl(c.valor)}</dd></div>
+        <div class="dir"><dt>${c.kmReal ? 'Rodados (GPS)' : 'Até o cliente'}</dt><dd>${c.kmReal ? km(c.kmReal) : km(c.km)} km</dd></div></dl>
+      ${tel ? `<div class="motoboy-linha"><span class="avatar">${esc((c.empresa[0] || 'L').toUpperCase())}</span><div><b>${esc(c.empresa)}</b><small>Loja</small></div>
+        <a class="redondo" href="https://wa.me/${tel}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da ${esc(c.empresa)}">${ic('balao')}</a>
+        <a class="redondo laranja" href="tel:+${tel}" aria-label="Ligar pra ${esc(c.empresa)}">${ic('fone')}</a></div>` : ''}
     </section>
-    <div class="grade2 mb12">
-      <div class="mini"><b>${brl(c.valor)}</b><small>frete garantido</small></div>
-      <div class="mini"><b>${c.kmReal ? km(c.kmReal) : km(c.km)} km</b><small>${c.kmReal ? 'rodados nesta corrida (GPS)' : 'até o cliente'}</small></div>
     </div>
     <div class="cta-fixa">
     ${c.status === 'aceito' ? `<button class="btn btn-sinal" data-act="cheguei" data-id="${esc(c.id)}">${ic('loja')}Cheguei na loja</button>` : ''}
@@ -909,6 +1021,7 @@ function tick() {
     const [criadoEm, prioridadeAte, raioKm] = el.dataset.onda.split('|').map(Number);
     el.textContent = String(raioOnda({ criadoEm, prioridadeAte, raioKm }, agora));
   });
+  document.querySelectorAll('[data-oferta-resta]').forEach(el => { if (oferta.id) el.textContent = mmss(Math.max(0, oferta.ate - agora)); });
   const barra = document.querySelector('[data-oferta]');
   if (barra && oferta.id) {
     const resta = oferta.ate - agora;
@@ -1063,12 +1176,14 @@ const ACTS = {
     if (!ligar) { nuvem.armazemNuvem.esquecerPosicao(); nuvem.esquecerDisponivel(); }
     mudar(s => { s.online = ligar; s.onlineDesde = ligar ? Date.now() : null; s.pausaAte = null; if (ligar) s.recusados = []; else s.posicao = null; });
     toast(ligar ? 'Você está online. O GPS liga só enquanto você estiver online.' : 'Você está offline. GPS desligado. Bom descanso.');
+    $('[data-act="online"]')?.focus();
   },
   raio: el => {
     const n = +el.dataset.r;
     if (!RAIOS_MOTOBOY.includes(n)) return;
     mudar(s => { s.profile.raio = n; });
     anunciar(`Raio de ${n} quilômetros.`);
+    $(`[data-act="raio"][data-r="${n}"]`)?.focus();
   },
   instalar: async () => {
     const r = await instalar();
@@ -1374,6 +1489,11 @@ const ACTS = {
     if (valor > 0) toast(`Saque de ${brl(valor)} enviado.`);
   },
   oleo: () => { mudar(s => { s.profile.oleoDesde = Date.now(); }); toast('Contador do óleo zerado.'); },
+  verPedido: el => {
+    const c = S().calls.find(x => x.id === el.dataset.id); if (!c) return;
+    if (c.status === 'aberto' || ATIVOS.includes(c.status)) { rastreioId = c.id; if (aba === 'rastreio') refresh(); else irAba('rastreio'); }
+    else irAba('chamados');
+  },
   sos: () => {
     const c = fone(S().profile.contato);
     dialogo(`<h3 id="dlg-titulo" class="h-freio">Emergência</h3><p class="mudo mb14">Toque pra ligar direto.</p>
@@ -1454,6 +1574,14 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => { if (e.target.name === 'horas') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
 document.addEventListener('input', atualizaPreco);
+document.addEventListener('input', e => {
+  if (!e.target.matches('[data-busca]')) return;
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('[data-busca-texto]').forEach(li => { li.hidden = !!q && !li.dataset.buscaTexto.includes(q); });
+  const vis = [...document.querySelectorAll('[data-busca-texto]')].filter(li => !li.hidden).length;
+  const st = document.querySelector('[data-busca-status]');
+  if (st) st.textContent = q ? (vis ? `${vis} ${vis === 1 ? 'pedido encontrado' : 'pedidos encontrados'}` : 'Nenhum pedido encontrado') : '';
+});
 document.addEventListener('change', atualizaPreco);
 
 function erroForm(f, msg, campoNome) {
