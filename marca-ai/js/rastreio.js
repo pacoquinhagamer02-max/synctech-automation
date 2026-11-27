@@ -27,7 +27,7 @@ function titulo(d) {
     case 'aceito': return [`${quem} está indo buscar seu pedido`, `Ele vai até a ${esc(d.empresa)} e depois segue pra você.`];
     case 'coleta': return [`${quem} está na loja`, 'Assim que o pedido sair, você acompanha a moto no mapa.'];
     case 'coletado': return [eta?.min ? `Chega em ${minTxt(eta.min)}` : 'Seu pedido saiu pra entrega', `${quem} está a caminho${eta ? `, a ${eta.km.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km` : ''}.${d.parada > 0 ? ` Ele leva outros pedidos na mesma rota e o seu é a ${d.parada + 1}ª entrega.` : ''} Tenha o código de entrega em mãos.`];
-    case 'entregue': return ['Pedido entregue', `Bom apetite! Entrega feita por ${quem} pelo Marca aí.`];
+    case 'entregue': return ['Pedido entregue', `Bom apetite! Entrega feita por ${quem} pelo MotoExpress.`];
     case 'cancelado': return ['Entrega cancelada', `Fale com a ${esc(d.empresa)} pra saber o que aconteceu.`];
     default: return ['Acompanhando seu pedido', ''];
   }
@@ -51,14 +51,14 @@ function desenhar() {
       ${fase && (d.lojaGeo || d.destinoGeo || moto) ? mapaVivo(token, { loja: d.lojaGeo, cliente: d.destinoGeo, moto, fase, rotulo: t.replace(/<[^>]*>/g, '') }) : ''}
       ${d.motoboy && ['aceito', 'coleta', 'coletado'].includes(d.status) ? `<div class="bloco motoboy-card">
         <div class="avatar" aria-hidden="true">${esc(d.motoboy.slice(0, 1).toUpperCase())}</div>
-        <div><b>${esc(d.motoboy)}</b><small>${[d.moto, d.placa && `placa ${d.placa}`].filter(Boolean).map(esc).join(' · ') || 'Motoboy do Marca aí'}</small></div>
+        <div><b>${esc(d.motoboy)}</b><small>${[d.moto, d.placa && `placa ${d.placa}`].filter(Boolean).map(esc).join(' · ') || 'Motoboy do MotoExpress'}</small></div>
       </div>` : ''}
       ${d.status === 'coletado' ? '<p class="aviso">Na hora da entrega, diga ao motoboy o código de 4 números que a loja mandou na mensagem.</p>' : ''}
     </section>`;
   }
-  html(app, `<header class="top"><div class="top-linha"><div class="logo" translate="no">${logo}Marca aí</div></div></header>
+  html(app, `<header class="top"><div class="top-linha"><div class="logo" translate="no">${logo}MotoExpress</div></div></header>
     <main id="view">${corpo}</main>
-    <p class="demo centro rodape-rastreio">Entrega feita por motoboy do Marca aí, o app que trabalha pro motoboy.</p>`);
+    <p class="demo centro rodape-rastreio">Entrega feita por motoboy do MotoExpress, o app que trabalha pro motoboy.</p>`);
   montarMapas();
 }
 

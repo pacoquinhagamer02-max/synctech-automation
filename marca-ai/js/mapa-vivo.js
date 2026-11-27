@@ -238,14 +238,14 @@ function desenhar(m, t) {
     }
     const linha = (inicio ? [inicio, ...pts] : pts).map(tela);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    for (const [cor, larg] of [['#FFFFFF', 10], ['#FF5A1F', 5]]) {
+    for (const [cor, larg] of [['#14151A', 9], ['#FFC800', 5]]) {
       ctx.beginPath(); linha.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
       ctx.strokeStyle = cor; ctx.lineWidth = larg; ctx.stroke();
     }
   } else if (moto && m.destino && m.origemMoto) {
     // Sem rota (sem internet): linha tracejada reta até o destino.
     const a = tela(moto), b = tela(m.destino);
-    ctx.setLineDash([6, 8]); ctx.strokeStyle = '#FF5A1F'; ctx.lineWidth = 3;
+    ctx.setLineDash([6, 8]); ctx.strokeStyle = '#14151A'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
   }
 
@@ -270,7 +270,7 @@ function selo(ctx, texto) {
   ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
   ctx.beginPath(); ctx.roundRect(x, y, lw, h, 14); ctx.fillStyle = '#FFFFFF'; ctx.fill();
   ctx.shadowColor = 'transparent';
-  ctx.beginPath(); ctx.arc(x + 15, y + h / 2, 4, 0, Math.PI * 2); ctx.fillStyle = '#FF5A1F'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 15, y + h / 2, 4, 0, Math.PI * 2); ctx.fillStyle = '#E0A800'; ctx.fill();
   ctx.fillStyle = '#14151A'; ctx.fillText(texto, x + 25, y + 19);
   ctx.restore();
 }
@@ -279,7 +279,7 @@ function pino(ctx, p, tipo) {
   ctx.save(); ctx.translate(p.x, p.y);
   ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
   if (tipo === 'loja') {
-    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fillStyle = '#FF5A1F'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fillStyle = '#FFC800'; ctx.fill();
     ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
     ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(-6, -1, 12, 7); ctx.moveTo(-7, -1); ctx.lineTo(-5, -6); ctx.lineTo(5, -6); ctx.lineTo(7, -1); ctx.stroke();
   } else {

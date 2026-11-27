@@ -1,4 +1,4 @@
-// "Pôr o Marca aí na tela inicial": instala o app como ícone no celular (PWA).
+// "Pôr o MotoExpress na tela inicial": instala o app como ícone no celular (PWA).
 // Android/Chrome/Edge: o navegador oferece a instalação (evento beforeinstallprompt) e o botão abre
 // a janela de instalar de verdade. iPhone (Safari): a Apple não deixa site abrir essa janela, então o
 // botão mostra o passo a passo do "Adicionar à Tela de Início".

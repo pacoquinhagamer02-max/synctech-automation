@@ -1,4 +1,4 @@
-// Servidor do Marca aí (Firebase). Liga empresa e motoboy em celulares diferentes.
+// Servidor do MotoExpress (Firebase). Liga empresa e motoboy em celulares diferentes.
 // O app continua desenhando tudo a partir do estado local (store.js); este módulo
 // mantém esse estado igual ao do servidor e manda pra lá cada ação.
 // Segurança: quem decide o que vale é firebase/firestore.rules, não este arquivo.
@@ -274,7 +274,7 @@ const ERROS_SMS = {
 };
 export const erroSms = e => {
   // O código do erro fica no console pra quem for ativar o login por SMS no Firebase saber o que falta.
-  console.warn('[Marca aí] login por SMS:', e?.code || e?.message);
+  console.warn('[MotoExpress] login por SMS:', e?.code || e?.message);
   return ERROS_SMS[e?.code] || 'Não deu pra mandar o SMS agora. Tente de novo em instantes.';
 };
 

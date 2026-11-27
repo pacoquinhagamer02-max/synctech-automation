@@ -1,4 +1,4 @@
-// Regras de negócio do Marca aí. Funções puras, sem DOM nem armazenamento:
+// Regras de negócio do MotoExpress. Funções puras, sem DOM nem armazenamento:
 // dá pra testar com `node --test` e reaproveitar no servidor quando ele existir.
 
 /** Chamado aberto há mais que isso some da fila dos motoboys (ninguém quis: a loja chama de novo). */

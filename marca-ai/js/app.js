@@ -1,4 +1,4 @@
-// Telas e ações do Marca aí.
+// Telas e ações do MotoExpress.
 import { TABELA, LIMITES, ATIVOS, TAGS_BOAS, TAGS_RUINS, podeIr, frete, taxaEspera, ganho, quandoGanhou, mesmoDia,
   custoKm, resumoDia, saldo, reputacao, novoCodigo, r2, ticketMedio, mensagemCliente, resumoMes, informeMes, faixasHorario,
   kmEstimado, etaMin, extrairGeo, PLANOS, taxaChamado, custoPlanos, kmCorrida,
@@ -21,7 +21,7 @@ const $ = s => document.querySelector(s);
 
 // Ninguém pode abrir o app escondido dentro de outro site (clique enganado). No Netlify o cabeçalho
 // frame-ancestors já barra; o espelho do GitHub Pages não manda cabeçalho, então o app se recusa aqui.
-if (window.top !== window.self) { document.documentElement.hidden = true; throw new Error('Marca aí não abre dentro de outro site.'); }
+if (window.top !== window.self) { document.documentElement.hidden = true; throw new Error('MotoExpress não abre dentro de outro site.'); }
 
 /* ============ Escrita segura ============ */
 function mudar(fn) {
@@ -109,7 +109,7 @@ const TITULOS = { corridas: 'Corridas', ganhos: 'Seus ganhos', apoio: 'Apoio e s
 let tema = (() => { try { return localStorage.getItem('marcaai:tema') === 'noite' ? 'noite' : 'sol'; } catch { return 'sol'; } })();
 function aplicarTema() {
   document.documentElement.dataset.tema = tema;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'sol' ? '#EEEFF2' : '#0E0F12');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'sol' ? '#FFFFFF' : '#0E0F12');
 }
 aplicarTema();
 
@@ -153,7 +153,7 @@ function montar() {
     <a class="pular" href="#view">Pular pro conteúdo</a>
     <header class="top">
       <div class="top-linha">
-        <div class="logo" translate="no">${ic('pin', 'class="pin"')}Marca aí</div>
+        <div class="logo" translate="no">${ic('pin', 'class="pin"')}MotoExpress</div>
         <button class="tema" role="switch" data-act="tema" aria-checked="${tema === 'sol'}" aria-label="Modo sol, tela clara pra ler no sol">${ic('sol')}<span>Modo sol</span><i class="mini-chave" aria-hidden="true"></i></button>
       </div>
       <div class="top-sub">
@@ -172,12 +172,12 @@ function montar() {
 /* ============ Instalar na tela inicial ============ */
 const cartaoInstalar = () => (jaInstalado() ? '' : `<section class="bloco instalar" data-instalar>
     <div class="instalar-icone" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="52" height="52"></div>
-    <div><h2>Marca aí na tela inicial</h2><p class="sub">Abre com um toque, em tela cheia, igual app de loja.</p></div>
+    <div><h2>MotoExpress na tela inicial</h2><p class="sub">Abre com um toque, em tela cheia, igual app de loja.</p></div>
     <button class="btn btn-sinal btn-sm" data-act="instalar">${ic('baixar')}Instalar</button>
   </section>`);
 function passoAPasso() {
   const iphone = ehIphone();
-  return `<h3 id="dlg-titulo">Pôr o Marca aí na tela inicial</h3>
+  return `<h3 id="dlg-titulo">Pôr o MotoExpress na tela inicial</h3>
     <ol class="passo-a-passo">${(iphone
       ? [`Toque no botão <b>Compartilhar</b> ${ic('compartilhar', 'class="em-linha"')} (embaixo no Safari, em cima no Chrome).`,
          'Role a lista e toque em <b>Adicionar à Tela de Início</b>.',
@@ -196,7 +196,7 @@ function telaBoasVindas() {
   const porKm = brl(frete(5) / 5);
   return `<main class="welcome cascata" data-tela="boas-vindas">
     <div class="logo">${ic('pin', 'class="pin"')}</div>
-    <h1 class="marca" translate="no">Marca<br><em>aí</em></h1>
+    <h1 class="marca" translate="no">Moto<br><em>Express</em></h1>
     <p class="lead">O app de entrega que trabalha pro motoboy.</p>
     <figure class="vitrine" aria-label="Exemplo de chamado: ${brl(frete(5))} por 5 km">
       <div class="placa" data-3d="14" data-giro aria-hidden="true">
@@ -343,7 +343,7 @@ const VIEWS = {
     apoio: () => `
       <button class="sos" data-act="sos">${ic('alerta')}<span><b>SOS</b>Emergência, acidente ou assalto. Liga pra polícia, SAMU ou manda sua localização pro seu contato.</span></button>
       <div data-live="mb-apoio"></div>
-      <section class="bloco"><h2>Seus direitos no Marca aí</h2>
+      <section class="bloco"><h2>Seus direitos no MotoExpress</h2>
         <ul class="direitos">
           <li>${ic('check')}<span>Você vê empresa, distância e valor antes de aceitar.</span></li>
           <li>${ic('check')}<span>Recusar ou deixar passar não gera punição nem bloqueio.</span></li>
@@ -708,7 +708,7 @@ const LIVE = {
   'conta-status': el => {
     const tel = nuvem.telefoneDaConta(), f = el.parentElement?.querySelector('[data-form="sms"]');
     if (f) f.hidden = !!tel;
-    html(el, tel ? `Protegida pelo telefone <b class="claro">${esc(telBonito(tel))}</b>. Trocou de celular? Abra o Marca aí no novo, vá em ${papel === 'moto' ? 'Perfil' : 'Empresa'} e entre com esse número: tudo continua lá.`
+    html(el, tel ? `Protegida pelo telefone <b class="claro">${esc(telBonito(tel))}</b>. Trocou de celular? Abra o MotoExpress no novo, vá em ${papel === 'moto' ? 'Perfil' : 'Empresa'} e entre com esse número: tudo continua lá.`
       : `Hoje sua conta fica só neste aparelho: se limpar o navegador ou trocar de celular, ${papel === 'moto' ? 'o histórico e os ganhos somem' : 'os chamados e o relatório somem'}. Ligue seu celular à conta pra não perder nada. Já usa o app em outro aparelho? Coloque o mesmo número pra entrar na conta de lá.`);
   },
   'em-turnos': el => {
@@ -1189,7 +1189,7 @@ const ACTS = {
     if (!inf.linhas.length) { toast('Ainda não tem corrida paga este mês pra entrar no informe.'); return; }
     const mes = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
     html(document.getElementById('impressao'), `<h1>Informe de ganhos: ${esc(mes)}</h1>
-      <p>${esc(p.nome)}${p.placa ? `, placa ${esc(p.placa)}` : ''}${p.moto ? `, ${esc(p.moto)}` : ''}. Gerado pelo Marca aí em ${dia(Date.now())} às ${hora(Date.now())}.</p>
+      <p>${esc(p.nome)}${p.placa ? `, placa ${esc(p.placa)}` : ''}${p.moto ? `, ${esc(p.moto)}` : ''}. Gerado pelo MotoExpress em ${dia(Date.now())} às ${hora(Date.now())}.</p>
       <table><thead><tr><th>Data</th><th>Empresa</th><th class="v">Km</th><th class="v">Valor</th></tr></thead><tbody>
       ${inf.linhas.map(l => `<tr><td>${dia(l.em)} ${hora(l.em)}</td><td>${esc(l.empresa)}${l.cancelada ? ' (cancelada, deslocamento)' : ''}</td><td class="v">${km(l.km)}</td><td class="v">${brl(l.valor)}</td></tr>`).join('')}
       <tr class="tot"><td colspan="2">${inf.corridas} ${inf.corridas === 1 ? 'entrega' : 'entregas'}</td><td class="v">${km(inf.km)}</td><td class="v">${brl(inf.bruto)}</td></tr>
@@ -1221,7 +1221,7 @@ const ACTS = {
   },
   instalar: async () => {
     const r = await instalar();
-    if (r === 'aceitou') toast('Pronto. O Marca aí está na sua tela inicial.');
+    if (r === 'aceitou') toast('Pronto. O MotoExpress está na sua tela inicial.');
     else if (r === 'manual') dialogo(passoAPasso());
   },
   simKm: el => {
@@ -1287,7 +1287,7 @@ const ACTS = {
     // \uFEFF faz o Excel abrir os acentos certinho.
     const url = URL.createObjectURL(new Blob(['\uFEFF' + csvEmpresa(S().calls, S().empresa.nome, de, ate)], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
-    a.href = url; a.download = `marca-ai-entregas-${nome.replace(/\W+/g, '-')}.csv`;
+    a.href = url; a.download = `motoexpress-entregas-${nome.replace(/\W+/g, '-')}.csv`;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   },
@@ -1295,7 +1295,7 @@ const ACTS = {
     const { de, ate, nome } = datasPeriodo(periodo), emp = S().empresa;
     const r = relatorioEmpresa(S().calls, emp.nome, de, ate, S().turnos);
     html(document.getElementById('impressao'), `<h1>Relatório de entregas: ${esc(nome)}</h1>
-      <p>${esc(emp.nome)}${emp.endereco ? `, ${esc(emp.endereco)}` : ''}. Gerado pelo Marca aí em ${dia(Date.now())} às ${hora(Date.now())}.</p>
+      <p>${esc(emp.nome)}${emp.endereco ? `, ${esc(emp.endereco)}` : ''}. Gerado pelo MotoExpress em ${dia(Date.now())} às ${hora(Date.now())}.</p>
       <table><tbody>
         <tr><td>Chamados</td><td class="v">${r.chamados}</td></tr>
         <tr><td>Entregas feitas</td><td class="v">${r.paradas}</td></tr>
@@ -1406,7 +1406,7 @@ const ACTS = {
   },
   cartao: () => {
     const p = S().profile, n = S().calls.filter(c => c.motoboy && c.status === 'entregue').length;
-    const txt = `${p.nome}, motoboy no Marca aí.${p.moto ? ` Moto ${p.moto}` : ''}${p.placa ? `, placa ${p.placa}` : ''}.${n ? ` ${n} entregas feitas pelo app.` : ''} Precisa de entrega? Me chama pelo Marca aí: ${location.origin}${location.pathname}`;
+    const txt = `${p.nome}, motoboy no MotoExpress.${p.moto ? ` Moto ${p.moto}` : ''}${p.placa ? `, placa ${p.placa}` : ''}.${n ? ` ${n} entregas feitas pelo app.` : ''} Precisa de entrega? Me chama pelo MotoExpress: ${location.origin}${location.pathname}`;
     if (navigator.share) navigator.share({ text: txt }).catch(() => {});
     else location.href = `https://wa.me/?text=${encodeURIComponent(txt)}`;
   },

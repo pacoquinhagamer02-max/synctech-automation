@@ -1107,3 +1107,84 @@ html{scroll-padding-top:72px;scroll-padding-bottom:calc(170px + var(--safe-b))}
 .pedido-abrir::after{content:"";position:absolute;inset:0;border-radius:24px}
 .pedido-abrir:focus-visible{outline:none}
 .pedido:has(.pedido-abrir:focus-visible){outline:3px solid var(--faixa);outline-offset:3px}
+
+/* ============ MotoExpress (27/11/2026) ============
+   Pedido do Rafael: nome MotoExpress; branco prevalece, preto e amarelo só nos detalhes.
+   Amarelo nunca vira cor de texto sobre branco (não dá pra ler): ele é fundo, com texto preto em cima. */
+:root{
+  --laranja:#FFC800; --laranja-claro:#FFD84D; --laranja-escuro:#E0A800; --laranja-tinta:rgba(255,200,0,.18);
+  --sinal:#FFC800; --sinal-claro:#FFD84D; --sinal-borda:#E0A800; --sinal-tinta:#14151A;
+  --sinal-texto:#FFD84D; --info-texto:#FFD84D;
+}
+:root[data-tema="sol"]{
+  --asfalto:#FFFFFF; --asfalto2:#FFFFFF; --asfalto3:#F5F5F6; --asfalto4:#E7E7EA; --linha:#E3E3E6;
+  --faixa:#14151A; --mudo:#5F6470; --placeholder:#6B7079;
+  --sinal-texto:#14151A; --info-texto:#14151A;
+  --cartao-sombra:0 0 0 1px #ECECEF,0 8px 22px -16px rgba(16,24,40,.18);
+  --fundo-transp:rgba(255,255,255,0);
+}
+/* Texto preto em cima do amarelo (nos dois temas) */
+.tabs button[data-aba="novo"],:root .tabs button[data-aba="novo"][aria-current="page"],:root[data-tema="sol"] .tabs button[data-aba="novo"][aria-current="page"],
+.chips button[aria-pressed="true"],.welcome .marca em,.promessas li svg,.direitos li svg,.painel .destaque,.pular,.atalho-seta.laranja,
+.tipo-btn.destaque,.pill.cheia,.folha-escura .pill.cheia,.folha-escura .pill.cheia.andando,.folha-escura .pill.cheia.aberto,
+.redondo.laranja,.deslize-texto,.deslize-texto span,.deslize.armado .deslize-texto span{color:#14151A}
+.pill.cheia,.folha-escura .pill.cheia,.folha-escura .pill.cheia.andando,.folha-escura .pill.cheia.aberto,.chips button[aria-pressed="true"],.pular{background:var(--laranja)}
+.tipo-btn.destaque small{color:#3A3B40}
+.tipo-btn.destaque .tipo-icone{background:#14151A;color:#FFC800}
+.tipo-icone{background:var(--laranja-tinta);color:#14151A}
+.deslize-alca{color:#14151A}
+.welcome .marca em{box-shadow:0 8px 20px -10px rgba(224,168,0,.8)}
+.tabs button[data-aba="novo"]{box-shadow:0 0 0 5px var(--carvao),0 10px 20px -8px rgba(224,168,0,.8)}
+.deslize{box-shadow:0 12px 24px -14px rgba(224,168,0,.9)}
+.placa,:root[data-tema="sol"] .placa,.cartao-oferta{box-shadow:0 16px 32px -22px rgba(224,168,0,.9)}
+.tabs :focus-visible,.folha-escura :focus-visible,.saldo :focus-visible{outline-color:#FFC800}
+
+/* Modo claro: branco em tudo; preto só em ícones, títulos e no item escolhido */
+:root[data-tema="sol"] .top{background:rgba(255,255,255,.92);box-shadow:0 1px 0 #EFEFF1}
+:root[data-tema="sol"] :is(.tema svg,.btn-fantasma > svg:first-child,.chip-icone,.atalho-arte,.pedido-icone,.rastreio svg){color:#14151A}
+:root[data-tema="sol"] .atalho-arte{background:repeating-linear-gradient(135deg,rgba(255,200,0,.30) 0 6px,rgba(255,200,0,.10) 6px 12px)}
+:root[data-tema="sol"] .pedido-icone{background:var(--laranja)}
+:root[data-tema="sol"] .inp:focus{border-color:#14151A;box-shadow:0 0 0 3px rgba(255,200,0,.45)}
+:root[data-tema="sol"] .busca:focus-within{box-shadow:0 0 0 2px #14151A,0 0 0 5px rgba(255,200,0,.45)}
+:root[data-tema="sol"] .aviso{border-left-color:var(--laranja)}
+:root[data-tema="sol"] .cartao-oferta,:root[data-tema="sol"] .placa{border-color:var(--laranja)}
+:root[data-tema="sol"] .linha-tempo li.feito i{background:#14151A;border-color:#14151A}
+:root[data-tema="sol"] .linha-tempo li.agora i{border-color:#14151A;box-shadow:0 0 0 4px rgba(255,200,0,.55)}
+:root[data-tema="sol"] .passos li.feito::before{background:#14151A;border-color:#14151A}
+:root[data-tema="sol"] .passos li.agora::before{border-color:#14151A;box-shadow:0 0 0 4px rgba(255,200,0,.55)}
+:root[data-tema="sol"] .rota li::before,:root[data-tema="sol"] .oferta-rota li.loja-ponto::before{border-color:#14151A}
+
+/* Barra de abas branca, item escolhido em preto, "+" amarelo */
+:root[data-tema="sol"]{--carvao:#FFFFFF}
+:root[data-tema="sol"] .tabs{background:#FFFFFF;box-shadow:0 0 0 1px #E7E7EA,0 18px 36px -18px rgba(16,24,40,.35)}
+:root[data-tema="sol"] .tabs button{color:#5F6470}
+:root[data-tema="sol"] .tabs button[aria-current="page"]:not([data-aba="novo"]){color:#FFFFFF;background:#14151A}
+:root[data-tema="sol"] .tabs button[data-aba="novo"]{box-shadow:0 0 0 5px #FFFFFF,0 0 0 6px #E7E7EA,0 10px 20px -8px rgba(224,168,0,.8)}
+:root[data-tema="sol"] .tabs :focus-visible{outline-color:#14151A}
+
+/* Painéis que eram escuros (rastreio, corrida) ficam brancos no modo claro */
+:root[data-tema="sol"] .folha-escura,:root[data-tema="sol"] .passos ~ .bloco{background:#FFFFFF;color:#14151A;
+  --faixa:#14151A;--mudo:#5F6470;--asfalto2:#FFFFFF;--asfalto3:#F5F5F6;--asfalto4:#E7E7EA;--linha:#E3E3E6;--sinal-texto:#14151A;--ok-texto:#0F6B35;
+  box-shadow:0 0 0 1px #ECECEF,0 -10px 30px -16px rgba(16,24,40,.28)}
+:root[data-tema="sol"] .folha-escura::before,:root[data-tema="sol"] .passos ~ .bloco::before{background:#E3E3E6}
+:root[data-tema="sol"] .folha-escura .btn-fantasma,:root[data-tema="sol"] .passos ~ .bloco .btn-fantasma{--cor:#F5F5F6;--tinta:#14151A}
+:root[data-tema="sol"] .folha-escura .btn-azul,:root[data-tema="sol"] .passos ~ .bloco .btn-azul{--cor:#14151A;--tinta:#fff}
+:root[data-tema="sol"] .folha-escura :is(.aviso,.rastreio,.espera-box),:root[data-tema="sol"] .passos ~ .bloco :is(.aviso,.rastreio){background:#F5F5F6}
+:root[data-tema="sol"] .folha-escura .passos li.agora{color:#14151A}
+:root[data-tema="sol"] .motoboy-linha{border-top-color:#ECECEF}
+:root[data-tema="sol"] .avatar{background:var(--laranja);color:#14151A}
+:root[data-tema="sol"] .redondo{background:#14151A;color:#FFFFFF}
+:root[data-tema="sol"] .redondo.laranja{background:var(--laranja);color:#14151A}
+:root[data-tema="sol"] .folha-escura :focus-visible{outline-color:#14151A}
+
+/* Detalhes pretos que continuam: botão secundário escuro, chave Online, aviso flutuante e cartão de saldo */
+:root[data-tema="sol"] .btn-azul{--cor:#14151A;--tinta:#fff}
+:root[data-tema="sol"] .online-pill,:root[data-tema="sol"] .toast,:root[data-tema="sol"] .saldo{background:#14151A;color:#fff}
+:root[data-tema="sol"] .saldo :focus-visible{outline-color:#FFC800}
+.btn-sinal,:root[data-tema="sol"] .btn-sinal{--cor:var(--laranja);--tinta:#14151A;box-shadow:0 10px 22px -12px rgba(224,168,0,.85)}
+.btn-sinal > svg:first-child{color:#14151A}
+.saldo .btn{--tinta:#14151A}
+.painel .destaque b,.painel .destaque b small,.painel .destaque span{color:#14151A}
+@media (hover:hover){:root[data-tema="sol"] .tabs button:hover{color:#14151A}:root[data-tema="sol"] .tabs button[aria-current="page"]:not([data-aba="novo"]):hover{color:#fff}}
+.tema{white-space:nowrap}
+.top .logo{font-size:clamp(21px,6.4vw,28px);white-space:nowrap}

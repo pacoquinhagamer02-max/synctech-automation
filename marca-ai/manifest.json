@@ -1,12 +1,12 @@
 {
-  "name": "Marca aí",
-  "short_name": "Marca aí",
-  "description": "O app de entrega que trabalha pro motoboy.",
+  "name": "MotoExpress",
+  "short_name": "MotoExpress",
+  "description": "MotoExpress: delivery, entregas e corridas de moto.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0A0A0A",
+  "background_color": "#FFFFFF",
   "theme_color": "#0A0A0A",
   "lang": "pt-BR",
   "icons": [
