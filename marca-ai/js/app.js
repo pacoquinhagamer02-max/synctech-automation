@@ -106,10 +106,10 @@ const ABAS = {
 };
 const TITULOS = { corridas: 'Corridas', ganhos: 'Seus ganhos', apoio: 'Apoio e segurança', perfil: 'Seu perfil', novo: 'Chamar motoboy', chamados: 'Seus chamados', loja: 'Dados da empresa' };
 // Modo sol: preferência deste aparelho (só conveniência, não é dado do app).
-let tema = (() => { try { return localStorage.getItem('marcaai:tema') === 'sol' ? 'sol' : 'noite'; } catch { return 'noite'; } })();
+let tema = (() => { try { return localStorage.getItem('marcaai:tema') === 'noite' ? 'noite' : 'sol'; } catch { return 'sol'; } })();
 function aplicarTema() {
   document.documentElement.dataset.tema = tema;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'sol' ? '#FFFFFF' : '#0A0A0A');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'sol' ? '#EEEFF2' : '#0E0F12');
 }
 aplicarTema();
 

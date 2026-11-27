@@ -682,3 +682,215 @@ dialog#dialogo[open] .folha{animation:sobe .5s var(--mola)}
 .conta form[hidden]{display:none}
 select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:30px}
 #recaptcha-sms:empty{display:none}
+
+/* ============ Visual "Entregas" (27/11/2026) ============
+   Modelo pedido pelo Rafael (referência de app de entregas, desenhado no Claude Design):
+   fundo claro gelo, cartões brancos bem arredondados com sombra macia, laranja de destaque,
+   barra de abas escura flutuante com o "+" redondo no meio (empresa), painel escuro na corrida.
+   Modo claro é o padrão; o escuro segue a mesma estrutura. Esta camada vem por último e manda. */
+:root{
+  --fonte:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --laranja:#FF5A1F; --laranja-claro:#FF7A45; --laranja-escuro:#E2470E; --laranja-tinta:rgba(255,90,31,.1);
+  --carvao:#15161A; --carvao2:#202228; --carvao3:#2B2D34;
+  --sinal:var(--laranja); --sinal-claro:var(--laranja-claro); --sinal-borda:var(--laranja-escuro); --sinal-tinta:#FFFFFF;
+  --verde:#22B45E; --verde-borda:#178A47; --freio:#E5372B;
+  /* escuro */
+  --asfalto:#0E0F12; --asfalto2:#17181C; --asfalto3:#202228; --asfalto4:#2B2D34; --linha:#3A3D45;
+  --faixa:#F4F5F7; --mudo:#9CA1AA; --placeholder:#6F747D; --fantasma-borda:transparent;
+  --sinal-texto:#FF7A45; --ok-texto:#5FD592; --erro-texto:#FF8A80; --info-texto:#FF7A45;
+  --hairline:rgba(255,255,255,.06); --bandeja:transparent; --sombra-t:0,0,0; --grao:0; --farol:transparent;
+  --cartao-sombra:0 0 0 1px rgba(255,255,255,.05);
+  --fundo-transp:rgba(14,15,18,0);
+}
+:root[data-tema="sol"]{
+  --asfalto:#EEEFF2; --asfalto2:#FFFFFF; --asfalto3:#F3F4F6; --asfalto4:#E5E7EB; --linha:#D5D8DE;
+  --faixa:#14151A; --mudo:#7A7F89; --placeholder:#A0A5AE;
+  --sinal-texto:#E2470E; --ok-texto:#178A47; --erro-texto:#C62D22; --info-texto:#E2470E;
+  --hairline:rgba(20,21,26,.06); --sombra-t:16,24,40;
+  --cartao-sombra:0 1px 2px rgba(16,24,40,.04),0 10px 28px -14px rgba(16,24,40,.16);
+  --fundo-transp:rgba(238,239,242,0);
+}
+html{color-scheme:dark}
+:root[data-tema="sol"]{color-scheme:light}
+html,body{background:var(--asfalto)}
+body{font-family:var(--fonte);letter-spacing:-.01em}
+body::after{display:none}
+.num,.logo,.welcome .marca,.mini b,.meta .topo b,.placa .valor,.relogio,.saldo b,.hist b,.item-oferta b,.codigo,.codigo-inp,
+.sos b,.preco .total b,.plano-preco b,.btn,.painel b,.olho,.sim-valor b,.rastreio-titulo,.motoboy-card .avatar,
+.parada-extra legend,.placa .porhora b,.passo-km .inp{font-family:var(--fonte)}
+.mini b,.meta .topo b,.placa .valor,.relogio,.saldo b,.hist b,.item-oferta b,.preco .total b,.plano-preco b,.painel b,.sim-valor b,.welcome .marca,.logo{font-weight:800;letter-spacing:-.03em}
+:focus-visible{outline-color:var(--laranja)}
+
+/* Topo */
+.top{background:color-mix(in srgb,var(--asfalto) 88%,transparent);box-shadow:none}
+.logo .pin{filter:none;color:var(--laranja)}
+.tema{border:0;background:var(--asfalto2);box-shadow:var(--cartao-sombra);border-radius:999px}
+.tema svg{color:var(--laranja)}
+.tema[aria-checked="true"]{background:var(--asfalto2);color:var(--faixa);box-shadow:var(--cartao-sombra)}
+.tema[aria-checked="true"] svg{color:var(--laranja)}
+.tema .mini-chave{background:var(--asfalto4);box-shadow:none}
+.tema[aria-checked="true"] .mini-chave{background:var(--laranja)}
+.tema[aria-checked="true"] .mini-chave::after{background:#fff}
+
+/* Cartões */
+.bloco,.chamado,.status,.status + .raio,.plano,.painel li,.mapa-vivo{background:var(--asfalto2);border-radius:24px;box-shadow:var(--cartao-sombra);margin-bottom:14px}
+.plano.atual{box-shadow:0 0 0 2px var(--laranja),var(--cartao-sombra)}
+.mini{background:var(--asfalto3);border-radius:16px;box-shadow:none}
+.mapa-vivo{background:var(--asfalto3)}
+.linha,.hist li{border-color:var(--asfalto4)}
+
+/* Botões: pílula lisa, cheia de cor, sombra colorida (sem a tecla 3D antiga) */
+.btn{--poco:transparent;--cor:var(--asfalto3);--tinta:var(--faixa);
+  min-height:56px;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:700;letter-spacing:-.01em;
+  background:var(--cor);color:var(--tinta);box-shadow:none;transition:transform .15s var(--mola),filter .2s,background .2s}
+.btn::before,.btn::after{display:none}
+.btn:active:not(:disabled){transform:scale(.97);padding:12px 22px}
+.btn > svg:first-child{width:22px;height:22px;padding:0;border-radius:0;background:none;box-shadow:none;filter:none;color:currentColor}
+.btn-sinal{--cor:var(--laranja);--tinta:#fff;box-shadow:0 10px 22px -10px rgba(255,90,31,.7)}
+.btn-sinal > svg:first-child{background:none;color:#fff;filter:none;box-shadow:none}
+.btn-ok{--cor:var(--verde);--tinta:#fff;box-shadow:0 10px 22px -10px rgba(34,180,94,.6)}
+.btn-ok > svg:first-child{background:none;color:#fff;filter:none}
+.btn-freio{--cor:var(--freio);--tinta:#fff}
+.btn-azul{--cor:var(--carvao);--tinta:#fff}
+.btn-fantasma{--cor:var(--asfalto3);--tinta:var(--faixa)}
+.btn-fantasma > svg:first-child{background:none;color:var(--laranja)}
+:root[data-tema="sol"] .btn{box-shadow:none}
+:root[data-tema="sol"] .btn-sinal{box-shadow:0 10px 22px -10px rgba(255,90,31,.7)}
+:root[data-tema="sol"] .btn-ok{box-shadow:0 10px 22px -10px rgba(34,180,94,.6)}
+:root[data-tema="sol"] .btn-fantasma{--cor:#F1F2F4;--tinta:#14151A}
+:root[data-tema="sol"] .btn-fantasma > svg:first-child{background:none;color:var(--laranja)}
+.btn-sm{min-height:48px;font-size:15px;padding:8px 16px}
+.btn-sm:active:not(:disabled){padding:8px 16px}
+.btn-sm > svg:first-child{width:20px;height:20px;padding:0}
+.btn-online{min-height:64px;font-size:20px}
+.btn-online > svg:first-child{width:26px;height:26px;padding:0}
+.passo-km .btn{min-height:52px;font-size:26px;padding:0}
+.saldo .btn{--cor:var(--laranja);--tinta:#fff}
+@media (hover:hover){.btn:hover:not(:disabled){filter:brightness(1.05)}.btn:hover:not(:disabled) > svg:first-child{transform:none}}
+
+/* Barra de abas: ilha escura, ativo em laranja, "+" redondo no meio pra empresa */
+.tabs{background:var(--carvao);border-radius:30px;padding:8px;gap:2px;box-shadow:0 18px 36px -14px rgba(16,24,40,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-tema="sol"] .tabs{background:var(--carvao)}
+.tabs button{color:#8D919A;font-size:11.5px;font-weight:600;border-radius:22px;padding:7px 2px 6px}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current="page"],:root[data-tema="sol"] .tabs button[aria-current="page"]{background:transparent;color:var(--laranja);box-shadow:none;animation:none}
+.tabs .dot{box-shadow:0 0 0 3px var(--carvao)}
+.tabs button[data-aba="chamados"]{order:1}
+.tabs button[data-aba="novo"]{order:2;font-size:0;align-self:center;justify-self:center;width:56px;height:56px;padding:0;border-radius:50%;
+  background:var(--laranja);color:#fff;box-shadow:0 0 0 5px var(--carvao),0 10px 20px -6px rgba(255,90,31,.7);justify-content:center}
+.tabs button[data-aba="novo"] svg{width:28px;height:28px}
+.tabs button[data-aba="novo"][aria-current="page"]{background:var(--laranja);color:#fff;box-shadow:0 0 0 5px var(--carvao),0 0 0 7px rgba(255,90,31,.35)}
+.tabs button[data-aba="loja"]{order:3}
+@media (hover:hover){.tabs button:hover{color:#fff}}
+
+/* Formulários */
+.inp,:root[data-tema="sol"] .inp{background:var(--asfalto3);border:1.5px solid transparent;border-radius:16px;box-shadow:none}
+.inp:focus{border-color:var(--laranja);background:var(--asfalto2)}
+.check{background:var(--asfalto3);border-radius:16px;box-shadow:none}
+.check input{accent-color:var(--laranja)}
+.campo > span{color:var(--mudo);font-weight:600;font-size:13px}
+
+/* Estados */
+.pill,.tag{box-shadow:none;font-weight:600}
+.pill.aberto,.pill.andando,.tag.info{background:var(--laranja-tinta);color:var(--sinal-texto)}
+.pill.entregue,.tag.boa{background:rgba(34,180,94,.12);color:var(--ok-texto)}
+.pill.cancelado,.tag.ruim{background:rgba(229,55,43,.12);color:var(--erro-texto)}
+.tag{background:var(--asfalto3)}
+.codigo{background:var(--asfalto3);color:var(--sinal-texto);box-shadow:none;border-radius:14px}
+.rastreio,.mapa-aviso{background:var(--laranja-tinta);box-shadow:none;border-radius:16px}
+.rastreio svg{color:var(--laranja)}
+.rastreio.chegando{background:rgba(34,180,94,.12)}
+.aviso{background:var(--asfalto3);border-left-color:var(--laranja);border-radius:0 16px 16px 0}
+.perto{background:var(--asfalto3);box-shadow:none;border-radius:16px}
+.preco{background:var(--asfalto3);box-shadow:none;border-radius:16px}
+.preco .total b,.falta b,.lucro,.link,.plano-preco b,.sim-valor b,.painel b{color:var(--sinal-texto)}
+.espera-box{background:var(--asfalto3);box-shadow:none;border-radius:16px}
+
+/* Status do motoboy: chave grande laranja, como "Online" do modelo */
+.chave,:root[data-tema="sol"] .chave:not([aria-checked="true"]){background:var(--asfalto4);box-shadow:none}
+.chave[aria-checked="true"],:root[data-tema="sol"] .chave[aria-checked="true"]{background:var(--laranja)}
+.chave::after,:root[data-tema="sol"] .chave::after{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.status.on .txt b::before{background:var(--verde);box-shadow:0 0 0 4px rgba(34,180,94,.2)}
+.barra,.contagem{background:var(--asfalto4);box-shadow:none}
+.barra i,.contagem i{background:var(--laranja)}
+
+/* Raio: controle segmentado (escolhido em pílula escura) */
+.status + .raio{padding:6px;gap:4px}
+.raio button{background:transparent;box-shadow:none;border-radius:999px;color:var(--faixa);font-weight:600;min-width:0;flex:1}
+.raio > span{flex-basis:100%;padding:4px 8px 2px}
+.campo .raio{background:var(--asfalto3);border-radius:999px;padding:5px;gap:4px}
+.raio button[aria-pressed="true"],.raio button[aria-checked="true"]{background:var(--faixa);color:var(--asfalto2);box-shadow:none}
+.raio button[aria-pressed="true"]::before,.raio button[aria-checked="true"]::before{display:none}
+.chips button{background:var(--asfalto3);box-shadow:none}
+.chips button[aria-pressed="true"]{background:var(--laranja);color:#fff;box-shadow:none}
+.chips button[aria-pressed="true"]::before{display:none}
+@media (hover:hover){.raio button:hover{background:var(--asfalto3)}.raio button[aria-pressed="true"]:hover,.raio button[aria-checked="true"]:hover{background:var(--faixa)}}
+
+/* Oferta: cartão branco com borda laranja e valor grande (no lugar da placa Mercosul) */
+.placa,:root[data-tema="sol"] .placa{background:var(--asfalto2);color:var(--faixa);border:2px solid var(--laranja);border-radius:24px;box-shadow:0 14px 30px -18px rgba(255,90,31,.55)}
+.placa .faixa-azul{background:transparent;color:var(--faixa);padding:14px 16px 0;font-size:13px}
+.placa .faixa-azul span:first-child{background:var(--laranja-tinta);color:var(--sinal-texto);padding:4px 10px;border-radius:999px;font-weight:700}
+.placa .faixa-azul span:last-child{color:var(--mudo);font-weight:600}
+.placa .valor{text-align:left;font-size:52px;padding:8px 16px 0;text-shadow:none;letter-spacing:-.04em}
+.placa .porkm,.placa .porhora{text-align:left;color:var(--mudo);padding:2px 16px 14px;background:none;margin:0;font-weight:500}
+.placa .porhora{padding-top:0}
+.placa[data-3d]::after{display:none}
+.oferta .placa{transform:none}
+.vitrine .placa{width:80%}
+.rota li::before{background:var(--asfalto2);border:3px solid var(--laranja);box-shadow:none;width:14px;height:14px}
+.rota li:last-child::before{background:var(--faixa);border-color:var(--faixa);border-radius:50%;box-shadow:none}
+.rota li:not(:last-child)::after{border-left-color:var(--linha)}
+.item-oferta{background:var(--asfalto2);box-shadow:var(--cartao-sombra);border-radius:18px}
+.item-oferta b{color:var(--faixa)}
+
+/* Deslize pra aceitar: pílula laranja, alça branca redonda */
+.deslize{background:var(--laranja);border-radius:999px;box-shadow:0 12px 24px -12px rgba(255,90,31,.8)}
+.deslize-rastro{background:var(--laranja-escuro);border-radius:999px}
+.deslize-texto,.deslize-texto span{color:#fff;font-weight:700}
+.deslize-texto span{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none}
+.deslize-alca{background:#fff;color:var(--laranja);border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.deslize.armado .deslize-texto span{color:#fff}
+.semPunicao{color:var(--mudo)}
+
+/* Corrida em andamento: etapas finas e painel escuro (bottom sheet) logo abaixo do mapa */
+.passos li::before{height:4px;background:var(--asfalto4)}
+.passos li.feito::before{background:var(--laranja);box-shadow:none}
+.passos li.agora::before{background:linear-gradient(90deg,var(--laranja) 50%,var(--asfalto4) 50%);background-size:200% 100%}
+.passos li.agora{color:var(--faixa);font-weight:700}
+.passos ~ .bloco{background:var(--carvao);color:#F4F5F7;border-radius:28px;position:relative;z-index:1;
+  --faixa:#F4F5F7;--mudo:#9CA1AA;--asfalto2:var(--carvao);--asfalto3:var(--carvao2);--asfalto4:var(--carvao3);--sinal-texto:#FF7A45;--ok-texto:#5FD592}
+.passos ~ .bloco::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--carvao3);margin:-6px auto 12px}
+.passos ~ .bloco .btn-fantasma,:root[data-tema="sol"] .passos ~ .bloco .btn-fantasma{--cor:var(--carvao2);--tinta:#fff}
+.passos ~ .bloco .btn-azul{--cor:var(--carvao2)}
+.passos ~ .bloco .aviso,.passos ~ .bloco .rastreio{background:var(--carvao2)}
+.relogio.ganho{color:var(--sinal-texto);text-shadow:none}
+
+/* Ganhos: cartão escuro com valor grande */
+.saldo{background:var(--carvao);color:#fff;border-radius:28px;box-shadow:0 18px 36px -18px rgba(16,24,40,.6)}
+.saldo::after{border-color:rgba(255,90,31,.25)}
+.saldo::before{display:none}
+.saldo small{color:#9CA1AA}
+.barras i{background:var(--asfalto4);box-shadow:none}
+.barras div.hoje i{background:var(--laranja);box-shadow:none}
+
+/* Entrada, radar, SOS, folha e aviso flutuante */
+.welcome .marca em{background:var(--laranja);color:#fff;box-shadow:0 8px 20px -8px rgba(255,90,31,.7);transform:none;border-radius:14px}
+.promessas li svg,.direitos li svg{background:var(--laranja);color:#fff;box-shadow:none}
+.painel .destaque{background:var(--laranja);color:#fff;transform:none;box-shadow:0 14px 30px -16px rgba(255,90,31,.8)}
+.painel .destaque b,.painel .destaque b small,.painel .destaque span{color:#fff}
+.radar .onda,:root[data-tema="sol"] .radar .onda{background:var(--asfalto2);border-color:var(--laranja);box-shadow:var(--cartao-sombra)}
+.radar .onda::before,.radar .onda::after{border-color:var(--laranja)}
+.radar svg{color:var(--laranja)}
+.radar::before,.radar::after{opacity:.35}
+.sos{border:0;border-radius:24px;background:var(--freio);box-shadow:0 14px 28px -14px rgba(229,55,43,.8)}
+.folha{background:var(--asfalto2);border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(16,24,40,.25)}
+.folha::before{background:var(--asfalto4)}
+.toast{background:var(--carvao);color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);border-radius:18px}
+.estrelas button.on{color:var(--laranja);text-shadow:none}
+.pular{background:var(--laranja);color:#fff}
+.motoboy-card .avatar{background:var(--laranja-tinta);color:var(--sinal-texto);box-shadow:none;border-radius:50%}
+.servidor-conectando::before,.gps-pedindo::before{background:var(--laranja)}
+/* Ajustes do visual Entregas: o "+" ganha da regra de aba ativa; raio sem quebrar "4 km". */
+:root .tabs button[data-aba="novo"],:root[data-tema="sol"] .tabs button[data-aba="novo"][aria-current="page"],:root .tabs button[data-aba="novo"][aria-current="page"]{background:var(--laranja);color:#fff}
+.raio button{white-space:nowrap}
+:root:not([data-tema="sol"]) .raio button[aria-pressed="true"],:root:not([data-tema="sol"]) .raio button[aria-checked="true"]{background:#FFFFFF;color:#14151A}

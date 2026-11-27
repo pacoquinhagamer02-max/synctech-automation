@@ -219,8 +219,8 @@ function desenhar(m, t) {
   const x0 = Math.floor((-ox) / lado), y0 = Math.floor((-oy) / lado);
   const x1 = Math.floor((w - ox) / lado), y1 = Math.floor((h - oy) / lado);
   ctx.save();
-  // Mapa preto e branco nos dois temas: a rota amarela salta.
-  ctx.filter = escuro ? 'invert(1) grayscale(1) brightness(.8) contrast(1.25)' : 'grayscale(1) contrast(1.1)';
+  // Mapa cinza claro (ou escuro no modo noite): a rota laranja salta.
+  ctx.filter = escuro ? 'invert(1) grayscale(1) brightness(.75) contrast(1.15)' : 'grayscale(1) brightness(1.06) contrast(.88)';
   for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
     const img = bloco(tz, x, y, m);
     if (img) ctx.drawImage(img, Math.round(ox + x * lado), Math.round(oy + y * lado), Math.ceil(lado) + 1, Math.ceil(lado) + 1);
@@ -238,14 +238,14 @@ function desenhar(m, t) {
     }
     const linha = (inicio ? [inicio, ...pts] : pts).map(tela);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    for (const [cor, larg] of [['#15171A', 9], ['#FFC21A', 5]]) {
+    for (const [cor, larg] of [['#FFFFFF', 10], ['#FF5A1F', 5]]) {
       ctx.beginPath(); linha.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
       ctx.strokeStyle = cor; ctx.lineWidth = larg; ctx.stroke();
     }
   } else if (moto && m.destino && m.origemMoto) {
     // Sem rota (sem internet): linha tracejada reta até o destino.
     const a = tela(moto), b = tela(m.destino);
-    ctx.setLineDash([6, 8]); ctx.strokeStyle = '#FFC21A'; ctx.lineWidth = 3;
+    ctx.setLineDash([6, 8]); ctx.strokeStyle = '#FF5A1F'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
   }
 
@@ -268,10 +268,10 @@ function selo(ctx, texto) {
   ctx.font = '700 13px "Saira Condensed", Saira, system-ui, sans-serif';
   const lw = ctx.measureText(texto).width + 44, x = 10, y = 10, h = 28;
   ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
-  ctx.beginPath(); ctx.roundRect(x, y, lw, h, 14); ctx.fillStyle = '#FFC21A'; ctx.fill();
-  ctx.shadowColor = 'transparent'; ctx.lineWidth = 2; ctx.strokeStyle = '#0A0A0A'; ctx.stroke();
-  ctx.beginPath(); ctx.arc(x + 15, y + h / 2, 4, 0, Math.PI * 2); ctx.fillStyle = '#0A0A0A'; ctx.fill();
-  ctx.fillStyle = '#0A0A0A'; ctx.fillText(texto, x + 25, y + 19);
+  ctx.beginPath(); ctx.roundRect(x, y, lw, h, 14); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.beginPath(); ctx.arc(x + 15, y + h / 2, 4, 0, Math.PI * 2); ctx.fillStyle = '#FF5A1F'; ctx.fill();
+  ctx.fillStyle = '#14151A'; ctx.fillText(texto, x + 25, y + 19);
   ctx.restore();
 }
 
@@ -279,8 +279,8 @@ function pino(ctx, p, tipo) {
   ctx.save(); ctx.translate(p.x, p.y);
   ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
   if (tipo === 'loja') {
-    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fillStyle = '#FFC21A'; ctx.fill();
-    ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = '#231A00'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fillStyle = '#FF5A1F'; ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
     ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(-6, -1, 12, 7); ctx.moveTo(-7, -1); ctx.lineTo(-5, -6); ctx.lineTo(5, -6); ctx.lineTo(7, -1); ctx.stroke();
   } else {
     ctx.beginPath(); ctx.roundRect(-12, -12, 24, 24, 5); ctx.fillStyle = '#F5F3EA'; ctx.fill();
@@ -294,10 +294,10 @@ function motoIcone(ctx, p, rumo, t) {
   ctx.save(); ctx.translate(p.x, p.y);
   const pulso = (t % 1600) / 1600;
   ctx.beginPath(); ctx.arc(0, 0, 12 + pulso * 14, 0, Math.PI * 2);
-  ctx.fillStyle = `rgba(47,191,113,${0.35 * (1 - pulso)})`; ctx.fill();
+  ctx.fillStyle = `rgba(20,21,26,${0.25 * (1 - pulso)})`; ctx.fill();
   ctx.rotate(rumo * Math.PI / 180);
   ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
-  ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fillStyle = '#2FBF71'; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fillStyle = '#14151A'; ctx.fill();
   ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = '#F5F3EA'; ctx.stroke();
   // Seta pra onde a moto está indo.
   ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(5, 4); ctx.lineTo(0, 1.5); ctx.lineTo(-5, 4); ctx.closePath();
