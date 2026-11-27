@@ -59,6 +59,9 @@ export function frete(km, chuva, volta = false, paradas = 1) {
    Como no "Sob Demanda" do iFood e na cobrança na entrega da Borzo/Lalamove: a loja diz se o
    cliente já pagou ou se o motoboy cobra na porta, em dinheiro (com troco) ou na maquininha. */
 export const COBRANCAS = Object.freeze(['pago', 'dinheiro', 'maquininha']);
+// Tipo de serviço: delivery (pedido de comida/loja), entrega (pacote, documento) e corrida de moto (levar uma pessoa).
+export const TIPOS = Object.freeze(['delivery', 'entrega', 'corrida']);
+export const NOME_TIPO = Object.freeze({ delivery: 'Delivery', entrega: 'Entrega', corrida: 'Corrida de moto' });
 
 /** Troco que o motoboy precisa levar (dinheiro): "troco pra R$ 50" num pedido de R$ 37 → R$ 13. */
 export function trocoLevar(c) {

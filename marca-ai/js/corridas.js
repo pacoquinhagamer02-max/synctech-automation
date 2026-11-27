@@ -67,7 +67,8 @@ export function criarCorridas(armazem, { agora = Date.now } = {}) {
         status: 'aberto', criadoEm: agora(), lojaGeo: d.lojaGeo || null,
         preferidos: d.preferidos || [], preferidosUid: d.preferidosUid || [],
         prioridadeAte: (d.preferidos?.length || d.preferidosUid?.length) ? agora() + 30000 : null, teste: !!d.teste, turno: !!d.turno,
-        raioKm: RAIOS_BUSCA.includes(+d.raioKm) ? +d.raioKm : RAIO_BUSCA_PADRAO
+        raioKm: RAIOS_BUSCA.includes(+d.raioKm) ? +d.raioKm : RAIO_BUSCA_PADRAO,
+        tipo: ['delivery', 'entrega', 'corrida'].includes(d.tipo) ? d.tipo : 'delivery'
       };
       try { return { ok: true, id: await armazem.criar(corrida) }; }
       catch (e) { return falha(e?.motivo === 'recusado' ? 'recusado' : 'sem-conexao'); }

@@ -4,7 +4,7 @@ import { TABELA, LIMITES, ATIVOS, TAGS_BOAS, TAGS_RUINS, podeIr, frete, taxaEspe
   kmEstimado, etaMin, extrairGeo, PLANOS, taxaChamado, custoPlanos, kmCorrida,
   COBRANCAS, trocoLevar, avisoCobranca, estimativaCorrida, linkRastreio,
   alcance, raioOnda, perto, disponiveisNoRaio, RAIOS_MOTOBOY, RAIOS_BUSCA, RAIO_CONFERE_CHEGADA_M, RAIO_CLIENTE_M,
-  MAX_PARADAS, ABERTO_VALE_MS, FALTA_TURNO_MS, TENTAR_ENTREGA_MS, compensacaoTurno, distanciaKm, ordenarParadas, kmRota, TURNO, valorTurno, ganhoTurno, turnoAgora, relatorioEmpresa, csvEmpresa } from './regras.js';
+  TIPOS, NOME_TIPO, MAX_PARADAS, ABERTO_VALE_MS, FALTA_TURNO_MS, TENTAR_ENTREGA_MS, compensacaoTurno, distanciaKm, ordenarParadas, kmRota, TURNO, valorTurno, ganhoTurno, turnoAgora, relatorioEmpresa, csvEmpresa } from './regras.js';
 import { ligarGps, desligarGps, estadoGps, aoMudarGps, pegarPosicao } from './gps.js';
 import { mapaVivo, montarMapas, infoRota, aoMudarRota } from './mapa-vivo.js';
 import * as nuvem from './nuvem.js';
@@ -115,6 +115,16 @@ aplicarTema();
 
 // Rascunho pra "Chamar de novo": preenche o formulário uma vez e some.
 let rascunho = null;
+const TXT_TIPO = {
+  delivery: { h: 'Chamar delivery', coleta: 'Retirada', entrega: 'Entrega', cliente: 'Cliente', tel: 'WhatsApp do cliente', cta: 'Chamar delivery',
+    obs: 'Ex.: pedido grande, levar bag térmica, troco pra R$ 50…' },
+  entrega: { h: 'Chamar entrega', coleta: 'Retirada', entrega: 'Entrega', cliente: 'Quem recebe', tel: 'WhatsApp de quem recebe', cta: 'Chamar entrega',
+    obs: 'Ex.: envelope de documentos, caixa pequena, frágil…' },
+  corrida: { h: 'Chamar corrida de moto', coleta: 'Buscar o passageiro em', entrega: 'Levar até', cliente: 'Passageiro', tel: 'WhatsApp do passageiro', cta: 'Chamar corrida de moto',
+    obs: 'Ex.: passageiro com mochila, ponto de referência…' }
+};
+const ICONE_TIPO = { delivery: 'loja', entrega: 'caixa', corrida: 'perfil' };
+const DESC_TIPO = { delivery: 'Comida e pedidos', entrega: 'Pacotes e documentos', corrida: 'Levar uma pessoa' };
 // Entregas a mais do chamado em montagem (a 1ª fica nos campos principais do formulário).
 let paradasExtra = [];
 // Período do relatório da loja.
@@ -372,10 +382,16 @@ const VIEWS = {
       if (!S().empresa.nome) return formEmpresa('Comece pelos dados da sua empresa', 'Leva 30 segundos. O motoboy vê o nome e o endereço de retirada antes de aceitar.', 'Salvar e chamar motoboy');
       const rs = rascunho || {}; rascunho = null;
       const recentes = [...new Set(S().calls.filter(c => c.empresa === S().empresa.nome && !c.teste).sort((x, y) => y.criadoEm - x.criadoEm).map(c => c.entrega))].slice(0, 8);
-      return `<form class="bloco" data-form="chamado" novalidate>
-        <h2>Chamar motoboy</h2>
-        ${campo('coleta', 'Retirada', S().empresa.endereco, 'text', `placeholder="Endereço da sua loja…" maxlength="${LIMITES.endereco}" required autocomplete="off"`)}
-        ${campo('entrega', 'Entrega', rs.entrega || '', 'text', `placeholder="Rua, número, bairro…" maxlength="${LIMITES.endereco}" required list="enderecos" autocomplete="off"`)}
+      const tp = TIPOS.includes(rs.tipo) ? rs.tipo : 'delivery', tx = TXT_TIPO[tp];
+      return `<form class="bloco" data-form="chamado" data-tipo="${tp}" novalidate>
+        <h2 data-tipo-txt="h">${tx.h}</h2>
+        <div class="campo"><span id="tipo-rot">O que você precisa?</span>
+          <div class="raio segmentado tipos-raio" role="radiogroup" aria-labelledby="tipo-rot">${TIPOS.map(v =>
+            `<button type="button" role="radio" data-act="tipo" data-v="${v}" aria-checked="${tp === v}">${ic(ICONE_TIPO[v])}${NOME_TIPO[v]}</button>`).join('')}</div>
+          <input type="hidden" name="tipo" value="${tp}">
+        </div>
+        ${campo('coleta', tx.coleta, S().empresa.endereco, 'text', `placeholder="Endereço da sua loja…" maxlength="${LIMITES.endereco}" required autocomplete="off"`)}
+        ${campo('entrega', tx.entrega, rs.entrega || '', 'text', `placeholder="Rua, número, bairro…" maxlength="${LIMITES.endereco}" required list="enderecos" autocomplete="off"`)}
         <datalist id="enderecos">${recentes.map(e => `<option value="${esc(e)}"></option>`).join('')}</datalist>
         <div class="campo"><span id="km-rot">Distância da loja até o cliente (km)</span>
           <div class="passo-km">
@@ -387,10 +403,10 @@ const VIEWS = {
         ${campo('localCliente', 'Localização do cliente (opcional)', rs.localCliente || '', 'text', `placeholder="Cole o link da localização que ele mandou…" maxlength="300" autocomplete="off" spellcheck="false" aria-describedby="geo-cli"`)}
         <small id="geo-cli" class="mudo dica" data-geo-cliente>Com o link, o app calcula a distância e o motoboy vai direto no ponto certo.</small>
         <div class="grade2">
-          ${campo('cliente', 'Cliente', rs.cliente || '', 'text', `placeholder="Ex.: Ana" maxlength="${LIMITES.nome}" autocomplete="off"`)}
-          ${campo('telCliente', 'WhatsApp do cliente', rs.telCliente || '', 'tel', `placeholder="(31) 9…" inputmode="tel" maxlength="${LIMITES.tel}" autocomplete="off"`)}
+          ${campo('cliente', tx.cliente, rs.cliente || '', 'text', `placeholder="Ex.: Ana" maxlength="${LIMITES.nome}" autocomplete="off"`)}
+          ${campo('telCliente', tx.tel, rs.telCliente || '', 'tel', `placeholder="(31) 9…" inputmode="tel" maxlength="${LIMITES.tel}" autocomplete="off"`)}
         </div>
-        <label class="campo"><span>Observação pro motoboy</span><textarea class="inp" name="obs" maxlength="${LIMITES.obs}" placeholder="Ex.: pedido grande, levar bag térmica, troco pra R$ 50…" aria-describedby="obs-dica">${esc(rs.obs || '')}</textarea></label>
+        <label class="campo"><span>Observação pro motoboy</span><textarea class="inp" name="obs" maxlength="${LIMITES.obs}" placeholder="${tx.obs}" aria-describedby="obs-dica">${esc(rs.obs || '')}</textarea></label>
         <small id="obs-dica" class="mudo dica">Os motoboys leem isso antes de aceitar. Não coloque nome, telefone ou endereço do cliente aqui.</small>
         <div class="campo"><span id="pg-rot">Pagamento do cliente</span>
           <div class="raio" role="radiogroup" aria-labelledby="pg-rot">${[['pago', 'Já pago'], ['dinheiro', 'Dinheiro'], ['maquininha', 'Maquininha']].map(([v, n]) =>
@@ -402,7 +418,7 @@ const VIEWS = {
           <div data-troco ${(rs.cobranca || 'pago') !== 'dinheiro' ? 'hidden' : ''}>${campo('troco', 'Troco pra (R$)', rs.troco || '', 'number', 'step="1" min="0" max="5000" inputmode="decimal" placeholder="Ex.: 50"')}</div>
         </div>
         <div data-paradas>${paradasExtra.map(campoParada).join('')}</div>
-        <button type="button" class="btn btn-fantasma btn-sm mb14" data-act="maisParada" ${paradasExtra.length + 1 >= MAX_PARADAS ? 'hidden' : ''}>${ic('mais')}Adicionar outra entrega na mesma corrida</button>
+        <button type="button" class="btn btn-fantasma btn-sm mb14" data-act="maisParada" ${paradasExtra.length + 1 >= MAX_PARADAS || tp === 'corrida' ? 'hidden' : ''}>${ic('mais')}Adicionar outra entrega na mesma corrida</button>
         <label class="check"><input type="checkbox" name="volta" ${rs.volta ? 'checked' : ''}> O motoboy volta pra loja depois (maquininha, troco ou devolução). Ele recebe +50% do frete.</label>
         <label class="check"><input type="checkbox" name="chuva"> Está chovendo (+${brl(TABELA.chuva)} pro motoboy)</label>
         ${S().empresa.favoritos.length ? (PLANOS[S().empresa.plano].favoritos
@@ -416,7 +432,7 @@ const VIEWS = {
         <div data-live="em-perto"></div>
         <div data-live="em-preco"></div>
         <p class="erro" data-erro role="alert"></p>
-        <button class="btn btn-sinal" type="submit" data-cta>Chamar motoboy</button>
+        <button class="btn btn-sinal" type="submit" data-cta data-tipo-txt="cta">${tx.cta}</button>
       </form>
       <div data-live="em-rep"></div>
       <section class="bloco"><h2>Motoboy por turno</h2>
@@ -612,10 +628,10 @@ const LIVE = {
       </div>
       <label class="busca">${ic('busca')}<input type="search" data-busca placeholder="Buscar pedido ou endereço" aria-label="Buscar pedido ou endereço" autocomplete="off"></label>
       <p class="vh" role="status" data-busca-status></p>
-      <div class="atalhos">
-        <button class="atalho" data-act="aba" data-aba="novo"><b>Nova entrega</b><span class="atalho-arte">${ic('moto')}</span><i class="atalho-seta laranja">${ic('seta')}</i></button>
-        <button class="atalho" data-act="aba" data-aba="rastreio"><b>Rastrear pedido</b><span class="atalho-arte">${ic('caixa')}</span><i class="atalho-seta">${ic('seta')}</i></button>
-      </div>
+      <h2 class="titulo-tipos">O que você precisa?</h2>
+      <div class="tipos">${TIPOS.map(v => `<button class="tipo-btn ${v === 'delivery' ? 'destaque' : ''}" data-act="chamarTipo" data-tipo="${v}">
+        <span class="tipo-icone">${ic(ICONE_TIPO[v])}</span><b>${NOME_TIPO[v]}</b><small>${DESC_TIPO[v]}</small></button>`).join('')}</div>
+      <button class="atalho atalho-linha" data-act="aba" data-aba="rastreio"><b>Rastrear pedido</b><span class="atalho-arte">${ic('caixa')}</span><i class="atalho-seta">${ic('seta')}</i></button>
       ${pertoHtml()}
       <div class="titulo-secao"><h2>Entrega atual</h2><button class="link pq" data-act="aba" data-aba="chamados">Ver todas</button></div>
       ${atual ? cartaoPedido(atual) : `<div class="pedido vazio-pedido"><span class="pedido-icone">${ic('moto')}</span><div><b>Nenhuma entrega em andamento</b><small>Toque no + pra chamar um motoboy.</small></div></div>`}
@@ -870,7 +886,7 @@ function telaOferta(c) {
     <h2 class="vh">Novo chamado</h2>
     ${mapaCorrida(c, 'oferta', posicaoAtual())}
     <div class="cartao-oferta">
-      <div class="oferta-topo"><span class="chip-nova">${ic('alerta')}Nova corrida</span><span class="cronometro num" data-oferta-resta>${mmss(resta)}</span></div>
+      <div class="oferta-topo"><span class="chip-nova">${ic('alerta')}${c.tipo === 'corrida' ? 'Corrida de moto' : `Novo ${NOME_TIPO[c.tipo] || 'Delivery'}`.replace('Novo Entrega', 'Nova entrega')}</span><span class="cronometro num" data-oferta-resta>${mmss(resta)}</span></div>
       <div class="oferta-valor"><b class="num">${brl(c.valor)}</b><small>${brl(porKm)}/km</small></div>
       <ul class="oferta-rota">
         <li class="loja-ponto"><span><b>${esc(c.empresa)}</b> · ${esc(bairroDe(c.coleta))}</span><small>${ateLoja(c) != null ? `${km(ateLoja(c))} km de você` : 'sem GPS'}</small></li>
@@ -895,6 +911,7 @@ function telaOferta(c) {
         ${avisoCobranca(c) ? `<span class="tag info">${avisoCobranca(c)}</span>` : ''}
         ${c.preferidos.includes(S().profile.nome) ? '<span class="tag boa">Esta loja te favoritou</span>' : ''}
       </div>
+      ${c.tipo === 'corrida' ? '<div class="aviso">Corrida com passageiro: leve o capacete extra.</div>' : ''}
       ${c.obs ? `<div class="aviso">${esc(c.obs)}</div>` : ''}
     </div>
     ${outras.length ? `<div class="outras"><h3>Outros chamados abertos (${outras.length})</h3>${outras.map(o =>
@@ -1132,6 +1149,23 @@ const ACTS = {
   entrar: el => entrar(el.dataset.papel === 'empresa' ? 'empresa' : 'moto'),
   trocar: () => { papel = null; aba = null; sessao.set('papel', null); sessao.set('aba', null); montar(); },
   aba: el => irAba(el.dataset.aba),
+  chamarTipo: el => { if (!TIPOS.includes(el.dataset.tipo)) return; rascunho = { ...(rascunho || {}), tipo: el.dataset.tipo }; irAba('novo'); },
+  tipo: el => {
+    const v = el.dataset.v; if (!TIPOS.includes(v)) return;
+    const f = el.closest('form'); if (!f) return;
+    const tx = TXT_TIPO[v];
+    f.tipo.value = v; f.dataset.tipo = v;
+    el.closest('[role="radiogroup"]')?.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === v)));
+    f.querySelector('[data-tipo-txt="h"]').textContent = tx.h;
+    f.querySelector('[data-tipo-txt="cta"]').textContent = tx.cta;
+    for (const [n, k] of [['coleta', 'coleta'], ['entrega', 'entrega'], ['cliente', 'cliente'], ['telCliente', 'tel']]) {
+      const s = f[n]?.closest('label')?.querySelector('span'); if (s) s.textContent = tx[k];
+    }
+    if (f.obs) f.obs.placeholder = tx.obs;
+    const mais = f.querySelector('[data-act="maisParada"]');
+    if (mais) mais.hidden = v === 'corrida' || paradasExtra.length + 1 >= MAX_PARADAS;
+    el.focus();
+  },
   fechar: () => fecharDialogo(),
   tema: () => {
     tema = tema === 'sol' ? 'noite' : 'sol';
@@ -1659,7 +1693,8 @@ document.addEventListener('submit', e => {
     const prefsUid = [...new Set([...(usarFav ? S().empresa.favoritosUid : []), ...(turno?.motoboyUid ? [turno.motoboyUid] : [])])];
     if (nuvem.nuvemLigada() && nuvem.estadoNuvem().estado !== 'conectado') return erroForm(f, nuvem.estadoNuvem().detalheErro || 'Ainda conectando ao servidor. Espere um instante e tente de novo.');
     const botao = f.querySelector('[type="submit"]'); botao.disabled = true;
-    corridas.chamar({ empresa: S().empresa.nome, coleta, tel: S().empresa.tel, entrega, cliente: texto(d.cliente, LIMITES.nome), telCliente: texto(d.telCliente, LIMITES.tel),
+    const tipoServ = TIPOS.includes(d.tipo) ? d.tipo : 'delivery';
+    corridas.chamar({ tipo: tipoServ, empresa: S().empresa.nome, coleta, tel: S().empresa.tel, entrega, cliente: texto(d.cliente, LIMITES.nome), telCliente: texto(d.telCliente, LIMITES.tel),
       km: dist, obs: texto(d.obs, LIMITES.obs), chuva: d.chuva === 'on', volta: d.volta === 'on', cobranca, cobrar, troco, taxa: taxaAgora(), lojaGeo: S().empresa.geo, clienteGeo, raioKm: S().empresa.raioBusca,
       paradas, preferidos: prefs, preferidosUid: prefsUid, turno: !!turno })
       .then(r => {

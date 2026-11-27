@@ -347,7 +347,7 @@ export const armazemNuvem = {
     b.set(ref, {
       empresaUid: uid, empresa: c.empresa, coleta: c.coleta, tel: c.tel || '', lojaGeo: c.lojaGeo || null, bairro: bairroDe(paradas[0].entrega),
       km: c.km, chuva: !!c.chuva, valor: c.valor, taxa: c.taxa, obs: c.obs || '', status: 'aberto', criadoEm: c.criadoEm,
-      motoboyUid: null, preferidosUid: c.preferidosUid || [], prioridadeAte: c.preferidosUid?.length ? c.prioridadeAte : null, temGeoCliente: !!paradas[0].clienteGeo, raioKm: c.raioKm,
+      motoboyUid: null, preferidosUid: c.preferidosUid || [], prioridadeAte: c.preferidosUid?.length ? c.prioridadeAte : null, temGeoCliente: !!paradas[0].clienteGeo, raioKm: c.raioKm, tipo: ['delivery', 'entrega', 'corrida'].includes(c.tipo) ? c.tipo : 'delivery',
       cobranca, volta: !!c.volta, nParadas: paradas.length, entregues: 0, bairros: paradas.map(p => bairroDe(p.entrega))
     });
     b.set(F.doc(db, 'chamados', ref.id, 'restrito', 'codigo'), { valor: paradas[0].codigo, valores: paradas.map(p => p.codigo) });

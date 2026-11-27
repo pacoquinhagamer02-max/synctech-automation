@@ -116,6 +116,7 @@ export function limparChamado(c) {
     preferidos: nomes(c.preferidos, 30),
     prioridadeAte: instante(c.prioridadeAte),
     raioKm: RAIOS_BUSCA.includes(c.raioKm) ? c.raioKm : RAIO_BUSCA_PADRAO,
+    tipo: ['delivery', 'entrega', 'corrida'].includes(c.tipo) ? c.tipo : 'delivery',
     taxa: numero(c.taxa, 0, 10, TABELA.taxaPlataforma),
     nuvem: c.nuvem === true,
     empresaUid: uid(c.empresaUid) ? c.empresaUid : '',

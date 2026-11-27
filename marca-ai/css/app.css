@@ -920,6 +920,24 @@ body::after{display:none}
 .atalho-seta{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--faixa);color:var(--asfalto2)}
 .atalho-seta.laranja{background:var(--laranja);color:#fff}
 .atalho-seta svg{width:18px;height:18px;transform:rotate(-45deg)}
+.titulo-tipos{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:4px 2px 10px}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tipo-btn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;padding:14px 12px;border-radius:22px;background:var(--asfalto2);box-shadow:var(--cartao-sombra);text-align:left;color:var(--faixa);transition:transform .15s}
+.tipo-btn:active{transform:scale(.97)}
+.tipo-btn b{font-size:15px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.tipo-btn small{font-size:12px;line-height:1.25;color:var(--mudo)}
+.tipo-icone{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,90,31,.12);color:#C93F0C;margin-bottom:auto}
+.tipo-icone svg{width:24px;height:24px}
+.tipo-btn.destaque{background:var(--laranja);color:#fff}
+.tipo-btn.destaque small{color:rgba(255,255,255,.92)}
+.tipo-btn.destaque .tipo-icone{background:rgba(255,255,255,.22);color:#fff}
+.atalho.atalho-linha{display:flex;flex-direction:row;align-items:center;min-height:76px;width:100%;margin-bottom:14px}
+.atalho.atalho-linha b{max-width:none;flex:1}
+.atalho.atalho-linha .atalho-arte{width:72px;height:72px;right:56px}
+.atalho.atalho-linha .atalho-arte svg{width:36px;height:36px}
+.raio.tipos-raio{display:grid;grid-template-columns:repeat(3,1fr)}
+.raio.tipos-raio button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;white-space:normal;min-width:0;min-height:62px;padding:8px 4px;font-size:13px;line-height:1.15;text-align:center}
+.tipos-raio button svg{width:20px;height:20px;flex:none}
 .titulo-secao{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 10px}
 .titulo-secao h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
 .titulo-secao .link{color:var(--mudo);text-decoration:none;font-weight:600}
