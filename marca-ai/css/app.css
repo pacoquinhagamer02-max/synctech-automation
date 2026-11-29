@@ -1188,3 +1188,5 @@ html{scroll-padding-top:72px;scroll-padding-bottom:calc(170px + var(--safe-b))}
 @media (hover:hover){:root[data-tema="sol"] .tabs button:hover{color:#14151A}:root[data-tema="sol"] .tabs button[aria-current="page"]:not([data-aba="novo"]):hover{color:#fff}}
 .tema{white-space:nowrap}
 .top .logo{font-size:clamp(21px,6.4vw,28px);white-space:nowrap}
+.btn.meu-local{width:100%;margin:-4px 0 6px;justify-content:center}
+[data-geo-coleta]{display:block;margin-bottom:12px}

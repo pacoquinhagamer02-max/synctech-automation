@@ -7,6 +7,8 @@ import { TABELA, LIMITES, ATIVOS, TAGS_BOAS, TAGS_RUINS, podeIr, frete, taxaEspe
   TIPOS, NOME_TIPO, MAX_PARADAS, ABERTO_VALE_MS, FALTA_TURNO_MS, TENTAR_ENTREGA_MS, compensacaoTurno, distanciaKm, ordenarParadas, kmRota, TURNO, valorTurno, ganhoTurno, turnoAgora, relatorioEmpresa, csvEmpresa } from './regras.js';
 import { ligarGps, desligarGps, estadoGps, aoMudarGps, pegarPosicao } from './gps.js';
 import { mapaVivo, montarMapas, infoRota, aoMudarRota } from './mapa-vivo.js';
+import { buscarRota } from './rota.js';
+import { enderecoDoPonto, pontoDoEndereco, manterTelaAcesa } from './endereco.js';
 import * as nuvem from './nuvem.js';
 import { ligarEfeitos } from './efeitos.js';
 import { instalar, jaInstalado, ehIphone, aoMudarInstalar } from './instalar.js';
@@ -281,10 +283,11 @@ function desenharParadasExtra(f) {
   calcularRota(f);
   LIVE['em-preco']($('[data-live="em-preco"]'));
 }
+const origemGeo = f => extrairGeo(f?.coletaGeo?.value) || S().empresa.geo;
 // Com a loja e todos os clientes no mapa, o app monta a rota mais curta e calcula o km sozinho.
 function calcularRota(f) {
   if (!paradasExtra.length) return;
-  const loja = S().empresa.geo, aviso = f.querySelector('[data-geo-cliente]');
+  const loja = origemGeo(f), aviso = f.querySelector('[data-geo-cliente]');
   const pontos = [{ clienteGeo: extrairGeo(f.localCliente.value) }, ...paradasExtra.map((_, i) => ({ clienteGeo: extrairGeo(f[`p${i}_local`]?.value) }))];
   const total = kmRota(loja, ordenarParadas(loja, pontos));
   if (total == null) { aviso.textContent = 'Com o link de localização de todos os clientes (e a da loja salva), o app monta a rota mais curta e calcula o km sozinho.'; return; }
@@ -391,6 +394,9 @@ const VIEWS = {
           <input type="hidden" name="tipo" value="${tp}">
         </div>
         ${campo('coleta', tx.coleta, S().empresa.endereco, 'text', `placeholder="Endereço da sua loja…" maxlength="${LIMITES.endereco}" required autocomplete="off"`)}
+        <input type="hidden" name="coletaGeo" value="">
+        <button type="button" class="btn btn-fantasma btn-sm meu-local" data-act="minhaLocal">${ic('nav')}Usar minha localização agora</button>
+        <small class="mudo dica" data-geo-coleta role="status">${S().empresa.geo ? 'Saindo da localização salva da loja.' : 'Toque acima pra marcar no mapa de onde o motoboy sai.'}</small>
         ${campo('entrega', tx.entrega, rs.entrega || '', 'text', `placeholder="Rua, número, bairro…" maxlength="${LIMITES.endereco}" required list="enderecos" autocomplete="off"`)}
         <datalist id="enderecos">${recentes.map(e => `<option value="${esc(e)}"></option>`).join('')}</datalist>
         <div class="campo"><span id="km-rot">Distância da loja até o cliente (km)</span>
@@ -1012,6 +1018,7 @@ aoMudarGps(() => document.querySelectorAll('[data-live="mb-status"]').forEach(el
 
 function refresh() {
   sincronizarGps();
+  manterTelaAcesa(papel === 'moto' && !!corridaAtiva());
   document.querySelectorAll('[data-live]').forEach(el => LIVE[el.dataset.live]?.(el));
   const b = document.querySelector('[data-badge="corridas"]');
   if (b) b.className = aba !== 'corridas' && (corridaAtiva() || (S().online && ofertaAtual())) ? 'dot' : '';
@@ -1365,6 +1372,22 @@ const ACTS = {
     toast('Pausa de 15 min. Nenhum chamado vai tocar.');
     if (aba !== 'corridas') irAba('corridas');
   },
+  minhaLocal: async el => {
+    const f = el.closest('form'); if (!f) return;
+    const aviso = f.querySelector('[data-geo-coleta]');
+    el.disabled = true; aviso.textContent = 'Pegando sua localização…';
+    try {
+      const p = await pegarPosicao();
+      f.coletaGeo.value = `${p.lat.toFixed(6)},${p.lon.toFixed(6)}`;
+      aviso.textContent = p.precisao > 100 ? `Marcado, com precisão de ${p.precisao} m. Se puder, tente de novo num lugar aberto.` : 'Marcado no mapa. O motoboy vem direto nesse ponto.';
+      const end = await enderecoDoPonto(p);
+      if (end && f.isConnected) f.coleta.value = end;
+      if (f.localCliente.value.trim()) lerLocalCliente(f);
+      else if (f.entrega.value.trim()) acharEntrega(f);
+    } catch (e) {
+      aviso.textContent = e.message === 'negado' ? 'O navegador bloqueou a localização. Libere nas configurações do site e tente de novo.' : 'Não deu pra pegar a localização agora. Tente de novo num lugar aberto.';
+    } finally { el.disabled = false; }
+  },
   geoLoja: async el => {
     el.disabled = true;
     const aviso = document.querySelector('[data-geo-loja]');
@@ -1585,18 +1608,47 @@ function lerLocalCliente(f) {
   if (!valor) { aviso.textContent = 'Com o link, o app calcula a distância e o motoboy vai direto no ponto certo.'; return; }
   const g = extrairGeo(valor);
   if (!g) { aviso.textContent = 'Não achei a localização nesse link. Peça pro cliente mandar a localização pelo WhatsApp e cole aqui.'; return; }
-  const loja = S().empresa.geo;
-  if (!loja) { aviso.textContent = 'Localização do cliente lida. Salve a localização da loja na aba Empresa pra calcular a distância sozinho.'; return; }
+  const loja = origemGeo(f);
+  if (!loja) { aviso.textContent = 'Localização do cliente lida. Toque em "Usar minha localização agora" ou salve a da loja no Perfil pra calcular a distância sozinho.'; return; }
   const d = kmEstimado(loja, g);
-  if (d > LIMITES.kmMax) { aviso.textContent = `Esse ponto fica a ${km(d)} km da loja. Confira se o link está certo.`; return; }
+  if (d > LIMITES.kmMax) { aviso.textContent = `Esse ponto fica a ${km(d)} km da partida. Confira se está certo.`; return; }
   f.km.value = String(d);
-  aviso.textContent = `Distância calculada pelo GPS: ${km(d)} km pelas ruas (estimativa).`;
+  aviso.textContent = `${f.dataset.achou ? `Achei no mapa: ${f.dataset.achou}. ` : ''}Distância: uns ${km(d)} km. Calculando pelas ruas…`;
+  // Como no Uber: o preço sai da rota de verdade pelas ruas, não da linha reta.
+  const pedido = (f.dataset.rotaPedido = String(Date.now()));
+  buscarRota(loja, g).then(r => {
+    if (f.dataset.rotaPedido !== pedido || !f.isConnected) return;
+    if (!r || !(r.km > 0) || r.km > LIMITES.kmMax) { aviso.textContent = `${f.dataset.achou ? `Achei no mapa: ${f.dataset.achou}. ` : ''}Distância estimada: ${km(d)} km.`; return; }
+    f.km.value = String(Math.max(LIMITES.kmMin, Math.round(r.km * 10) / 10));
+    aviso.textContent = `${f.dataset.achou ? `Achei no mapa: ${f.dataset.achou}. ` : ''}Pelas ruas: ${km(r.km)} km, ${minTxt(Math.max(1, Math.round(r.min)))} de moto.`;
+    LIVE['em-preco']($('[data-live="em-preco"]'));
+  });
 }
+// Endereço digitado: o app acha o ponto no mapa sozinho (quando não colaram o link do cliente).
+async function acharEntrega(f) {
+  const campoLocal = f.localCliente, texto = f.entrega.value.trim();
+  if (!texto || (campoLocal.value.trim() && !campoLocal.dataset.auto)) return;
+  const aviso = f.querySelector('[data-geo-cliente]');
+  aviso.textContent = 'Procurando o endereço no mapa…';
+  const cidade = (f.coleta.value.split(',').slice(-1)[0] || '').trim();
+  const p = await pontoDoEndereco(texto.length < 40 && cidade && !texto.includes(cidade) ? `${texto}, ${cidade}` : texto, origemGeo(f))
+    || await pontoDoEndereco(texto, origemGeo(f));
+  if (!f.isConnected || f.entrega.value.trim() !== texto) return;
+  if (!p) { delete f.dataset.achou; aviso.textContent = 'Não achei esse endereço no mapa. Confira o número e o bairro, ou cole o link da localização do cliente.'; return; }
+  campoLocal.value = `${p.lat.toFixed(6)},${p.lon.toFixed(6)}`; campoLocal.dataset.auto = '1';
+  f.dataset.achou = p.nome || texto;
+  lerLocalCliente(f);
+  LIVE['em-preco']($('[data-live="em-preco"]'));
+}
+document.addEventListener('change', e => {
+  const f = e.target.closest('[data-form="chamado"]');
+  if (f && e.target.name === 'entrega') acharEntrega(f);
+});
 const atualizaPreco = e => {
   const f = e.target.closest('[data-form="chamado"]');
   if (!f) return;
   if (e.target.name === 'volta' && e.isTrusted) e.target.dataset.mexeu = '1';
-  if (e.target.name === 'localCliente') { lerLocalCliente(f); calcularRota(f); }
+  if (e.target.name === 'localCliente') { if (e.isTrusted) { delete e.target.dataset.auto; delete f.dataset.achou; } lerLocalCliente(f); calcularRota(f); }
   if (/^p\d_local$/.test(e.target.name)) calcularRota(f);
   LIVE['em-preco']($('[data-live="em-preco"]'));
 };
@@ -1668,8 +1720,9 @@ document.addEventListener('submit', e => {
     if (!(dist >= LIMITES.kmMin && dist <= LIMITES.kmMax)) return erroForm(f, `A distância precisa ficar entre ${km(LIMITES.kmMin)} e ${LIMITES.kmMax} km.`, 'km');
     const clienteGeo = extrairGeo(d.localCliente);
     // O frete sai do km: não pode ser menor que a distância em linha reta até o cliente (o servidor confere também).
-    if (S().empresa.geo && clienteGeo && dist < distanciaKm(S().empresa.geo, clienteGeo) * 0.8)
-      return erroForm(f, `O cliente fica a pelo menos ${km(distanciaKm(S().empresa.geo, clienteGeo))} km da loja em linha reta. Ajuste a distância.`, 'km');
+    const partidaGeo = extrairGeo(d.coletaGeo) || S().empresa.geo;
+    if (partidaGeo && clienteGeo && dist < distanciaKm(partidaGeo, clienteGeo) * 0.8)
+      return erroForm(f, `O destino fica a pelo menos ${km(distanciaKm(partidaGeo, clienteGeo))} km da partida em linha reta. Ajuste a distância.`, 'km');
     const cobranca = COBRANCAS.includes(d.cobranca) ? d.cobranca : 'pago';
     const cobrar = numero(d.cobrar, 0, 5000, 0), troco = numero(d.troco, 0, 5000, 0);
     if (cobranca !== 'pago' && !(cobrar > 0)) return erroForm(f, 'Informe quanto o motoboy deve cobrar do cliente.', 'cobrar');
@@ -1695,7 +1748,7 @@ document.addEventListener('submit', e => {
     const botao = f.querySelector('[type="submit"]'); botao.disabled = true;
     const tipoServ = TIPOS.includes(d.tipo) ? d.tipo : 'delivery';
     corridas.chamar({ tipo: tipoServ, empresa: S().empresa.nome, coleta, tel: S().empresa.tel, entrega, cliente: texto(d.cliente, LIMITES.nome), telCliente: texto(d.telCliente, LIMITES.tel),
-      km: dist, obs: texto(d.obs, LIMITES.obs), chuva: d.chuva === 'on', volta: d.volta === 'on', cobranca, cobrar, troco, taxa: taxaAgora(), lojaGeo: S().empresa.geo, clienteGeo, raioKm: S().empresa.raioBusca,
+      km: dist, obs: texto(d.obs, LIMITES.obs), chuva: d.chuva === 'on', volta: d.volta === 'on', cobranca, cobrar, troco, taxa: taxaAgora(), lojaGeo: partidaGeo, clienteGeo, raioKm: S().empresa.raioBusca,
       paradas, preferidos: prefs, preferidosUid: prefsUid, turno: !!turno })
       .then(r => {
         botao.disabled = false;

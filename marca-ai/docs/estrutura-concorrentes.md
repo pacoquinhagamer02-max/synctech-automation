@@ -47,3 +47,16 @@ Engenharia reversa feita só pelo **comportamento público** dos apps (o que ent
 | GPS sem tremida | Filtro de Kalman (`criarFiltroGps`) antes de tudo: parado não "anda"; andando acompanha |
 
 Ficou de fora: grade hexagonal H3 do Uber no despacho (a grade de ~1 km atual resolve em Mariana), navegação por voz (continua no Google Maps/Waze).
+
+## GPS do pedido no modelo Uber/99/iFood (28/11/2026, MotoExpress v28)
+
+Mesmo método: só o comportamento público dos apps (o que o usuário vê e faz na tela). Nenhum app foi descompilado.
+
+| O que Uber/99/iFood fazem | Como ficou no MotoExpress |
+|---|---|
+| "Local atual": a partida sai do GPS do celular, com o endereço escrito sozinho | Botão "Usar minha localização agora" na retirada / "Buscar o passageiro em". O ponto vira o `lojaGeo` do chamado (o despacho em ondas e a chegada automática passam a usar esse ponto). O endereço vem do Nominatim (OpenStreetMap) |
+| Digitar o destino e o app achar no mapa | Ao sair do campo de entrega, o app procura o endereço perto da partida (caixa de ~25 km, só Brasil) e preenche a localização do cliente. Link colado pela pessoa tem prioridade |
+| Preço pela rota nas ruas | O km do frete passa a vir do OSRM (rota de verdade), com o tempo de moto. Sem internet, fica a estimativa antiga |
+| Tela do entregador sempre acesa na corrida | Wake Lock: com corrida ativa, a tela do motoboy não apaga (com a tela apagada o navegador corta o GPS) |
+
+Arquivo novo: `js/endereco.js` (testado em `tests/endereco.test.mjs`). A CSP libera `https://nominatim.openstreetmap.org` em `connect-src`. Uso do Nominatim: no máximo 1 pergunta por segundo e com cache, como pede a política deles.
