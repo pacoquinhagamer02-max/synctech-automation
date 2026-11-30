@@ -9,6 +9,7 @@ import { ligarGps, desligarGps, religarGps, estadoGps, aoMudarGps, pegarPosicao 
 import { mapaVivo, montarMapas, infoRota, aoMudarRota } from './mapa-vivo.js';
 import { buscarRota } from './rota.js';
 import { enderecoDoPonto, pontoDoEndereco, manterTelaAcesa } from './endereco.js';
+import { navAtiva, vozLigada, iniciarNav, pararNav, alternarVoz, atualizarNav, painelNav, aoMudarNav } from './navegacao.js';
 import * as nuvem from './nuvem.js';
 import { ligarEfeitos } from './efeitos.js';
 import { instalar, jaInstalado, ehIphone, aoMudarInstalar } from './instalar.js';
@@ -529,6 +530,27 @@ const LIVE = {
       : ['erro', 'Sem sinal do GPS agora. O app continua tentando sozinho.'];
     html(el, `<div class="gps-faixa ${cls}" role="status">${ic('nav')}<span>${txt}</span>${['erro'].includes(cls) ? '<button class="link pq" data-act="religarGps">Ligar GPS</button>' : ''}</div>`);
   },
+  // Navegação dentro do app: o GPS continua ligado (com o Maps/Waze na frente, o navegador para o GPS).
+  'mb-nav': el => {
+    const c = corridaAtiva();
+    if (!c || c.status === 'coleta') { html(el, ''); return; }
+    const alvo = c.status === 'coletado' ? c.clienteGeo : c.lojaGeo;
+    if (!navAtiva()) {
+      html(el, alvo ? `<button class="btn btn-sinal nav-iniciar" data-act="navegar">${ic('nav')}Navegar aqui no MotoExpress</button>
+        <p class="sub nav-dica">Com a navegação aqui, o GPS fica sempre ligado e a loja e o cliente veem você o tempo todo, igual no Uber.</p>` : '');
+      return;
+    }
+    const p = painelNav(posicaoAtual()) || {};
+    const SETAS = { esq: '↰', dir: '↱', frente: '↑', retorno: '↶', chegada: '⚑' };
+    const dist = p.metros == null ? '' : p.metros >= 1000 ? `${km(p.metros / 1000)} km` : `${p.metros} m`;
+    html(el, `<div class="nav-faixa" role="status" aria-live="polite">
+      ${p.texto ? `<span class="nav-seta" aria-hidden="true">${SETAS[p.seta] || '↑'}</span>
+        <div class="nav-txt"><b>${dist ? `${dist} · ` : ''}${esc(p.texto)}</b>${p.depois ? `<small>Depois: ${esc(p.depois)}</small>` : ''}</div>`
+        : `<div class="nav-txt"><b>${p.erro ? esc(p.erro) : 'Calculando a rota…'}</b>${posicaoAtual() ? '' : '<small>Esperando o sinal do GPS.</small>'}</div>`}
+      <div class="nav-botoes"><button class="nav-b" data-act="vozNav" aria-pressed="${vozLigada()}" aria-label="Voz ${vozLigada() ? 'ligada' : 'desligada'}">${vozLigada() ? '🔊' : '🔇'}</button>
+        <button class="nav-b" data-act="sairNav" aria-label="Sair da navegação">✕</button></div>
+    </div>${p.erro && p.texto ? `<p class="sub">${esc(p.erro)}</p>` : ''}`);
+  },
   'mb-raio': el => {
     if (!S().online || corridaAtiva() || aAvaliar()) { html(el, ''); return; }
     html(el, `<h2 class="rotulo-secao">Raio de corridas</h2><div class="raio segmentado" role="group" aria-label="Raio de atuação: até quantos km você vai buscar">${RAIOS_MOTOBOY.map(n =>
@@ -975,6 +997,7 @@ function telaCorrida(c) {
   const falta = c.status !== 'coleta' ? faltaAte(c, pos, alvoGeo) : null;
   return `<div class="corrida-cab"><h2>Corrida ${codigoPedido(c)}</h2><button class="redondo sos-mini" data-act="sos" aria-label="SOS, emergência">SOS</button></div>
     <div data-live="mb-gps"></div>
+    <div data-live="mb-nav"></div>
     <div class="rastreio-tela">
     ${mapaCorrida(c, FASE_MAPA[c.status], pos)}
     <section class="folha-escura">
@@ -993,7 +1016,7 @@ function telaCorrida(c) {
       ${c.obs && c.status !== 'coleta' ? `<div class="aviso">${esc(c.obs)}</div>` : ''}
       ${textoCobranca(c, true) ? `<div class="aviso cobranca">${ic('carteira')}<span>${textoCobranca(c, true)}</span></div>` : ''}
       ${c.volta ? `<div class="aviso">Depois de entregar, volte à ${esc(c.empresa)}${c.cobranca === 'maquininha' ? ' com a maquininha' : c.cobranca === 'dinheiro' ? ' com o dinheiro' : ''}. A volta já está no seu frete.</div>` : ''}
-      <p class="sub mt8">Com o Google Maps ou o Waze na frente, a loja e o cliente param de ver você andar. Volte pro MotoExpress de vez em quando.</p>
+      <p class="sub mt8">Prefere o Google Maps ou o Waze? Com eles na frente, o navegador pausa o GPS e a loja e o cliente param de ver você andar. Volte pro MotoExpress de vez em quando.</p>
       <div class="acoes">
         <a class="btn btn-azul btn-sm" href="${esc(mapsUrl(destinoNav))}" target="_blank" rel="noopener noreferrer">${ic('nav')}Google Maps</a>
         <a class="btn btn-azul btn-sm" href="${esc(wazeUrl(destinoNav))}" target="_blank" rel="noopener noreferrer">${ic('nav')}Waze</a>
@@ -1046,9 +1069,45 @@ function aoPontoGps(ponto, andou) {
     if (r.chegouNa) { vibrar([60, 40, 60]); toast(`Chegada na ${r.chegouNa} registrada pelo GPS. A espera começou a contar.`); }
     if (r.chegandoCliente) { vibrar([60, 40, 60]); bipe(); toast('Você está chegando no cliente. Já peça o código de entrega.'); }
   });
+  const at = corridaAtiva();
+  if (at && navAtiva()) atualizarNav(ponto, at.status === 'coletado' ? at.clienteGeo : at.lojaGeo);
   // Livre e online: a loja vê que tem motoboy perto (posição aproximada, ~1 km, sem nome).
   if (S().online && !emPausa() && !corridaAtiva()) nuvem.publicarDisponivel(ponto); else nuvem.esquecerDisponivel();
 }
+function alternarOnline() {
+    const ligar = !S().online;
+    // Offline apaga a última posição: o app não guarda onde o motoboy está quando ele não está trabalhando.
+    if (!ligar) { nuvem.armazemNuvem.esquecerPosicao(); nuvem.esquecerDisponivel(); }
+    mudar(s => { s.online = ligar; s.onlineDesde = ligar ? Date.now() : null; s.pausaAte = null; if (ligar) s.recusados = []; else s.posicao = null; });
+    toast(ligar ? 'Você está online. O GPS liga só enquanto você estiver online.' : 'Você está offline. GPS desligado. Bom descanso.');
+    $('[data-act="online"]')?.focus();
+}
+const ligarOnline = () => { if (!S().online) alternarOnline(); };
+
+/* ============ Permissão do GPS (como o Uber) ============ */
+async function permissaoGps() {
+  try { return (await navigator.permissions.query({ name: 'geolocation' })).state; } catch { return 'prompt'; }
+}
+const pedidoGps = () => `<h3 id="dlg-titulo">Ligue a localização</h3>
+  <p class="mudo mb14">O MotoExpress usa o GPS pra te mandar os chamados mais perto, marcar sua chegada na loja e mostrar a moto no mapa pra loja e pro cliente, igual Uber e iFood. Só funciona enquanto você está online ou numa corrida.</p>
+  <button class="btn btn-sinal" data-act="permitirGps" autofocus>${ic('nav')}Permitir localização</button>
+  <button class="link mt8" data-act="fechar">Agora não</button>`;
+function passosGpsBloqueado() {
+  const iphone = ehIphone();
+  return `<h3 id="dlg-titulo">A localização está bloqueada</h3>
+  <p class="mudo mb14">Sem ela, você não recebe chamados perto nem aparece no mapa. Pra liberar:</p>
+  <ol class="passo-a-passo">${(iphone
+    ? ['Abra <b>Ajustes</b> do iPhone → <b>Privacidade e Segurança</b> → <b>Serviços de Localização</b> e deixe ligado.',
+       'Ainda em Serviços de Localização, toque em <b>Safari</b> (ou Chrome) e escolha <b>Ao Usar o App</b>.',
+       'Volte aqui e toque em <b>Tentar de novo</b>.']
+    : ['Toque no <b>cadeado</b> (ou no ícone ⓘ) ao lado do endereço do site, lá em cima.',
+       'Toque em <b>Permissões</b> → <b>Localização</b> → <b>Permitir</b>.',
+       'Confira se a <b>localização do celular</b> está ligada (puxe a barra de cima e ative o ícone de localização).',
+       'Volte aqui e toque em <b>Tentar de novo</b>.']).map(t => `<li>${t}</li>`).join('')}</ol>
+  <button class="btn btn-sinal mt14" data-act="permitirGps">Tentar de novo</button>
+  <button class="link mt8" data-act="fechar">Fechar</button>`;
+}
+
 function sincronizarGps() {
   // Com corrida em andamento o GPS fica ligado mesmo se a chave Online estiver desligada:
   // o motoboy, a loja e o cliente precisam ver onde ele está até a entrega acabar.
@@ -1056,13 +1115,16 @@ function sincronizarGps() {
   else if (estadoGps() !== 'desligado') desligarGps();
 }
 aoMudarGps(() => document.querySelectorAll('[data-live="mb-status"],[data-live="mb-gps"]').forEach(el => LIVE[el.dataset.live](el)));
+aoMudarNav(() => document.querySelectorAll('[data-live="mb-nav"]').forEach(el => LIVE['mb-nav'](el)));
 
 function refresh() {
   sincronizarGps();
   manterTelaAcesa(papel === 'moto' && !!corridaAtiva());
+  if (navAtiva() && !(papel === 'moto' && corridaAtiva())) pararNav();
   document.querySelectorAll('[data-live]').forEach(el => LIVE[el.dataset.live]?.(el));
   // Partes vivas que nasceram dentro de outra nesta mesma passada (ex.: faixa do GPS dentro da corrida).
   document.querySelectorAll('[data-live="mb-gps"]').forEach(el => LIVE['mb-gps'](el));
+  document.querySelectorAll('[data-live="mb-nav"]').forEach(el => LIVE['mb-nav'](el));
   const b = document.querySelector('[data-badge="corridas"]');
   if (b) b.className = aba !== 'corridas' && (corridaAtiva() || (S().online && ofertaAtual())) ? 'dot' : '';
   const e = document.querySelector('[data-badge="chamados"]');
@@ -1253,14 +1315,15 @@ const ACTS = {
     inp.value = String(r2(Math.min(LIMITES.kmMax, Math.max(LIMITES.kmMin, numero(inp.value, 0, LIMITES.kmMax, 3) + +el.dataset.d))));
     inp.dispatchEvent(new Event('input', { bubbles: true }));
   },
-  online: () => {
+  online: async () => {
     if (!S().profile.nome) { toast('Preencha seu nome no Perfil antes de ficar online.'); irAba('perfil'); return; }
-    const ligar = !S().online;
-    // Offline apaga a última posição: o app não guarda onde o motoboy está quando ele não está trabalhando.
-    if (!ligar) { nuvem.armazemNuvem.esquecerPosicao(); nuvem.esquecerDisponivel(); }
-    mudar(s => { s.online = ligar; s.onlineDesde = ligar ? Date.now() : null; s.pausaAte = null; if (ligar) s.recusados = []; else s.posicao = null; });
-    toast(ligar ? 'Você está online. O GPS liga só enquanto você estiver online.' : 'Você está offline. GPS desligado. Bom descanso.');
-    $('[data-act="online"]')?.focus();
+    if (!S().online) {
+      // Como o Uber: antes de ficar online, explica e pede a localização.
+      const perm = await permissaoGps();
+      if (perm === 'denied') { dialogo(passosGpsBloqueado()); return; }
+      if (perm === 'prompt') { dialogo(pedidoGps()); return; }
+    }
+    alternarOnline();
   },
   raio: el => {
     const n = +el.dataset.r;
@@ -1270,6 +1333,19 @@ const ACTS = {
     $(`[data-act="raio"][data-r="${n}"]`)?.focus();
   },
   religarGps: () => { religarGps(); refresh(); },
+  navegar: () => {
+    iniciarNav();
+    const c = corridaAtiva(), pos = posicaoAtual();
+    if (c && pos) atualizarNav(pos, c.status === 'coletado' ? c.clienteGeo : c.lojaGeo);
+    manterTelaAcesa(true);
+  },
+  sairNav: () => pararNav(),
+  vozNav: () => alternarVoz(),
+  permitirGps: async () => {
+    fecharDialogo();
+    try { await pegarPosicao(); ligarOnline(); }
+    catch (e) { if (e.message === 'negado') dialogo(passosGpsBloqueado()); else { toast('Não achei o sinal agora, mas o GPS continua tentando.'); ligarOnline(); } }
+  },
   fecharInstalar: () => {
     try { localStorage.setItem(CHAVE_INSTALAR, String(Date.now())); } catch {}
     document.querySelectorAll('[data-barra-instalar]').forEach(el => el.remove());

@@ -1219,3 +1219,15 @@ html{scroll-padding-top:72px;scroll-padding-bottom:calc(170px + var(--safe-b))}
 .gps-faixa.fraco{background:rgba(255,200,0,.22)}
 .gps-faixa.erro{background:#FDECEA;color:#8A1C12}
 .gps-faixa .link{min-height:40px;font-weight:800;color:inherit;text-decoration:underline}
+
+/* Navegação dentro do app (30/11) */
+.nav-iniciar{width:100%;margin:0 0 6px}
+.nav-dica{margin:0 0 10px;font-size:13px}
+.nav-faixa{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:12px;border-radius:18px;background:#14151A;color:#fff}
+.nav-seta{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#FFC800;color:#14151A;font-size:32px;font-weight:900;line-height:1}
+.nav-txt{flex:1;min-width:0}
+.nav-txt b{display:block;font-size:18px;line-height:1.2}
+.nav-txt small{display:block;color:#C9CCD3;font-size:13px;margin-top:3px}
+.nav-botoes{display:flex;flex-direction:column;gap:6px}
+.nav-b{width:44px;height:44px;border-radius:12px;border:0;background:#2B2D34;color:#fff;font-size:18px;cursor:pointer}
+.nav-b:focus-visible{outline:3px solid #FFC800}
