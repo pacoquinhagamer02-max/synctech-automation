@@ -166,12 +166,24 @@ function montar() {
       </div>
     </header>
     <main id="view" class="cascata" data-tela="${papel}-${aba}"><h1 class="vh" tabindex="-1">${TITULOS[aba]}</h1>${VIEWS[papel][aba]()}</main>
+    ${barraInstalar()}
     <nav class="tabs" aria-label="Seções">${ABAS[papel].map(([id, nome, i]) =>
       `<button data-act="aba" data-aba="${id}" ${id === aba ? 'aria-current="page"' : ''}>${ic(i)}${nome}<span data-badge="${id}"></span></button>`).join('')}</nav>`);
   refresh();
 }
 
 /* ============ Instalar na tela inicial ============ */
+// Barra que aparece sozinha enquanto o app não está instalado. "Agora não" esconde por 3 dias.
+const CHAVE_INSTALAR = 'motoexpress:instalar-fechado';
+function barraFechada() {
+  try { return Date.now() - (+localStorage.getItem(CHAVE_INSTALAR) || 0) < 3 * 86400000; } catch { return false; }
+}
+const barraInstalar = () => (jaInstalado() || barraFechada() ? '' : `<aside class="barra-instalar" data-instalar data-barra-instalar aria-label="Instalar o app">
+    <img src="icons/icon-192.png" alt="" width="44" height="44">
+    <div class="barra-instalar-txt"><b>Instale o MotoExpress</b><small>Ícone na tela inicial, abre em tela cheia</small></div>
+    <button class="btn btn-sinal btn-sm" data-act="instalar">${ic('baixar')}Instalar</button>
+    <button class="barra-instalar-x" data-act="fecharInstalar" aria-label="Agora não">×</button>
+  </aside>`);
 const cartaoInstalar = () => (jaInstalado() ? '' : `<section class="bloco instalar" data-instalar>
     <div class="instalar-icone" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="52" height="52"></div>
     <div><h2>MotoExpress na tela inicial</h2><p class="sub">Abre com um toque, em tela cheia, igual app de loja.</p></div>
@@ -232,7 +244,7 @@ function telaBoasVindas() {
       <li><b class="num">Pix</b><span>Saque na hora, sem taxa.</span></li>
     </ul>
     <p class="demo">${nuvem.nuvemLigada() ? 'Funciona entre celulares: abra num celular como empresa e em outro como motoboy.' : 'Modo demonstração: os dados ficam neste aparelho.'}</p>
-  </main>`;
+  </main>${barraInstalar()}`;
 }
 
 /* ============ Views (estrutura fixa; partes vivas em data-live) ============ */
@@ -1226,9 +1238,13 @@ const ACTS = {
     anunciar(`Raio de ${n} quilômetros.`);
     $(`[data-act="raio"][data-r="${n}"]`)?.focus();
   },
+  fecharInstalar: () => {
+    try { localStorage.setItem(CHAVE_INSTALAR, String(Date.now())); } catch {}
+    document.querySelectorAll('[data-barra-instalar]').forEach(el => el.remove());
+  },
   instalar: async () => {
     const r = await instalar();
-    if (r === 'aceitou') toast('Pronto. O MotoExpress está na sua tela inicial.');
+    if (r === 'aceitou') { toast('Pronto. O MotoExpress está na sua tela inicial.'); document.querySelectorAll('[data-barra-instalar]').forEach(el => el.remove()); }
     else if (r === 'manual') dialogo(passoAPasso());
   },
   simKm: el => {

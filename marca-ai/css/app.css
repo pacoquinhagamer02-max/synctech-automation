@@ -1190,3 +1190,23 @@ html{scroll-padding-top:72px;scroll-padding-bottom:calc(170px + var(--safe-b))}
 .top .logo{font-size:clamp(21px,6.4vw,28px);white-space:nowrap}
 .btn.meu-local{width:100%;margin:-4px 0 6px;justify-content:center}
 [data-geo-coleta]{display:block;margin-bottom:12px}
+
+/* Barra de instalar (aparece sozinha até o app ser instalado) */
+.barra-instalar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--safe-b));z-index:40;width:calc(100% - 24px);max-width:496px;
+  display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:20px;background:#14151A;color:#fff;
+  box-shadow:0 18px 36px -14px rgba(16,24,40,.55);animation:sobe-barra .4s ease-out both}
+.welcome ~ .barra-instalar{bottom:calc(14px + var(--safe-b))}
+.barra-instalar img{width:44px;height:44px;border-radius:12px;flex:none}
+.barra-instalar-txt{flex:1;min-width:0;line-height:1.2}
+.barra-instalar-txt b{display:block;font-size:15px;font-weight:800}
+.barra-instalar-txt small{display:block;font-size:12.5px;color:#C9CCD3}
+.barra-instalar .btn{flex:none;min-height:44px;font-size:16px;padding:0 14px}
+.barra-instalar-x{flex:none;width:36px;height:44px;border:0;background:none;color:#C9CCD3;font-size:26px;line-height:1;cursor:pointer;border-radius:10px}
+.barra-instalar-x:focus-visible{outline:3px solid #FFC800}
+.barra-instalar :focus-visible{outline-color:#FFC800}
+@keyframes sobe-barra{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.barra-instalar{animation:none}}
+@media (max-width:360px){.barra-instalar-txt small{display:none}}
+.welcome:has(~ .barra-instalar){padding-bottom:calc(100px + var(--safe-b))}
+#view:has(~ .barra-instalar){padding-bottom:84px}
+.barra-instalar .btn{width:auto;flex:0 0 auto;margin:0}
