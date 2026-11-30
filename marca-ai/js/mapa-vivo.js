@@ -94,7 +94,11 @@ function atualizar(m, d) {
   } else m.moto = null;
   m.sujo = true;
 
-  if (!origem || !destino) return;
+  // Sem destino nesta fase: some a rota (e o tempo) da fase anterior, senão "Faltam X km" mostraria a loja.
+  if (!origem || !destino) {
+    if (m.chaveRota) { m.rota = null; m.chaveRota = ''; m.aviso = ''; m.sujo = true; }
+    return;
+  }
   const chave = `${naRua ? 'moto' : 'loja'}|${geoTxt(destino)}`;
   const agora = Date.now();
   let pedir = chave !== m.chaveRota && !m.pedindo;

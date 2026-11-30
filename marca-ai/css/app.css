@@ -1210,3 +1210,12 @@ html{scroll-padding-top:72px;scroll-padding-bottom:calc(170px + var(--safe-b))}
 .welcome:has(~ .barra-instalar){padding-bottom:calc(100px + var(--safe-b))}
 #view:has(~ .barra-instalar){padding-bottom:84px}
 .barra-instalar .btn{width:auto;flex:0 0 auto;margin:0}
+
+/* Faixa do GPS na corrida (30/11) */
+.gps-faixa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:10px 12px;border-radius:14px;font-size:14px;font-weight:600;background:var(--asfalto3);color:var(--faixa)}
+.gps-faixa svg{width:18px;height:18px;flex:none}
+.gps-faixa span{flex:1;min-width:0}
+.gps-faixa.ok svg{color:var(--verde)}
+.gps-faixa.fraco{background:rgba(255,200,0,.22)}
+.gps-faixa.erro{background:#FDECEA;color:#8A1C12}
+.gps-faixa .link{min-height:40px;font-weight:800;color:inherit;text-decoration:underline}

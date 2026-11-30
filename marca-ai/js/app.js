@@ -5,7 +5,7 @@ import { TABELA, LIMITES, ATIVOS, TAGS_BOAS, TAGS_RUINS, podeIr, frete, taxaEspe
   COBRANCAS, trocoLevar, avisoCobranca, estimativaCorrida, linkRastreio,
   alcance, raioOnda, perto, disponiveisNoRaio, RAIOS_MOTOBOY, RAIOS_BUSCA, RAIO_CONFERE_CHEGADA_M, RAIO_CLIENTE_M,
   TIPOS, NOME_TIPO, MAX_PARADAS, ABERTO_VALE_MS, FALTA_TURNO_MS, TENTAR_ENTREGA_MS, compensacaoTurno, distanciaKm, ordenarParadas, kmRota, TURNO, valorTurno, ganhoTurno, turnoAgora, relatorioEmpresa, csvEmpresa } from './regras.js';
-import { ligarGps, desligarGps, estadoGps, aoMudarGps, pegarPosicao } from './gps.js';
+import { ligarGps, desligarGps, religarGps, estadoGps, aoMudarGps, pegarPosicao } from './gps.js';
 import { mapaVivo, montarMapas, infoRota, aoMudarRota } from './mapa-vivo.js';
 import { buscarRota } from './rota.js';
 import { enderecoDoPonto, pontoDoEndereco, manterTelaAcesa } from './endereco.js';
@@ -132,11 +132,17 @@ let paradasExtra = [];
 // Período do relatório da loja.
 let periodo = 'mes';
 
-let papel = sessao.get('papel', ['moto', 'empresa']);
+// O papel fica guardado no aparelho: fechar o app pela lista de recentes apaga a sessão e, no meio de uma
+// corrida, o app voltava pra tela de boas-vindas sem GPS. (?aba = teste com uma conta por aba: só na sessão.)
+const PAPEIS = ['moto', 'empresa'];
+const modoAba = new URLSearchParams(location.search).has('aba');
+const papelLembrado = () => { if (modoAba) return null; try { const v = localStorage.getItem('motoexpress:papel'); return PAPEIS.includes(v) ? v : null; } catch { return null; } };
+const lembrarPapel = p => { if (modoAba) return; try { p ? localStorage.setItem('motoexpress:papel', p) : localStorage.removeItem('motoexpress:papel'); } catch {} };
+let papel = sessao.get('papel', PAPEIS) || papelLembrado();
 let aba = papel ? sessao.get('aba', ABAS[papel].map(a => a[0])) || ABAS[papel][0][0] : null;
 
 function entrar(p) {
-  papel = p; sessao.set('papel', p);
+  papel = p; sessao.set('papel', p); lembrarPapel(p);
   nuvem.conectar(p);
   aba = ABAS[p][0][0]; sessao.set('aba', aba);
   montar();
@@ -507,9 +513,21 @@ const LIVE = {
           : `<b>Offline</b><small>Liga a chave pra receber chamados</small>`}
         ${s.online ? (() => {
           const g = estadoGps(), pos = posicaoAtual();
-          const t = { ligado: `GPS ligado${pos ? `, precisão de ${pos.precisao} m` : ''}`, pedindo: 'Ligando o GPS…', negado: 'GPS bloqueado. Libere a localização pro app no navegador.', 'sem-gps': 'GPS indisponível agora.', desligado: 'GPS desligado.' }[g];
+          const t = { ligado: `GPS ligado${pos ? `, precisão de ${pos.precisao} m` : ''}`, pedindo: 'Ligando o GPS…', negado: 'GPS bloqueado. Libere a localização pro app no navegador.', 'sem-gps': 'Procurando o sinal do GPS…', fraco: `Sinal do GPS fraco${pos ? ` (precisão de ${pos.precisao} m)` : ''}. Vá pra um lugar aberto.`, desligado: 'GPS desligado.' }[g];
           return `<small class="gps gps-${g}">${t}</small>`;
         })() : ''}</div></div>`);
+  },
+  // Faixa do GPS durante a corrida: o motoboy sabe se a loja e o cliente estão vendo ele no mapa.
+  'mb-gps': el => {
+    const g = estadoGps(), pos = posicaoAtual(), at = corridaAtiva();
+    const enviada = !at?.nuvem || Date.now() - nuvem.posicaoEnviadaEm() < 30000;
+    const [cls, txt] = g === 'ligado' && pos && !enviada ? ['fraco', 'GPS ligado, mas a posição ainda não chegou ao servidor (internet fraca?). O app continua tentando.']
+      : g === 'ligado' && pos ? ['ok', `GPS ligado: a loja e o cliente veem você no mapa (precisão de ${pos.precisao} m).`]
+      : g === 'fraco' ? ['fraco', `Sinal do GPS fraco${pos ? ` (${pos.precisao} m)` : ''}. A posição aparece aproximada; num lugar aberto melhora.`]
+      : g === 'negado' ? ['erro', 'GPS bloqueado: a loja e o cliente não veem onde você está. Libere a localização do site no navegador e toque em Ligar GPS.']
+      : g === 'pedindo' || (g === 'ligado' && !pos) ? ['', 'Ligando o GPS…']
+      : ['erro', 'Sem sinal do GPS agora. O app continua tentando sozinho.'];
+    html(el, `<div class="gps-faixa ${cls}" role="status">${ic('nav')}<span>${txt}</span>${['erro'].includes(cls) ? '<button class="link pq" data-act="religarGps">Ligar GPS</button>' : ''}</div>`);
   },
   'mb-raio': el => {
     if (!S().online || corridaAtiva() || aAvaliar()) { html(el, ''); return; }
@@ -868,10 +886,17 @@ const pertoHtml = () => {
 let rastreioId = null;
 
 // Onde está o motoboy agora, visto pela empresa (nesta versão, entre abas do mesmo aparelho).
-const posDoMotoboy = c => (c.posMotoboy && Date.now() - c.posMotoboy.em < 120000 ? c.posMotoboy : (c.nuvem ? null : posicaoAtual()));
+// A última posição vale 15 min, com a idade dita na tela (o motoboy pode ter aberto o Maps/Waze ou apagado a tela).
+const POS_VALE_MS = 15 * 60000;
+const posDoMotoboy = c => {
+  const p = c.posMotoboy;
+  if (p && Date.now() - p.em < POS_VALE_MS) return { ...p, minAtras: Math.floor(Math.max(0, Date.now() - p.em) / 60000) };
+  return c.nuvem ? null : posicaoAtual();
+};
 function rastreio(c) {
   const pos = posDoMotoboy(c);
   if (!pos || !['aceito', 'coletado'].includes(c.status)) return '';
+  if (pos.minAtras >= 2) return `<div class="rastreio">${ic('nav')}<span>Última posição de <b>${esc(c.motoboy)}</b> há ${pos.minAtras} min. O sinal dele pode ter caído ou ele está com o mapa de navegação aberto.</span></div>`;
   const alvo = c.status === 'aceito' ? c.lojaGeo : c.clienteGeo;
   if (!alvo) return `<div class="rastreio">${ic('nav')}<span>${esc(c.motoboy)} está com o GPS ligado. Salve a localização ${c.status === 'aceito' ? 'da loja' : 'do cliente'} pra ver a distância.</span></div>`;
   if (c.status === 'coletado' && perto(pos, alvo, RAIO_CLIENTE_M)) return `<div class="rastreio chegando">${ic('nav')}<span><b>${esc(c.motoboy)}</b> está chegando no cliente.</span></div>`;
@@ -949,6 +974,7 @@ function telaCorrida(c) {
   const destinoNav = alvoGeo ? coordTxt(alvoGeo) : alvo;
   const falta = c.status !== 'coleta' ? faltaAte(c, pos, alvoGeo) : null;
   return `<div class="corrida-cab"><h2>Corrida ${codigoPedido(c)}</h2><button class="redondo sos-mini" data-act="sos" aria-label="SOS, emergência">SOS</button></div>
+    <div data-live="mb-gps"></div>
     <div class="rastreio-tela">
     ${mapaCorrida(c, FASE_MAPA[c.status], pos)}
     <section class="folha-escura">
@@ -967,6 +993,7 @@ function telaCorrida(c) {
       ${c.obs && c.status !== 'coleta' ? `<div class="aviso">${esc(c.obs)}</div>` : ''}
       ${textoCobranca(c, true) ? `<div class="aviso cobranca">${ic('carteira')}<span>${textoCobranca(c, true)}</span></div>` : ''}
       ${c.volta ? `<div class="aviso">Depois de entregar, volte à ${esc(c.empresa)}${c.cobranca === 'maquininha' ? ' com a maquininha' : c.cobranca === 'dinheiro' ? ' com o dinheiro' : ''}. A volta já está no seu frete.</div>` : ''}
+      <p class="sub mt8">Com o Google Maps ou o Waze na frente, a loja e o cliente param de ver você andar. Volte pro MotoExpress de vez em quando.</p>
       <div class="acoes">
         <a class="btn btn-azul btn-sm" href="${esc(mapsUrl(destinoNav))}" target="_blank" rel="noopener noreferrer">${ic('nav')}Google Maps</a>
         <a class="btn btn-azul btn-sm" href="${esc(wazeUrl(destinoNav))}" target="_blank" rel="noopener noreferrer">${ic('nav')}Waze</a>
@@ -1023,15 +1050,19 @@ function aoPontoGps(ponto, andou) {
   if (S().online && !emPausa() && !corridaAtiva()) nuvem.publicarDisponivel(ponto); else nuvem.esquecerDisponivel();
 }
 function sincronizarGps() {
-  if (papel === 'moto' && S().online) ligarGps(aoPontoGps);
+  // Com corrida em andamento o GPS fica ligado mesmo se a chave Online estiver desligada:
+  // o motoboy, a loja e o cliente precisam ver onde ele está até a entrega acabar.
+  if (papel === 'moto' && (S().online || corridaAtiva())) ligarGps(aoPontoGps);
   else if (estadoGps() !== 'desligado') desligarGps();
 }
-aoMudarGps(() => document.querySelectorAll('[data-live="mb-status"]').forEach(el => LIVE['mb-status'](el)));
+aoMudarGps(() => document.querySelectorAll('[data-live="mb-status"],[data-live="mb-gps"]').forEach(el => LIVE[el.dataset.live](el)));
 
 function refresh() {
   sincronizarGps();
   manterTelaAcesa(papel === 'moto' && !!corridaAtiva());
   document.querySelectorAll('[data-live]').forEach(el => LIVE[el.dataset.live]?.(el));
+  // Partes vivas que nasceram dentro de outra nesta mesma passada (ex.: faixa do GPS dentro da corrida).
+  document.querySelectorAll('[data-live="mb-gps"]').forEach(el => LIVE['mb-gps'](el));
   const b = document.querySelector('[data-badge="corridas"]');
   if (b) b.className = aba !== 'corridas' && (corridaAtiva() || (S().online && ofertaAtual())) ? 'dot' : '';
   const e = document.querySelector('[data-badge="chamados"]');
@@ -1166,7 +1197,7 @@ document.addEventListener('pointercancel', soltar);
 
 const ACTS = {
   entrar: el => entrar(el.dataset.papel === 'empresa' ? 'empresa' : 'moto'),
-  trocar: () => { papel = null; aba = null; sessao.set('papel', null); sessao.set('aba', null); montar(); },
+  trocar: () => { papel = null; aba = null; sessao.set('papel', null); lembrarPapel(null); sessao.set('aba', null); montar(); },
   aba: el => irAba(el.dataset.aba),
   chamarTipo: el => { if (!TIPOS.includes(el.dataset.tipo)) return; rascunho = { ...(rascunho || {}), tipo: el.dataset.tipo }; irAba('novo'); },
   tipo: el => {
@@ -1238,6 +1269,7 @@ const ACTS = {
     anunciar(`Raio de ${n} quilômetros.`);
     $(`[data-act="raio"][data-r="${n}"]`)?.focus();
   },
+  religarGps: () => { religarGps(); refresh(); },
   fecharInstalar: () => {
     try { localStorage.setItem(CHAVE_INSTALAR, String(Date.now())); } catch {}
     document.querySelectorAll('[data-barra-instalar]').forEach(el => el.remove());
@@ -1807,4 +1839,16 @@ addEventListener('unhandledrejection', () => toast('Essa tela travou. Feche e ab
 montar();
 if (papel) nuvem.conectar(papel);
 nuvem.aoMudarNuvem(() => refresh());
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register(urlScript('sw.js')).catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const tinhaControle = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register(urlScript('sw.js')).catch(() => {});
+  // Versão nova publicada: recarrega pra rodar o código novo (no meio de uma corrida, espera ela acabar).
+  let recarregou = false, pendente = false;
+  const tentarRecarregar = () => { if (recarregou || corridaAtiva()) return; recarregou = true; location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!tinhaControle) return; // primeira instalação: nada de recarregar
+    if (corridaAtiva()) { if (!pendente) toast('Atualização pronta. Ela entra quando você terminar a corrida.'); pendente = true; return; }
+    tentarRecarregar();
+  });
+  aoMudar(() => { if (pendente && !corridaAtiva()) tentarRecarregar(); });
+}

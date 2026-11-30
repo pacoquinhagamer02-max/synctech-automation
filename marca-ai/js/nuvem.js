@@ -64,7 +64,9 @@ export async function conectar(novoPapel) {
 
 function ouvir() {
   parar.splice(0).forEach(f => f());
-  vistos.clear();
+  // vistos NÃO é zerado aqui: só quando todas as consultas de chamados responderem (senão a corrida
+  // sumia por um instante ao abrir e a cada 30 min, o GPS desligava e a posição era apagada no servidor).
+  chamadosProntos = false;
   if (!papel || !uid) return;
   const ch = F.collection(db, 'chamados');
   const consultas = papel === 'empresa'
@@ -101,9 +103,13 @@ function ouvir() {
   // Os filtros de tempo acima valem a partir de agora: reabre as escutas a cada 30 min pra janela andar junto.
   clearTimeout(renovar);
   renovar = setTimeout(ouvir, 30 * 60000);
+  const chegaram = new Set();
   consultas.forEach((q, i) => parar.push(F.onSnapshot(q, snap => {
     grupos[i].clear();
     snap.forEach(d => grupos[i].set(d.id, d.data()));
+    chegaram.add(i);
+    if (chegaram.size < consultas.length) return;
+    chamadosProntos = true;
     vistos.clear();
     grupos.forEach(g => g.forEach((v, k) => vistos.set(k, v)));
     estado = 'conectado'; detalheErro = ''; avisar();
@@ -142,7 +148,8 @@ function acompanharPosicoes() {
   ouvindoPos.forEach((sair, m) => { if (!ativos.has(m)) { sair(); ouvindoPos.delete(m); posicoes.delete(m); } });
   ativos.forEach(m => {
     if (ouvindoPos.has(m)) return;
-    ouvindoPos.set(m, F.onSnapshot(F.doc(db, 'posicoes', m), s => { if (s.exists()) posicoes.set(m, s.data()); else posicoes.delete(m); espelhar(); },
+    // A idade da posição é contada pelo relógio de quem RECEBE (o relógio do celular do motoboy pode estar adiantado/atrasado).
+    ouvindoPos.set(m, F.onSnapshot(F.doc(db, 'posicoes', m), s => { if (s.exists()) posicoes.set(m, { ...s.data(), em: s.metadata.fromCache ? s.data().em : Math.min(Date.now(), s.data().em + 120000) }); else posicoes.delete(m); espelhar(); },
       // Escuta caiu (rede ou regra): solta e tenta de novo em 5 s.
       () => { ouvindoPos.delete(m); setTimeout(acompanharPosicoes, 5000); }));
   });
@@ -180,8 +187,7 @@ function paraLocal(id, c) {
 
 function espelhar() {
   transacao(s => {
-    const locais = s.calls.filter(c => !c.nuvem);
-    s.calls = [...locais, ...[...vistos.entries()].map(([id, c]) => paraLocal(id, c))];
+    if (chamadosProntos) s.calls = [...s.calls.filter(c => !c.nuvem), ...[...vistos.entries()].map(([id, c]) => paraLocal(id, c))];
     s.turnos = [...(s.turnos || []).filter(t => !t.nuvem), ...[...turnosVistos.entries()].map(([id, t]) => ({ ...t, id, nuvem: true }))];
   });
 }
@@ -215,7 +221,10 @@ export function esquecerDisponivel() {
    Motoboy da corrida grava etapa, nome/moto/placa e posição; empresa só marca "cancelado".
    O servidor confere que a etapa é a mesma do chamado. Falha aqui nunca atrapalha a corrida. */
 const rastreioGravadoEm = new Map();
+let chamadosProntos = false;
 let posicaoGravadaEm = 0;
+let posicaoEnviada = 0;
+export const posicaoEnviadaEm = () => posicaoEnviada;
 // Cada cliente tem o seu link. Parada já entregue mostra "entregue"; as que faltam seguem a etapa da corrida.
 // `feitas` vem de quem acabou de gravar a entrega: o estado local ainda pode estar com o número antigo.
 function atualizarRastreio(id, { status, pos, empresa = false, feitas: feitasAgora }) {
@@ -396,7 +405,8 @@ export const armazemNuvem = {
     // No máximo uma gravação a cada 5 s: o GPS lê a cada ~15 m andados e estouraria a cota grátis do servidor.
     if (Date.now() - posicaoGravadaEm < 5000) return;
     posicaoGravadaEm = Date.now();
-    F.setDoc(F.doc(db, 'posicoes', uid), { lat: ponto.lat, lon: ponto.lon, precisao: Math.round(ponto.precisao || 0), em: Date.now(), chamadoId: corrida.id }).catch(() => {});
+    F.setDoc(F.doc(db, 'posicoes', uid), { lat: ponto.lat, lon: ponto.lon, precisao: Math.min(5000, Math.round(ponto.precisao || 0)), em: Date.now(), chamadoId: corrida.id })
+      .then(() => { posicaoEnviada = Date.now(); }).catch(() => {});
     // O cliente vê a moto andando no link dele (no máximo uma gravação a cada 5 s).
     if (Date.now() - (rastreioGravadoEm.get(corrida.id) || 0) >= 5000) atualizarRastreio(corrida.id, { pos: { lat: ponto.lat, lon: ponto.lon } });
   },

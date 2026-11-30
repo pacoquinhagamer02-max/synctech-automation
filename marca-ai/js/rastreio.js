@@ -53,6 +53,7 @@ function desenhar() {
         <div class="avatar" aria-hidden="true">${esc(d.motoboy.slice(0, 1).toUpperCase())}</div>
         <div><b>${esc(d.motoboy)}</b><small>${[d.moto, d.placa && `placa ${d.placa}`].filter(Boolean).map(esc).join(' · ') || 'Motoboy do MotoExpress'}</small></div>
       </div>` : ''}
+      ${moto && d.em && Date.now() - d.em > 90000 && ['aceito', 'coleta', 'coletado'].includes(d.status) ? `<p class="aviso">Posição da moto de ${Math.max(2, Math.round((Date.now() - d.em) / 60000))} min atrás. O sinal dele pode ter caído; o mapa atualiza sozinho quando voltar.</p>` : ''}
       ${d.status === 'coletado' ? '<p class="aviso">Na hora da entrega, diga ao motoboy o código de 4 números que a loja mandou na mensagem.</p>' : ''}
     </section>`;
   }
@@ -96,7 +97,7 @@ function lerLocal() {
 }
 
 if (!TOKEN_RASTREIO.test(token)) { estado = 'nao-achou'; desenhar(); }
-else if (naNuvem) { desenhar(); ouvirNuvem(); }
+else if (naNuvem) { desenhar(); ouvirNuvem(); setInterval(desenhar, 30000); }
 else {
   lerLocal(); desenhar();
   addEventListener('storage', () => { lerLocal(); desenhar(); });

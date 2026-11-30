@@ -117,6 +117,8 @@ export function criarCorridas(armazem, { agora = Date.now } = {}) {
       const c = minhaAtiva();
       armazem.publicarPosicao(ponto, c);
       if (!c) return { ok: true };
+      // Leitura fraca (precisão ruim) só mostra a posição no mapa: não conta km nem dispara as cercas.
+      if (ponto.fraco) return { ok: true };
       const total = r2(kmDe(c) + kmAndado);
       km.set(c.id, total);
       // Chegada automática: dentro do raio da loja, a espera começa a contar (prova pro motoboy).
