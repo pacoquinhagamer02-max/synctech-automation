@@ -148,6 +148,15 @@ export function criarCorridas(armazem, { agora = Date.now } = {}) {
       return r.ok || r.motivo !== 'recusado' ? r : falha('indisponivel');
     },
 
+    // Motoboy devolve a corrida antes de pegar o pedido: ela volta pra fila e outro motoboy pode aceitar.
+    async devolver(id) {
+      const c = ler(id);
+      if (!c || !['aceito', 'coleta'].includes(c.status)) return falha('indisponivel');
+      const r = await gravar(id, { status: 'aberto', motoboyUid: null, motoboy: '', moto: '', placa: '', aceitoEm: null });
+      if (r.ok) km.delete(id);
+      return r;
+    },
+
     async naoEntregue(id) {
       const c = ler(id);
       if (!c || c.status !== 'coletado') return falha('indisponivel');

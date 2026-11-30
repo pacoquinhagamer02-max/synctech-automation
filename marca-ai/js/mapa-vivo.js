@@ -6,7 +6,8 @@
 //
 // Uso: o HTML da tela leva o marcador de mapaVivo(...); depois de cada redesenho,
 // montarMapas() recoloca o mesmo canvas no lugar (o estado e a animação continuam).
-import { esc } from './ui.js';
+import { esc, urlScript } from './ui.js';
+import { glPronto, glFalhou, carregarGL, criarGL, desenharGL, removerGL } from './mapa-gl.js';
 import { buscarRota, projetarNaRota, etaRotaMin, deveRecalcular, rumoDe, GRUDA_M, DESVIO_RECALCULA_M } from './rota.js';
 
 const TILE = 256, ZMIN = 11, ZMAX = 17, ALTURA = 230;
@@ -14,6 +15,9 @@ const TILES = 'https://tile.openstreetmap.org';
 const mapas = new Map();
 const ouvintes = new Set();
 let laco = 0;
+let navegando = false;
+/** O motoboy ligou a navegação dentro do app: o mapa dele segue a moto em 3D (visão do Waze). */
+export function definirNavegacao(v) { navegando = !!v; for (const m of mapas.values()) if (m.gl) m.gl.ultimaCam = ''; }
 
 export const aoMudarRota = fn => { ouvintes.add(fn); return () => ouvintes.delete(fn); };
 
@@ -27,7 +31,7 @@ const lerGeo = s => { const [lat, lon] = String(s || '').split(',').map(Number);
 export function mapaVivo(id, { loja, cliente, moto, fase, rotulo }) {
   return `<div class="mapa-vivo" data-mapa-vivo="${esc(id)}" data-loja="${geoTxt(loja)}" data-cliente="${geoTxt(cliente)}"
     data-moto="${moto ? `${geoTxt(moto)},${moto.em || 0}` : ''}" data-fase="${esc(fase)}" data-rotulo="${esc(rotulo || 'Mapa da corrida')}"></div>
-    <p class="mapa-legenda">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores do OpenStreetMap</a>. Rota pelas ruas: OSRM.</p>`;
+    <p class="mapa-legenda">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores do OpenStreetMap</a>, OpenFreeMap e OpenMapTiles. Rota pelas ruas: OSRM.</p>`;
 }
 
 /** Distância e tempo que faltam pela rota (null enquanto a rota não chegou). */
@@ -45,11 +49,22 @@ export function infoRota(id) {
 
 /** Recoloca cada mapa no seu marcador e atualiza os dados (chamar depois de redesenhar a tela). */
 export function montarMapas() {
+  // Mapa vetorial (estilo Google Maps) carrega uma vez; até lá (ou se falhar) fica o mapa antigo.
+  if (document.querySelector('[data-mapa-vivo]')) carregarGL(urlScript, () => { montarMapas(); ouvintes.forEach(fn => fn()); });
+  const escuro = document.documentElement.dataset.tema === 'noite';
   document.querySelectorAll('[data-mapa-vivo]').forEach(el => {
     const id = el.dataset.mapaVivo;
     let m = mapas.get(id);
     if (!m) { m = criar(); mapas.set(id, m); }
-    el.replaceChildren(m.canvas);
+    // Troca pro mapa vetorial quando ele fica pronto; volta pro antigo se ele falhar ou o tema mudar.
+    let cam = null;
+    if (m.gl && (m.gl.falhou || m.gl.tema !== (escuro ? 'noite' : 'sol'))) {
+      try { cam = m.gl.map ? { center: m.gl.map.getCenter(), zoom: m.gl.map.getZoom() } : null; } catch {}
+      removerGL(m.gl); m.gl = null;
+    }
+    if (!m.gl && glPronto() && !m.semGL) { m.gl = criarGL(escuro, cam); if (m.gl.falhou) { m.gl = null; m.semGL = true; } }
+    const alvoEl = m.gl ? m.gl.el : m.canvas;
+    if (el.firstChild !== alvoEl) el.replaceChildren(alvoEl);
     m.canvas.setAttribute('aria-label', el.dataset.rotulo);
     atualizar(m, {
       loja: lerGeo(el.dataset.loja), cliente: lerGeo(el.dataset.cliente), fase: el.dataset.fase,
@@ -57,7 +72,7 @@ export function montarMapas() {
     });
   });
   // Mapa de corrida que já acabou sai da memória.
-  for (const [id, m] of mapas) if (!m.canvas.isConnected && Date.now() - m.vistoEm > 120000) mapas.delete(id);
+  for (const [id, m] of mapas) if (!m.canvas.isConnected && !m.gl?.el.isConnected && Date.now() - m.vistoEm > 120000) { if (m.gl) removerGL(m.gl); mapas.delete(id); }
   if (!laco) laco = requestAnimationFrame(quadro);
 }
 
@@ -177,6 +192,13 @@ function quadro(t) {
   laco = 0;
   let algum = false;
   for (const m of mapas.values()) {
+    if (m.gl) {
+      if (!m.gl.el.isConnected) continue;
+      algum = true;
+      if (m.gl.falhou) { removerGL(m.gl); m.gl = null; m.semGL = true; m.sujo = true; continue; }
+      desenharVetorial(m, t);
+      continue;
+    }
     if (!m.canvas.isConnected) continue;
     algum = true;
     desenhar(m, t);
@@ -264,6 +286,29 @@ function desenhar(m, t) {
   const lw = ctx.measureText(credito).width + 10;
   ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(w - lw, h - 16, lw, 16);
   ctx.fillStyle = '#333'; ctx.fillText(credito, w - lw + 5, h - 4);
+}
+
+// Mapa vetorial: mesmos dados do mapa antigo (rota restante, moto andando lisa, pinos, avisos).
+function desenharVetorial(m, t) {
+  const moto = posMoto(m, t);
+  m.rumoMostrado += ((((m.rumo - m.rumoMostrado) % 360) + 540) % 360 - 180) * 0.15;
+  let rota = null, rotaChave = '';
+  if (m.rota) {
+    let pts = m.rota.pontos, inicio = null;
+    if (moto && m.origemMoto) {
+      const p = projetarNaRota(pts, moto);
+      if (p) { pts = pts.slice(p.indice + 1); inicio = p.desvioM <= GRUDA_M ? p.ponto : moto; rotaChave = `${p.indice}`; }
+    }
+    rota = inicio ? [inicio, ...pts] : pts;
+    rotaChave = `${m.chaveRota}|${rotaChave}|${pts.length}`;
+  }
+  const tracejado = !m.rota && moto && m.destino && m.origemMoto ? [moto, m.destino] : null;
+  const aviso = m.aviso ? { buscando: 'Buscando rota…', recalculando: 'Recalculando rota…', 'sem-rota': 'Sem rota agora. Tentando de novo…' }[m.aviso]
+    : (!moto && !m.loja && !m.cliente ? 'Esperando o GPS…' : '');
+  const loja = m.loja && m.fase !== 'cliente' ? m.loja : null, cliente = m.cliente && m.fase !== 'loja' ? m.cliente : null;
+  const camPts = [moto, m.destino, m.fase === 'oferta' || m.fase === 'naloja' ? m.loja : null, m.fase === 'loja' ? null : m.cliente];
+  desenharGL(m.gl, { moto, rumo: m.rumoMostrado, rota, rotaChave, tracejado, loja, cliente, pontosCamera: camPts,
+    seguir: navegando && m.origemMoto && ['loja', 'cliente'].includes(m.fase), aviso });
 }
 
 // Selo amarelo no alto do mapa (aviso de rota).

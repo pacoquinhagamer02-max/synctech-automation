@@ -13,7 +13,7 @@ const params = new URLSearchParams(location.search);
 const naNuvem = !params.has('demo') && NUVEM_ATIVA;
 let dados = null, estado = 'carregando'; // carregando | ok | nao-achou | erro
 
-const logo = `<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFC21A" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#0A0A0A"/></svg>`;
+const logo = `<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFC800" stroke="#14151A" stroke-width="1.4" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#14151A"/></svg>`;
 const ETAPAS = ['Indo à loja', 'Na loja', 'A caminho de você', 'Entregue'];
 const PASSO = { aberto: 0, aceito: 0, coleta: 1, coletado: 2, entregue: 3 };
 const FASE = { aberto: 'oferta', aceito: 'loja', coleta: 'naloja', coletado: 'cliente' };
@@ -64,10 +64,11 @@ function desenhar() {
 }
 
 /* ---------- de onde vêm os dados ---------- */
+let F = null, db = null; // criados uma vez: recriar o app do Firebase depois de um erro lançava "app already exists"
 async function ouvirNuvem() {
   try {
-    const F = await import('./vendor/firebase.js');
-    const db = F.initializeFirestore(F.initializeApp(FIREBASE, 'rastreio'), {});
+    F = F || await import('./vendor/firebase.js');
+    db = db || F.initializeFirestore(F.initializeApp(FIREBASE, 'rastreio'), {});
     F.onSnapshot(F.doc(db, 'rastreios', token), s => {
       if (!s.exists()) { estado = 'nao-achou'; dados = null; } else { estado = 'ok'; dados = s.data(); }
       desenhar();

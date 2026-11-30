@@ -17,7 +17,7 @@ export const wazeUrl = a => 'https://waze.com/ul?navigate=yes&q=' + encodeURICom
 
 // Único lugar que escreve HTML na página. Com Trusted Types ligado no CSP,
 // qualquer outro innerHTML (por exemplo, injetado por extensão ou bug futuro) é bloqueado.
-const SCRIPTS_PERMITIDOS = ['sw.js'];
+const SCRIPTS_PERMITIDOS = ['sw.js', 'js/vendor/maplibre-gl-csp.js'];
 const regrasTT = {
   createHTML: s => s,
   createScriptURL: u => { if (SCRIPTS_PERMITIDOS.includes(u)) return u; throw new TypeError('script bloqueado: ' + u); }
@@ -28,7 +28,9 @@ export const urlScript = u => politica.createScriptURL(u);
 // o endereço como texto. A política "default" deixa passar só esses endereços exatos do reCAPTCHA;
 // qualquer outro script (ou HTML) passado como texto continua bloqueado.
 const RECAPTCHA = /^https:\/\/www\.(google\.com\/recaptcha\/(api|enterprise)\.js|gstatic\.com\/recaptcha\/releases\/[\w-]+\/recaptcha__[\w-]+\.js)(\?[\w=&.%-]*)?$/;
-try { globalThis.trustedTypes?.createPolicy('default', { createScriptURL: u => (RECAPTCHA.test(u) ? u : null) }); } catch {}
+// O mapa vetorial (MapLibre) abre o próprio worker passando o endereço como texto: só esse arquivo exato passa.
+const WORKER_MAPA = /(^|\/)js\/vendor\/maplibre-gl-csp-worker\.js$/;
+try { globalThis.trustedTypes?.createPolicy('default', { createScriptURL: u => (RECAPTCHA.test(u) || WORKER_MAPA.test(u) ? u : null) }); } catch {}
 export function html(el, conteudo) {
   el.innerHTML = politica.createHTML(conteudo);
   // CSP não permite style="" inline; larguras e alturas dinâmicas entram pelo CSSOM.

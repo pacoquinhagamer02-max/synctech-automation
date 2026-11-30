@@ -113,6 +113,10 @@ service cloud.firestore {
           && horaCerta(novo().aceitoEm) && texto(novo().motoboy, 60) && texto(novo().moto, 40) && texto(novo().placa, 10)
           && (resource.data.preferidosUid.size() == 0 || eu() in resource.data.preferidosUid
               || resource.data.prioridadeAte == null || agora() > resource.data.prioridadeAte))
+        // Motoboy devolve a corrida antes de pegar o pedido (moto quebrou, loja fechada): volta pra fila sem custo.
+        || (resource.data.motoboyUid == eu() && resource.data.status in ['aceito', 'coleta'] && novo().status == 'aberto'
+          && so(['status', 'motoboyUid', 'motoboy', 'moto', 'placa', 'aceitoEm', 'chegouEm', 'chegadaGps'])
+          && novo().motoboyUid == null && novo().motoboy == '' && novo().moto == '' && novo().placa == '' && novo().aceitoEm == null)
         // Motoboy chega na loja.
         || (resource.data.motoboyUid == eu() && resource.data.status == 'aceito' && novo().status == 'coleta'
           && so(['status', 'chegouEm', 'chegadaGps', 'kmReal']) && horaCerta(novo().chegouEm) && novo().chegadaGps is bool

@@ -27,8 +27,9 @@ export const ATIVOS = Object.freeze(['aceito', 'coleta', 'coletado']);
 // Máquina de estados: qualquer mudança de status passa por aqui.
 const TRANSICOES = Object.freeze({
   aberto: ['aceito', 'cancelado'],
-  aceito: ['coleta', 'cancelado'],
-  coleta: ['coletado', 'cancelado'],
+  // aceito/coleta → aberto: o motoboy devolve a corrida antes de pegar o pedido (volta pra fila, como no Uber/iFood).
+  aceito: ['coleta', 'cancelado', 'aberto'],
+  coleta: ['coletado', 'cancelado', 'aberto'],
   // Depois de pegar o pedido: a loja pode cancelar (paga o frete inteiro) e o motoboy pode desistir
   // de uma entrega impossível depois de 20 min tentando (recebe o deslocamento). A corrida nunca fica presa.
   coletado: ['entregue', 'cancelado'],
@@ -179,6 +180,7 @@ export function mensagemCliente(c, link = '') {
   const quem = c.motoboy ? `com o motoboy ${c.motoboy}${c.placa ? ` (placa ${c.placa})` : ''}` : 'aguardando o motoboy';
   const pagar = c.cobranca === 'dinheiro' && c.cobrar > 0 ? ` O motoboy vai cobrar ${brlTexto(c.cobrar)} em dinheiro${c.troco > c.cobrar ? ` e leva troco pra ${brlTexto(c.troco)}` : ''}.`
     : c.cobranca === 'maquininha' && c.cobrar > 0 ? ` O motoboy leva a maquininha pra cobrar ${brlTexto(c.cobrar)}.` : '';
+  if (c.tipo === 'corrida') return `Oi${c.cliente ? `, ${c.cliente}` : ''}! Sua corrida de moto pela ${c.empresa} está ${quem}.${pagar} Ao chegar no destino, informe ao motoboy o código ${c.codigo}.${link ? ` Acompanhe a moto no mapa: ${link}` : ''}`;
   return `Oi${c.cliente ? `, ${c.cliente}` : ''}! Seu pedido da ${c.empresa} está ${quem}.${pagar} Na entrega, informe o código ${c.codigo}.${link ? ` Acompanhe no mapa: ${link}` : ''}`;
 }
 const brlTexto = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

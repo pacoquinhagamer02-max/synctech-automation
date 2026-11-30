@@ -1231,3 +1231,20 @@ html{scroll-padding-top:72px;scroll-padding-bottom:calc(170px + var(--safe-b))}
 .nav-botoes{display:flex;flex-direction:column;gap:6px}
 .nav-b{width:44px;height:44px;border-radius:12px;border:0;background:#2B2D34;color:#fff;font-size:18px;cursor:pointer}
 .nav-b:focus-visible{outline:3px solid #FFC800}
+
+/* Mapa vetorial estilo Google Maps / Waze (30/11) */
+.mapa-gl{position:relative;width:100%;height:230px;background:#EDEAE2}
+.rastreio-tela .mapa-gl{height:300px}
+.mapa-gl .maplibregl-canvas{outline:none}
+.mgl-pino{cursor:default;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.mgl-moto .mgl-halo{fill:rgba(76,141,246,.22);stroke:rgba(76,141,246,.55);stroke-width:1.5}
+.mgl-aviso{position:absolute;top:10px;left:10px;z-index:2;max-width:calc(100% - 20px);padding:7px 12px;border-radius:999px;background:#fff;color:#14151A;font:700 13px/1.2 var(--fonte);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.mgl-centrar{position:absolute;right:10px;bottom:28px;z-index:2;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#14151A;font:800 14px var(--fonte);box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer}
+.mgl-credito{position:absolute;right:6px;bottom:4px;z-index:2;font-size:10px;line-height:1.4;padding:0 5px;border-radius:4px;background:rgba(255,255,255,.8);color:#333;text-decoration:none}
+/* Durante a corrida o botão principal (Cheguei/Peguei/Finalizar) manda: a barra de instalar some. */
+body:has(.cta-fixa) .barra-instalar,body:has(.corrida-cab) .barra-instalar{display:none}
+/* Navegando: mapa grande (visão do Waze). */
+body:has(.nav-faixa) .rastreio-tela .mapa-vivo,body:has(.nav-faixa) .rastreio-tela .mapa-gl,body:has(.nav-faixa) .rastreio-tela .mapa-canvas{height:clamp(320px,56vh,560px)}
+:root[data-tema="noite"] .mapa-gl{background:#0E0F12}
+:root[data-tema="noite"] .mgl-credito{background:rgba(14,15,18,.75);color:#ddd}
+.mgl-pino{will-change:transform}

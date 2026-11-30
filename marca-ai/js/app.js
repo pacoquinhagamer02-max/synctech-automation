@@ -6,7 +6,7 @@ import { TABELA, LIMITES, ATIVOS, TAGS_BOAS, TAGS_RUINS, podeIr, frete, taxaEspe
   alcance, raioOnda, perto, disponiveisNoRaio, RAIOS_MOTOBOY, RAIOS_BUSCA, RAIO_CONFERE_CHEGADA_M, RAIO_CLIENTE_M,
   TIPOS, NOME_TIPO, MAX_PARADAS, ABERTO_VALE_MS, FALTA_TURNO_MS, TENTAR_ENTREGA_MS, compensacaoTurno, distanciaKm, ordenarParadas, kmRota, TURNO, valorTurno, ganhoTurno, turnoAgora, relatorioEmpresa, csvEmpresa } from './regras.js';
 import { ligarGps, desligarGps, religarGps, estadoGps, aoMudarGps, pegarPosicao } from './gps.js';
-import { mapaVivo, montarMapas, infoRota, aoMudarRota } from './mapa-vivo.js';
+import { mapaVivo, montarMapas, infoRota, aoMudarRota, definirNavegacao } from './mapa-vivo.js';
 import { buscarRota } from './rota.js';
 import { enderecoDoPonto, pontoDoEndereco, manterTelaAcesa } from './endereco.js';
 import { navAtiva, vozLigada, iniciarNav, pararNav, alternarVoz, atualizarNav, painelNav, aoMudarNav } from './navegacao.js';
@@ -990,7 +990,9 @@ function telaCorrida(c) {
   const alvo = naLoja ? c.coleta : c.entrega;
   const tel = fone(c.tel);
   const n = c.paradas.length, feitas = c.entregues || 0;
-  const titulo = { aceito: 'Vai até a loja', coleta: 'Esperando o pedido', coletado: n > 1 ? `Entrega ${feitas + 1} de ${n}` : 'Leva até o cliente' }[c.status];
+  const corridaP = c.tipo === 'corrida';
+  const titulo = corridaP ? { aceito: 'Vai buscar o passageiro', coleta: 'Esperando o passageiro', coletado: 'Leva o passageiro' }[c.status]
+    : { aceito: 'Vai até a loja', coleta: 'Esperando o pedido', coletado: n > 1 ? `Entrega ${feitas + 1} de ${n}` : 'Leva até o cliente' }[c.status];
   const etapas = ['Indo à loja', 'Na loja', 'Entregando', 'Entregue'];
   const alvoGeo = naLoja ? c.lojaGeo : c.clienteGeo, pos = posicaoAtual();
   const destinoNav = alvoGeo ? coordTxt(alvoGeo) : alvo;
@@ -1029,10 +1031,11 @@ function telaCorrida(c) {
     </section>
     </div>
     <div class="cta-fixa">
-    ${c.status === 'aceito' ? `<button class="btn btn-sinal" data-act="cheguei" data-id="${esc(c.id)}">${ic('loja')}Cheguei na loja</button>` : ''}
-    ${c.status === 'coleta' ? `<button class="btn btn-sinal" data-act="coletei" data-id="${esc(c.id)}">${ic('caixa')}Peguei o pedido</button>` : ''}
-    ${c.status === 'coletado' ? `<button class="btn btn-ok" data-act="entregar" data-id="${esc(c.id)}">${ic('check')}${n > 1 && feitas < n - 1 ? `Entreguei pra ${esc(c.cliente || `cliente ${feitas + 1}`)}` : 'Finalizar entrega'}</button>
-      <button class="btn btn-fantasma btn-sm mt8" data-act="naoEntregue" data-id="${esc(c.id)}">Não consegui entregar</button>` : ''}
+    ${c.status === 'aceito' ? `<button class="btn btn-sinal" data-act="cheguei" data-id="${esc(c.id)}">${ic('loja')}${corridaP ? 'Cheguei no embarque' : 'Cheguei na loja'}</button>` : ''}
+    ${c.status === 'coleta' ? `<button class="btn btn-sinal" data-act="coletei" data-id="${esc(c.id)}">${ic('caixa')}${corridaP ? 'Passageiro embarcou' : 'Peguei o pedido'}</button>` : ''}
+    ${c.status === 'coletado' ? `<button class="btn btn-ok" data-act="entregar" data-id="${esc(c.id)}">${ic('check')}${n > 1 && feitas < n - 1 ? `Entreguei pra ${esc(c.cliente || `cliente ${feitas + 1}`)}` : corridaP ? 'Finalizar corrida' : 'Finalizar entrega'}</button>
+      <button class="btn btn-fantasma btn-sm mt8" data-act="naoEntregue" data-id="${esc(c.id)}">${corridaP ? 'Não consegui terminar a corrida' : 'Não consegui entregar'}</button>` : ''}
+    ${['aceito', 'coleta'].includes(c.status) ? `<button class="btn btn-fantasma btn-sm mt8" data-act="devolver" data-id="${esc(c.id)}">Não vou conseguir fazer esta corrida</button>` : ''}
     </div>`;
 }
 
@@ -1115,7 +1118,7 @@ function sincronizarGps() {
   else if (estadoGps() !== 'desligado') desligarGps();
 }
 aoMudarGps(() => document.querySelectorAll('[data-live="mb-status"],[data-live="mb-gps"]').forEach(el => LIVE[el.dataset.live](el)));
-aoMudarNav(() => document.querySelectorAll('[data-live="mb-nav"]').forEach(el => LIVE['mb-nav'](el)));
+aoMudarNav(() => { definirNavegacao(navAtiva()); document.querySelectorAll('[data-live="mb-nav"]').forEach(el => LIVE['mb-nav'](el)); });
 
 function refresh() {
   sincronizarGps();
@@ -1276,6 +1279,10 @@ const ACTS = {
     if (f.obs) f.obs.placeholder = tx.obs;
     const mais = f.querySelector('[data-act="maisParada"]');
     if (mais) mais.hidden = v === 'corrida' || paradasExtra.length + 1 >= MAX_PARADAS;
+    if (v === 'corrida') {
+      if (paradasExtra.length) { paradasExtra = []; desenharParadasExtra(f); }
+      if (f.volta) { f.volta.checked = false; f.volta.closest('label').hidden = true; }
+    } else if (f.volta) f.volta.closest('label').hidden = false;
     el.focus();
   },
   fechar: () => fecharDialogo(),
@@ -1291,7 +1298,8 @@ const ACTS = {
     const c = S().calls.find(x => x.id === el.dataset.id); if (!c) return;
     const [p0, ...resto] = c.paradas;
     const local = g => (g ? `${g.lat},${g.lon}` : '');
-    rascunho = { entrega: p0.entrega, km: c.km, cliente: p0.cliente, telCliente: p0.telCliente, obs: c.obs, localCliente: local(p0.clienteGeo) };
+    rascunho = { entrega: p0.entrega, km: c.km, cliente: p0.cliente, telCliente: p0.telCliente, obs: c.obs, localCliente: local(p0.clienteGeo),
+      tipo: c.tipo, cobranca: p0.cobranca || c.cobranca, cobrar: p0.cobrar || c.cobrar, troco: p0.troco || c.troco };
     paradasExtra = resto.map(p => ({ entrega: p.entrega, local: local(p.clienteGeo), cliente: p.cliente, tel: p.telCliente, cobranca: 'pago' }));
     irAba('novo');
     toast('Dados da entrega copiados. Confira e chame o motoboy.');
@@ -1370,7 +1378,7 @@ const ACTS = {
     f.querySelector('[data-cobrar]').hidden = v === 'pago';
     f.querySelector('[data-troco]').hidden = v !== 'dinheiro';
     // Cobrou na maquininha ou em dinheiro: quase sempre o motoboy volta com a maquininha/o dinheiro.
-    if (v !== 'pago' && !f.volta.dataset.mexeu) f.volta.checked = true;
+    if (v !== 'pago' && !f.volta.dataset.mexeu && f.tipo?.value !== 'corrida') f.volta.checked = true;
     if (v === 'pago' && !f.volta.dataset.mexeu) f.volta.checked = false;
     LIVE['em-preco']($('[data-live="em-preco"]'));
   },
@@ -1468,6 +1476,14 @@ const ACTS = {
     if (!sim) return;
     const r = await escala.faltou(t.id);
     toast(r.ok ? 'Turno encerrado como falta.' : r.motivo === 'cedo' ? 'Espere 20 minutos depois do início pra marcar falta.' : MOTIVOS[r.motivo]);
+  },
+  devolver: async el => {
+    const c = S().calls.find(x => x.id === el.dataset.id); if (!c) return;
+    const sim = await confirmar('Devolver a corrida?', 'Ela volta pra fila e outro motoboy pode aceitar. Avise a loja pelo WhatsApp. Devolver muitas corridas baixa sua reputação com as lojas.', 'Devolver corrida', 'Continuar');
+    if (!sim) return;
+    const r = await corridas.devolver(c.id);
+    if (r.ok) { mudar(s => { s.recusados.push(c.id); }); toast('Corrida devolvida. Ela voltou pra fila.'); }
+    else toast(MOTIVOS[r.motivo] || MOTIVOS.indisponivel);
   },
   naoEntregue: async el => {
     const c = S().calls.find(x => x.id === el.dataset.id); if (!c) return;
@@ -1772,6 +1788,7 @@ const atualizaPreco = e => {
   const f = e.target.closest('[data-form="chamado"]');
   if (!f) return;
   if (e.target.name === 'volta' && e.isTrusted) e.target.dataset.mexeu = '1';
+  if (e.target.name === 'coleta' && e.isTrusted && f.coletaGeo?.value) { f.coletaGeo.value = ''; const a = f.querySelector('[data-geo-coleta]'); if (a) a.textContent = 'Endereço trocado à mão: toque em "Usar minha localização agora" de novo se estiver no local.'; }
   if (e.target.name === 'localCliente') { if (e.isTrusted) { delete e.target.dataset.auto; delete f.dataset.achou; } lerLocalCliente(f); calcularRota(f); }
   if (/^p\d_local$/.test(e.target.name)) calcularRota(f);
   LIVE['em-preco']($('[data-live="em-preco"]'));
@@ -1871,8 +1888,9 @@ document.addEventListener('submit', e => {
     if (nuvem.nuvemLigada() && nuvem.estadoNuvem().estado !== 'conectado') return erroForm(f, nuvem.estadoNuvem().detalheErro || 'Ainda conectando ao servidor. Espere um instante e tente de novo.');
     const botao = f.querySelector('[type="submit"]'); botao.disabled = true;
     const tipoServ = TIPOS.includes(d.tipo) ? d.tipo : 'delivery';
+    if (tipoServ === 'corrida' && !fone(d.telCliente)) { botao.disabled = false; return erroForm(f, 'Informe o WhatsApp do passageiro: o código da corrida vai pra ele.', 'telCliente'); }
     corridas.chamar({ tipo: tipoServ, empresa: S().empresa.nome, coleta, tel: S().empresa.tel, entrega, cliente: texto(d.cliente, LIMITES.nome), telCliente: texto(d.telCliente, LIMITES.tel),
-      km: dist, obs: texto(d.obs, LIMITES.obs), chuva: d.chuva === 'on', volta: d.volta === 'on', cobranca, cobrar, troco, taxa: taxaAgora(), lojaGeo: partidaGeo, clienteGeo, raioKm: S().empresa.raioBusca,
+      km: dist, obs: texto(d.obs, LIMITES.obs), chuva: d.chuva === 'on', volta: d.volta === 'on' && d.tipo !== 'corrida', cobranca, cobrar, troco, taxa: taxaAgora(), lojaGeo: partidaGeo, clienteGeo, raioKm: S().empresa.raioBusca,
       paradas, preferidos: prefs, preferidosUid: prefsUid, turno: !!turno })
       .then(r => {
         botao.disabled = false;

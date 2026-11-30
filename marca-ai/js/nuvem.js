@@ -131,7 +131,7 @@ function buscarExtras() {
         espelhar();
         // Motoboy acabou de aceitar: o link do cliente já mostra o nome dele e a etapa.
         if (souMotoboy && ATIVOS.includes(c.status)) atualizarRastreio(id, {});
-      }).catch(() => { ex.pedindoCliente = false; });
+      }).catch(() => { ex.pedindoCliente = false; setTimeout(buscarExtras, 3000); }); // logo depois do aceite o servidor ainda pode negar: tenta de novo
     }
     if (!ex.codigo && souEmpresa && !ex.pedindoCodigo) {
       ex.pedindoCodigo = true;
@@ -157,7 +157,7 @@ function acompanharPosicoes() {
 
 const bairroDe = endereco => {
   const partes = String(endereco || '').split(',').map(x => x.trim()).filter(Boolean);
-  return partes.length > 1 ? partes[partes.length - 1] : 'Mariana';
+  return (partes.length > 1 ? partes[partes.length - 1] : '').slice(0, 60);
 };
 
 // Converte o documento do servidor no formato que as telas já usam.
