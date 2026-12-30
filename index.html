@@ -2,1308 +2,234 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239B5CFF'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SyncTech Automation | Site e Google para negócios locais</title>
-<meta name="description" content="Site profissional e perfil do Google cuidado todo mês para negócios de Mariana, Ouro Preto e região. Prévia do site grátis antes de fechar.">
-<meta name="theme-color" content="#0A0714">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://hook.eu1.make.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<title>SyncTech Automation | Site, Google e sistema para negócios locais</title>
+<meta name="description" content="Seu negócio, fácil de achar. Site, Google e sistema para clínicas, estética e negócios locais de Mariana e Ouro Preto. Prévia do site grátis antes de fechar.">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="canonical" href="https://pacoquinhagamer02-max.github.io/synctech-automation/">
-
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="SyncTech Automation | Site e Google para negócios locais">
-<meta property="og:description" content="Site profissional e perfil do Google cuidado todo mês para negócios de Mariana, Ouro Preto e região. Prévia do site grátis antes de fechar.">
+<meta property="og:title" content="Seu negócio, fácil de achar | SyncTech Automation">
+<meta property="og:description" content="Site, Google e sistema trabalhando juntos para negócios de Mariana, Ouro Preto e região. Prévia do site grátis, sem compromisso.">
 <meta property="og:url" content="https://pacoquinhagamer02-max.github.io/synctech-automation/">
+<meta property="og:image" content="https://pacoquinhagamer02-max.github.io/synctech-automation/cena/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
-
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        base:    '#0A0714',
-        surf:    '#160F28',
-        surf2:   '#20163A',
-        linha:   '#42306F',
-        violeta: '#9B5CFF',
-        lilas:   '#CDAAFF',
-        txt:     '#ECE6FA',
-        txt2:    '#B6AACF',
-        txt3:    '#8C7FA8'
-      },
-      fontFamily: {
-        disp:  ['Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        corpo: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif']
-      }
-    }
-  }
-};
-</script>
-
-<style>
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  body { background:#0A0714; color:#ECE6FA; font-family:'Manrope',ui-sans-serif,system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  h1,h2,h3,.disp { font-family:'Sora',ui-sans-serif,system-ui,sans-serif; }
-
-  /* ── Fundo: brilho radial central + grade com máscara + orbs ── */
-  .fundo { position:fixed; inset:0; z-index:0; pointer-events:none; }
-  .brilho-central {
-    position:absolute; left:50%; top:38%; width:min(1100px,150vw); aspect-ratio:1;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle, rgba(155,92,255,.20) 0%, rgba(155,92,255,.08) 38%, transparent 68%);
-  }
-  .grade {
-    position:absolute; inset:0;
-    background-image:
-      linear-gradient(rgba(155,92,255,.13) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(155,92,255,.13) 1px, transparent 1px);
-    background-size:56px 56px;
-    -webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 28%, #000 35%, transparent 100%);
-    mask-image:radial-gradient(ellipse 75% 60% at 50% 28%, #000 35%, transparent 100%);
-  }
-  .orb { position:absolute; border-radius:9999px; filter:blur(90px); opacity:.55; will-change:transform; }
-  .orb-a { width:420px; height:420px; left:-90px;  top:-120px; background:#9B5CFF; animation:flutuar 22s ease-in-out infinite; }
-  .orb-b { width:360px; height:360px; right:-70px; top:-60px;  background:#6E3BD1; animation:flutuar 27s ease-in-out infinite reverse; }
-  .orb-c { width:300px; height:300px; left:45%;    top:120px;  background:#CDAAFF; opacity:.28; animation:flutuar 33s ease-in-out infinite; }
-
-  @keyframes flutuar {
-    0%,100% { transform:translate(0,0) scale(1); }
-    33%     { transform:translate(40px,-45px) scale(1.09); }
-    66%     { transform:translate(-30px,30px) scale(.94); }
-  }
-  @keyframes correr { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-  @keyframes pulsar-brilho {
-    0%,100% { box-shadow:0 0 0 0 rgba(155,92,255,.50), 0 8px 30px -8px rgba(155,92,255,.55); }
-    50%     { box-shadow:0 0 34px 8px rgba(155,92,255,.30), 0 8px 34px -6px rgba(155,92,255,.70); }
-  }
-  @keyframes surgir-msg { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes piscar { 0%,100% { opacity:1; } 50% { opacity:.35; } }
-
-  .marquee-faixa { display:flex; width:max-content; animation:correr 38s linear infinite; }
-  .glow-cta { animation:pulsar-brilho 3.2s ease-in-out infinite; }
-  .msg-anim { animation:surgir-msg .5s ease-out both; }
-  .pontinho-vivo { animation:piscar 1.8s ease-in-out infinite; }
-
-  /* ── Cartões com hover-lift ── */
-  .card {
-    background:linear-gradient(160deg,#160F28 0%,#20163A 100%);
-    border:1px solid #42306F;
-    transition:transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, border-color .3s ease;
-  }
-  .card:hover {
-    --lift:-6px;
-    border-color:#9B5CFF;
-    box-shadow:0 18px 46px -14px rgba(155,92,255,.45);
-  }
-  /* Rolagem (--srx/--ssc), mouse (--mrx/--mry) e hover (--lift) somam no mesmo transform. */
-  .card {
-    position:relative; isolation:isolate;
-    transform:perspective(1100px) rotateX(calc(var(--srx,0deg) + var(--mrx,0deg))) rotateY(var(--mry,0deg)) translateY(var(--lift,0px)) scale(var(--ssc,1));
-    transform-origin:50% 100%;
-  }
-  /* Borda que acende onde o cursor está, e um brilho suave por dentro. */
-  .card::before, .card::after { content:""; position:absolute; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .35s ease; }
-  .card::before {
-    inset:-1px; padding:1px;
-    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(205,170,255,.95), rgba(155,92,255,.35) 40%, transparent 70%);
-    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
-    mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude;
-  }
-  .card::after { inset:0; z-index:-1; background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(155,92,255,.13), transparent 65%); }
-  .card:hover::before, .card:hover::after { opacity:1; }
-
-  .seda { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 1.6s ease; }
-  .seda.ligada { opacity:.75; }
-  .fundo .orb, .fundo .grade, .fundo .brilho-central { translate:0 calc(var(--py,0px) * .5); }
-  .fundo .orb-c { translate:0 var(--py,0px); }
-  .faisca { position:fixed; inset:0; width:100vw; height:100vh; z-index:60; pointer-events:none; }
-  .luz-cursor {
-    position:fixed; left:0; top:0; width:600px; height:600px; z-index:5; pointer-events:none; border-radius:50%;
-    background:radial-gradient(circle, rgba(155,92,255,.16) 0%, rgba(155,92,255,.06) 35%, transparent 65%);
-    mix-blend-mode:screen; will-change:transform;
-  }
-  #topo h1 .linha { display:inline-block; }
-  [data-magnetico] { transition:translate .35s cubic-bezier(.2,.7,.3,1), background-color .2s, transform .2s; }
-  html.lenis, html.lenis-on { scroll-behavior:auto !important; }
-
-  .texto-gradiente {
-    background:linear-gradient(100deg,#ECE6FA 0%,#CDAAFF 42%,#9B5CFF 100%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-
-  /* ── Sliders ── */
-  input[type=range] {
-    -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:999px;
-    background:linear-gradient(90deg,#9B5CFF var(--pct,50%), #2A1D48 var(--pct,50%));
-    outline:none;
-  }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:999px;
-    background:#CDAAFF; border:3px solid #9B5CFF; cursor:pointer;
-    box-shadow:0 0 0 4px rgba(155,92,255,.20); transition:transform .15s ease;
-  }
-  input[type=range]::-webkit-slider-thumb:hover { transform:scale(1.14); }
-  input[type=range]::-moz-range-thumb {
-    width:18px; height:18px; border-radius:999px; background:#CDAAFF; border:3px solid #9B5CFF; cursor:pointer;
-  }
-  input[type=range]:focus-visible { box-shadow:0 0 0 3px rgba(205,170,255,.55); }
-
-  :where(a,button,input,textarea,select,summary):focus-visible {
-    outline:2px solid #CDAAFF; outline-offset:3px; border-radius:6px;
-  }
-
-  .scrollbar-fina::-webkit-scrollbar { height:6px; }
-  .scrollbar-fina::-webkit-scrollbar-thumb { background:#42306F; border-radius:999px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior:auto; }
-    *, *::before, *::after {
-      animation-duration:.001ms !important; animation-iteration-count:1 !important;
-      transition-duration:.001ms !important;
-    }
-    .orb, .marquee-faixa, .glow-cta, .pontinho-vivo { animation:none !important; }
-    .card { transform:none !important; }
-    .card::before, .card::after { display:none; }
-  }
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B2EE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="cena/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cena/site.css?v=1">
+<script src="cena/site.js?v=1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"SyncTech Automation","slogan":"Você cuida do cliente. A gente cuida do sistema.","url":"https://pacoquinhagamer02-max.github.io/synctech-automation/","image":"https://pacoquinhagamer02-max.github.io/synctech-automation/cena/og.jpg","telephone":"+55 31 98655-1626","areaServed":["Mariana, MG","Ouro Preto, MG"],"sameAs":["https://www.instagram.com/synctechautomation"]}</script>
 </head>
 <body>
-  <div class="fundo" aria-hidden="true">
-    <div class="brilho-central"></div>
-    <div class="grade"></div>
-    <div class="orb orb-a"></div>
-    <div class="orb orb-b"></div>
-    <div class="orb orb-c"></div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="cabeca">
+  <a class="marca" href="#topo">SyncTech</a>
+  <nav aria-label="Principal">
+    <a href="#site">Site</a><a href="#servicos">Google</a><a href="#sistemas">Sistemas</a><a href="#planos">Preços</a>
+  </nav>
+  <a class="btn cheio curto" href="https://wa.me/5531986551626?text=Quero%20a%20an%C3%A1lise%20gratuita%20do%20meu%20Google." target="_blank" rel="noopener">Análise gratuita</a>
+</header>
+
+<div class="palco" aria-hidden="true">
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="cena/cel/000.webp"><img id="poster" src="cena/pc/000.webp" alt="" width="1440" height="810" fetchpriority="high"></picture>
+  <canvas id="filme"></canvas>
+  <div class="veu dia"></div><div class="veu tarde"></div>
+</div>
+
+<main id="conteudo">
+
+<section class="cena" id="topo" data-a="0" data-b="9" data-k="4" data-l="70">
+  <div class="fixo"><div class="texto">
+    <h1>Seu negócio, <em>fácil de achar.</em></h1>
+    <p class="guia">Site, Google e sistema trabalhando juntos para clínicas, estética e negócios locais de Mariana e Ouro Preto.</p>
+    <p class="acoes"><a class="btn cheio" href="https://wa.me/5531986551626?text=Quero%20a%20an%C3%A1lise%20gratuita%20do%20meu%20Google." target="_blank" rel="noopener">Análise gratuita do seu Google</a><a class="btn vazado" href="#busca">Ver como funciona</a></p>
+    <p class="miudo">Prévia do site grátis, sem compromisso.</p>
   </div>
-
-  <div id="root" class="relative z-10"></div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/htm/3.1.1/htm.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="efeitos.js"></script>
-<script>
-(function(){
-'use strict';
-const html = htm.bind(React.createElement);
-const { useState, useEffect, useRef, useMemo } = React;
-
-/* ═══════════════════════════════════════════════════════════════════
-   CONTATO E CAPTURA DE LEAD
-   O webhook do Make.com é o mesmo da landing anterior: notifica o
-   Rafael no Gmail e grava uma linha no Google Sheets. Se mudar de
-   automação, é aqui que se troca.
-   ═══════════════════════════════════════════════════════════════════ */
-const WPP = '5531986551626';
-const LEADS_WEBHOOK = 'https://hook.eu1.make.com/c3qeo8m738xliljs1vn8th1bea340ggg';
-const wa = (msg) => 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg);
-const MSG_DIAG = 'Olá! Quero uma análise gratuita do meu Google.';
-const MSG_SUP  = 'Olá! Preciso de suporte com a SyncTech Automation.';
-
-/* ═══════════════════════════════════════════════════════════════════
-   AFIRMAÇÕES SOBRE A EMPRESA — único lugar da página com número sobre
-   a SyncTech. Todos vieram da landing anterior e são verificáveis.
-   Não inflar sem dado real: a página já passou por uma auditoria que
-   removeu case inventado.
-   ═══════════════════════════════════════════════════════════════════ */
-const PROVA = {
-  destaquesMarquee: [
-    'Site profissional',
-    'Google em Dia',
-    'Prévia do site grátis',
-    'Fotos e posts no Google',
-    'Resposta às avaliações',
-    'Módulos do seu ramo',
-    'Anúncios',
-    'Mariana, Ouro Preto e região'
-  ],
-  stats: [
-    ['5 dias', 'Site Essencial pronto'],
-    ['R$ 0',   'Prévia do site antes de fechar'],
-    ['R$ 297', 'Google em Dia, por mês'],
-    ['+18%',   'Seguidores em 23 dias (Barbearia Martins)']
-  ],
-  caso: {
-    cliente: 'Barbearia Martins',
-    lugar: 'Mariana/MG · Cliente ativo',
-    iniciais: 'BM',
-    resumo: 'Com um plano de postagens no Instagram, a barbearia aumentou o número de seguidores em 18% em pouco mais de três semanas.',
-    resultado: '+18% em seguidores no Instagram em 23 dias (10/08 a 02/09/2026)'
-  }
-};
-
-const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const brl = (n) => Number(n).toLocaleString('pt-BR', { style:'currency', currency:'BRL', maximumFractionDigits:0 });
-const num = (n) => Math.round(Number(n)).toLocaleString('pt-BR');
-
-/* ── Ícones ── */
-const Ico = ({ d, className = 'w-6 h-6' }) => html`
-  <svg className=${className} viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    ${d.map((p, i) => html`<path key=${i} d=${p} />`)}
-  </svg>`;
-
-const ICONES = {
-  whats:   ['M21 11.5a8.4 8.4 0 01-12.3 7.4L3.5 20.5l1.7-5A8.5 8.5 0 1121 11.5z','M8.6 9.4c.3 1.6 2.4 3.7 4 4l1-1.2 2 .9-.3 1.6c-2.6.5-5.9-2.8-6.4-5.4l1.6-.3.9 2z'],
-  agenda:  ['M4 6.5A1.5 1.5 0 015.5 5h13A1.5 1.5 0 0120 6.5v12A1.5 1.5 0 0118.5 20h-13A1.5 1.5 0 014 18.5z','M4 10h16M8.5 3v4M15.5 3v4','M9 14.5l1.8 1.8 3.7-3.7'],
-  insta:   ['M4 8a4 4 0 014-4h8a4 4 0 014 4v8a4 4 0 01-4 4H8a4 4 0 01-4-4z','M12 15.2A3.2 3.2 0 1012 8.8a3.2 3.2 0 000 6.4z','M17.2 6.9h.01'],
-  crm:     ['M9 6.5a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z','M2 19c0-3 2-4.5 4.5-4.5S11 16 11 19','M17.5 8a2 2 0 11-4 0 2 2 0 014 0z','M22 19c0-2.5-1.5-3.5-4-3.5'],
-  email:   ['M3 7.5A1.5 1.5 0 014.5 6h15A1.5 1.5 0 0121 7.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 16.5z','M3.4 7.2l8.6 6 8.6-6'],
-  link:    ['M9.5 13.5a3.6 3.6 0 005.2 0l2.8-2.8a3.6 3.6 0 00-5.1-5.1l-1.4 1.4','M14.5 10.5a3.6 3.6 0 00-5.2 0l-2.8 2.8a3.6 3.6 0 005.1 5.1l1.4-1.4'],
-  estrela: ['M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z'],
-  catalogo:['M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1z','M8 9h8M8 13h5'],
-  chat:    ['M3 7.5A1.5 1.5 0 014.5 6h9A1.5 1.5 0 0115 7.5v7A1.5 1.5 0 0113.5 16H8l-3.5 3v-3H4.5A1.5 1.5 0 013 14.5z','M18 9l3-2v8l-3-2'],
-  grafico: ['M4 19V5M4 19h16','M8 16V11M12.5 16V7.5M17 16v-3.5'],
-  alvo:    ['M12 21a9 9 0 100-18 9 9 0 000 18z','M12 16.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9z','M12 13a1 1 0 100-2 1 1 0 000 2z'],
-  raio:    ['M13 2L4.5 13.5H11l-1 8.5L18.5 10H12z'],
-  check:   ['M20 6L9 17l-5-5'],
-  x:       ['M18 6L6 18M6 6l12 12'],
-  relogio: ['M12 21a9 9 0 100-18 9 9 0 000 18z','M12 7v5l3.2 2'],
-  site:    ['M3 7.5A1.5 1.5 0 014.5 6h15A1.5 1.5 0 0121 7.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 16.5z','M3 10h18M6.2 8.2h.01M8.4 8.2h.01'],
-  celular: ['M7.5 3.5A1.5 1.5 0 019 2h6a1.5 1.5 0 011.5 1.5v17A1.5 1.5 0 0115 22H9a1.5 1.5 0 01-1.5-1.5z','M10.6 4.8h2.8M10.5 19.4h3'],
-  mapa:    ['M12 2.6c3.4 0 6.2 2.7 6.2 6C18.2 12.9 12 21 12 21S5.8 12.9 5.8 8.6c0-3.3 2.8-6 6.2-6z','M12 11.1a2.3 2.3 0 100-4.6 2.3 2.3 0 000 4.6z'],
-  caixa:   ['M3 7.4L12 3l9 4.4v9.2L12 21l-9-4.4z','M3 7.4L12 12l9-4.6M12 12v9'],
-  folha:   ['M5 3.5A1.5 1.5 0 016.5 2h11A1.5 1.5 0 0119 3.5v17A1.5 1.5 0 0117.5 22h-11A1.5 1.5 0 015 20.5z','M8.4 7.6h7.2M8.4 12h7.2M8.4 16.4h4.2'],
-  nota:    ['M5 2.4h14v19.2l-2.8-1.9-2.4 1.9L12 19.7l-1.8 1.9-2.4-1.9L5 21.6z','M9 7.4h6M9 11.4h6M9 15.4h3.5'],
-  seta:    ['M5 12h14M13 6l6 6-6 6'],
-  tesoura: ['M6 4l12 12M6 20L18 8','M6.5 8a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM6.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5z'],
-  coracao: ['M12 20s-7-4.4-7-9.2A4 4 0 0112 8a4 4 0 017 2.8C19 15.6 12 20 12 20z'],
-  pata:    ['M5.5 12.5a2 2 0 100-4 2 2 0 000 4zM18.5 12.5a2 2 0 100-4 2 2 0 000 4zM9.5 8a2 2 0 100-4 2 2 0 000 4zM14.5 8a2 2 0 100-4 2 2 0 000 4z','M12 12c-3 0-5 2.2-5 4.5S9 20 12 20s5-1.2 5-3.5S15 12 12 12z'],
-  garfo:   ['M7 3v7a2 2 0 004 0V3M9 12v9','M17 3c-1.5 1.5-2 3.5-2 5.5S16 12 17 12v9'],
-  sacola:  ['M6 8h12l-1 12H7z','M9 8V6a3 3 0 016 0v2'],
-  estetos: ['M6 3v5a4 4 0 008 0V3','M10 15v1a5 5 0 0010 0v-2','M20 12.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z'],
-  halter:  ['M3 9v6M6 7v10M18 7v10M21 9v6','M6 12h12'],
-  casa:    ['M3 11l9-7 9 7','M5.5 9.8V20h13V9.8'],
-  camera:  ['M3 8.5A1.5 1.5 0 014.5 7h2L8 5h8l1.5 2h2A1.5 1.5 0 0121 8.5v9A1.5 1.5 0 0119.5 19h-15A1.5 1.5 0 013 17.5z','M12 16a3.2 3.2 0 100-6.4A3.2 3.2 0 0012 16z'],
-  chave:   ['M14.5 9.5a4 4 0 11-5.7 5.7L3 21l-1-3 1.5-1.5L3 15l1.5-1.5L6 15l2.8-2.8a4 4 0 015.7-2.7z','M15.5 4.5l4 4'],
-  camisa:  ['M8 3l4 2 4-2 4 3-2.5 3V21h-11V9L4 6z'],
-  balao:   ['M20 12a7.5 7.5 0 01-11 6.6L4 20l1.4-4.4A7.5 7.5 0 1120 12z'],
-  mais:    ['M12 5v14M5 12h14'],
-  menu:    ['M4 7h16M4 12h16M4 17h16']
-};
-
-/* ── Reveal com rede de segurança ── */
-function Reveal({ children, delay = 0, className = '', as = 'div' }) {
-  const ref = useRef(null);
-  const [visivel, setVisivel] = useState(semMovimento);
-  useEffect(() => {
-    if (semMovimento) return;
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setVisivel(true); obs.disconnect(); }
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    obs.observe(el);
-    /* Se o observer falhar, o conteúdo não pode ficar preso invisível —
-       landing em branco é pior que landing sem animação. */
-    const rede = setTimeout(() => setVisivel(true), 1600);
-    return () => { obs.disconnect(); clearTimeout(rede); };
-  }, []);
-  return html`
-    <${as} ref=${ref}
-      className=${className + ' transition-all duration-700 ease-out ' + (visivel ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8')}
-      style=${{ transitionDelay: visivel ? delay + 'ms' : '0ms' }}>
-      ${children}
-    <//>`;
-}
-
-/* Anima do zero na primeira aparição; depois acompanha o slider na hora. */
-function useNumeroAnimado(alvo, ativo) {
-  const [v, setV] = useState(0);
-  const jaAnimou = useRef(false);
-  useEffect(() => {
-    if (!ativo) return;
-    if (semMovimento || jaAnimou.current) { setV(alvo); return; }
-    jaAnimou.current = true;
-    const t0 = performance.now(), dur = 1100;
-    let raf;
-    const passo = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
-      setV(alvo * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) raf = requestAnimationFrame(passo); else setV(alvo);
-    };
-    raf = requestAnimationFrame(passo);
-    /* requestAnimationFrame não roda em aba oculta (nem quando o navegador
-       resolve estrangular). Sem esta rede, a calculadora ficaria travada em
-       R$ 0 — um número errado é pior que um número sem animação. */
-    const rede = setTimeout(() => setV(alvo), dur + 400);
-    return () => { cancelAnimationFrame(raf); clearTimeout(rede); };
-  }, [alvo, ativo]);
-  return v;
-}
-
-/* ── Peças ── */
-const Palavras = ({ texto }) => String(texto).split(' ').map((w, i) => html`<span key=${i} className="palavra">${w} </span>`);
-const BtnPrimario = ({ href, children, glow, className = '' }) => html`
-  <a href=${href} target="_blank" rel="noopener" data-magnetico
-     className=${'inline-flex items-center justify-center gap-2 rounded-xl bg-violeta px-6 py-3.5 font-corpo font-bold text-white ' +
-       'transition hover:bg-[#8A46F5] hover:-translate-y-0.5 active:translate-y-0 ' + (glow ? 'glow-cta ' : '') + className}>
-     ${children}</a>`;
-
-const BtnSecundario = ({ href, children, className = '', externo }) => html`
-  <a href=${href} ...${externo ? { target: '_blank', rel: 'noopener' } : {}}
-     className=${'inline-flex items-center justify-center gap-2 rounded-xl border border-linha bg-surf/60 px-6 py-3.5 ' +
-       'font-corpo font-semibold text-txt backdrop-blur transition hover:border-violeta hover:bg-surf2 hover:-translate-y-0.5 ' + className}>
-     ${children}</a>`;
-
-const Badge = ({ children, vivo }) => html`
-  <span className="inline-flex items-center gap-2 rounded-full border border-linha bg-surf/70 px-4 py-1.5 text-sm font-semibold text-lilas backdrop-blur">
-    <span className=${'h-1.5 w-1.5 rounded-full bg-violeta ' + (vivo ? 'pontinho-vivo' : '')}></span>${children}
-  </span>`;
-
-const TituloSecao = ({ tag, titulo, sub }) => html`
-  <div className="mx-auto mb-14 max-w-2xl text-center">
-    <${Badge}>${tag}<//>
-    <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl md:text-[2.7rem]">${titulo}</h2>
-    ${sub && html`<p className="mt-4 text-lg leading-relaxed text-txt2">${sub}</p>`}
-  </div>`;
-
-/* ═══════════════ Barra de progresso ═══════════════ */
-function BarraProgresso() {
-  const [pct, setPct] = useState(0);
-  useEffect(() => {
-    let raf = null;
-    const calcular = () => {
-      raf = null;
-      const alcance = document.documentElement.scrollHeight - window.innerHeight;
-      setPct(alcance > 0 ? Math.min(100, (window.scrollY / alcance) * 100) : 0);
-    };
-    const aoRolar = () => { if (raf === null) raf = requestAnimationFrame(calcular); };
-    calcular();
-    window.addEventListener('scroll', aoRolar, { passive: true });
-    window.addEventListener('resize', aoRolar);
-    return () => {
-      window.removeEventListener('scroll', aoRolar);
-      window.removeEventListener('resize', aoRolar);
-      if (raf !== null) cancelAnimationFrame(raf);
-    };
-  }, []);
-  return html`
-    <div className="fixed inset-x-0 top-0 z-[60] h-[3px]" aria-hidden="true">
-      <div className="h-full bg-gradient-to-r from-violeta to-lilas transition-[width] duration-150 ease-out"
-           style=${{ width: pct + '%' }}></div>
-    </div>`;
-}
-
-/* ═══════════════ Navbar ═══════════════ */
-const LINKS = [
-  ['Serviços', '#servicos'], ['iFood x Você', '#ifood'], ['Processo', '#processo'],
-  ['Preços', '#planos'], ['FAQ', '#faq'], ['Contato', '#contato']
-];
-
-function Navbar() {
-  const [aberto, setAberto] = useState(false);
-  const [rolou, setRolou] = useState(false);
-  useEffect(() => {
-    const f = () => setRolou(window.scrollY > 16);
-    f();
-    window.addEventListener('scroll', f, { passive: true });
-    return () => window.removeEventListener('scroll', f);
-  }, []);
-  useEffect(() => {
-    document.body.style.overflow = aberto ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [aberto]);
-
-  return html`
-    <header className=${'fixed inset-x-0 top-0 z-50 transition-all duration-300 ' +
-        (rolou ? 'border-b border-linha/70 bg-base/80 backdrop-blur-xl' : 'border-b border-transparent')}>
-      <nav className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5" aria-label="Principal">
-        <a href="#topo" className="flex items-center gap-1 font-disp text-lg font-extrabold tracking-tight text-txt">
-          Sync<${Ico} d=${ICONES.raio} className="h-4 w-4 fill-violeta text-violeta" />Tech
-        </a>
-        <ul className="hidden items-center gap-7 lg:flex">
-          ${LINKS.map(([rot, href]) => html`
-            <li key=${href}>
-              <a href=${href} className="text-sm font-semibold text-txt2 transition hover:text-lilas">${rot}</a>
-            </li>`)}
-        </ul>
-        <div className="flex items-center gap-3">
-          <a href="#contato" className="hidden rounded-xl bg-violeta px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#8A46F5] sm:inline-flex">
-            Análise grátis
-          </a>
-          <button type="button" onClick=${() => setAberto((v) => !v)}
-                  className="rounded-lg border border-linha p-2 text-txt lg:hidden"
-                  aria-expanded=${aberto} aria-controls="menu-mobile"
-                  aria-label=${aberto ? 'Fechar menu' : 'Abrir menu'}>
-            <${Ico} d=${aberto ? ICONES.x : ICONES.menu} />
-          </button>
-        </div>
-      </nav>
-
-      <div id="menu-mobile" hidden=${!aberto}
-           className="border-t border-linha bg-base/95 px-5 pb-7 pt-4 backdrop-blur-xl lg:hidden">
-        <ul className="flex flex-col gap-1">
-          ${LINKS.map(([rot, href]) => html`
-            <li key=${href}>
-              <a href=${href} onClick=${() => setAberto(false)}
-                 className="block rounded-lg px-3 py-3 font-semibold text-txt2 transition hover:bg-surf hover:text-lilas">${rot}</a>
-            </li>`)}
-        </ul>
-        <a href="#contato" onClick=${() => setAberto(false)}
-           className="mt-3 flex justify-center rounded-xl bg-violeta px-5 py-3 font-bold text-white">
-          Análise grátis
-        </a>
-      </div>
-    </header>`;
-}
-
-/* ═══════════════ Marquee ═══════════════ */
-function Marquee() {
-  const fila = html`
-    <div className="flex shrink-0 items-center">
-      ${PROVA.destaquesMarquee.map((t, i) => html`
-        <span key=${i} className="flex items-center whitespace-nowrap px-6 py-3 text-sm font-semibold text-txt2">
-          ${t}<span className="ml-6 text-violeta" aria-hidden="true">·</span>
-        </span>`)}
-    </div>`;
-  return html`
-    <div className="relative overflow-hidden border-y border-linha/60 bg-surf/40" aria-label="Destaques da SyncTech">
-      <div className="marquee-faixa">${fila}${fila}</div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-base to-transparent"></div>
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-base to-transparent"></div>
-    </div>`;
-}
-
-/* ═══════════════ Hero ═══════════════ */
-function MockGoogle() {
-  const itens = [
-    [ICONES.camera,  'Fotos atualizadas', 'Quem procura vê como seu negócio é hoje.'],
-    [ICONES.relogio, 'Horário e telefone certos', 'Ninguém dá viagem perdida.'],
-    [ICONES.estrela, 'Avaliações respondidas', 'O cliente vê que tem gente cuidando.'],
-    [ICONES.site,    'Botão para o seu site', 'Serviços, mapa e WhatsApp num toque.']
-  ];
-  return html`
-    <div data-tilt className="card relative w-full max-w-sm rounded-3xl p-5 shadow-2xl">
-      <div className="flex items-center gap-2 rounded-full border border-linha bg-base/60 px-4 py-2.5 text-sm text-txt2">
-        <${Ico} d=${ICONES.mapa} className="h-4 w-4 shrink-0" /> o seu serviço perto de mim
-      </div>
-      <div className="mt-5 border-b border-linha/70 pb-4">
-        <p className="font-disp text-lg font-bold">Seu negócio aqui</p>
-        <p className="mt-1 text-sm text-txt3">Mariana, MG</p>
-      </div>
-      <ul className="mt-4 flex flex-col gap-2.5">
-        ${itens.map(([ico, t, d], i) => html`
-          <li key=${t} className="msg-anim flex items-start gap-3 rounded-2xl border border-linha bg-surf2 px-3.5 py-3"
-              style=${{ animationDelay: (0.25 + i * 0.32) + 's' }}>
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violeta/20 text-violeta">
-              <${Ico} d=${ico} className="h-4 w-4" />
-            </span>
-            <span className="text-sm leading-snug">
-              <strong className="block text-txt">${t}</strong>
-              <span className="text-txt2">${d}</span>
-            </span>
-          </li>`)}
-      </ul>
-      <p className="mt-4 text-center text-xs text-txt3">Exemplo ilustrativo de um perfil bem cuidado</p>
-    </div>`;
-}
-
-function Hero() {
-  return html`
-    <section id="topo" className="relative px-5 pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-44">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
-        <${Reveal}>
-          <${Badge} vivo=${true}>Site e Google para negócios de Mariana, Ouro Preto e região<//>
-          <h1 className="mt-6 font-disp text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.1rem]">
-            <span className="linha texto-gradiente">Seu negócio,</span><br/>
-            <span className="linha text-txt">fácil de achar.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-txt2">
-            Fazemos o site do seu negócio e cuidamos do seu perfil no Google todo mês.
-            Você cuida do cliente. A gente cuida do sistema.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <${BtnPrimario} href="#contato" glow=${true}>
-              Analisar meu Google grátis <${Ico} d=${ICONES.seta} className="h-4 w-4" />
-            <//>
-            <${BtnSecundario} href="#planos">
-              Ver preços
-            <//>
-          </div>
-          <p className="mt-5 text-sm text-txt3">Sem cartão de crédito · Resposta em até 2h · Site pronto em 5 ou 10 dias</p>
-
-          <div className="mt-8 flex items-center gap-3.5 rounded-2xl border border-linha bg-surf/50 p-4">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-violeta/25 font-disp text-sm font-extrabold text-lilas"
-                  aria-hidden="true">BM</span>
-            <p className="text-sm leading-relaxed text-txt2">
-              <strong className="text-txt">+18% em seguidores no Instagram</strong> em 23 dias. Cliente real: Barbearia Martins
-            </p>
-          </div>
-        <//>
-        <${Reveal} delay=${140} className="flex justify-center lg:justify-end">
-          <${MockGoogle} />
-        <//>
-      </div>
-
-      <${Reveal} delay=${220} className="mx-auto mt-16 max-w-6xl">
-        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          ${PROVA.stats.map(([v, l]) => html`
-            <div key=${l} className="card rounded-2xl p-6 text-center">
-              <dt className="sr-only">${l}</dt>
-              <dd>
-                <span className="block font-disp text-3xl font-extrabold text-lilas sm:text-4xl">${v}</span>
-                <span className="mt-1.5 block text-xs leading-snug text-txt3">${l}</span>
-              </dd>
-            </div>`)}
-        </dl>
-      <//>
-    </section>`;
-}
-
-/* ═══════════════ Serviços — a oferta de nov/2026 ═══════════════
-   Fonte única: docs/estrategia/Tabela-SyncTech-2026-11.md. Mudou lá, muda aqui. */
-const MODULOS_URL = 'https://synctech-sistemas.pages.dev';
-
-const SERVICOS = [
-  { ico: ICONES.site, nome: 'Site do seu negócio', tag: 'Produto principal', grande: true,
-    txt: 'O cliente abre no celular, entende o que você faz e chama no WhatsApp. Essencial: uma página, pronta em 5 dias. Premium: várias páginas, animação e uma função exclusiva do seu ramo, pronto em 10 dias.',
-    itens: ['Serviços ou cardápio, fotos e horário', 'WhatsApp e mapa num toque', 'Feito para abrir bem no celular', 'Prévia grátis antes de fechar'],
-    href: '#planos', cta: 'Ver os preços' },
-  { ico: ICONES.mapa, nome: 'Google em Dia',
-    txt: 'Seu perfil do Google arrumado e cuidado todo mês: fotos, posts e resposta às avaliações. A manutenção do seu site já vem inclusa.' },
-  { ico: ICONES.alvo, nome: 'Anúncios',
-    txt: 'Anúncio no Instagram, no Facebook e no Google levando cliente novo direto pro seu WhatsApp. A verba vai direto pra plataforma.' },
-  { ico: ICONES.caixa, nome: 'Módulos do seu ramo',
-    txt: 'Sistemas que a gente adapta ao seu negócio e encaixa no site: fidelidade no celular, cobrança por Pix, orçamento em 2 minutos, vagas de evento, pedido sem iFood e reserva sem Booking.',
-    href: MODULOS_URL, cta: 'Ver as demonstrações' },
-  { ico: ICONES.celular, nome: 'Aplicativo próprio', tag: 'Sob orçamento',
-    txt: 'Seu negócio vira aplicativo na tela do cliente, sem loja de aplicativo: pedido, carrinho e Pix num toque.' },
-  { ico: ICONES.whats, nome: 'Atendente no WhatsApp', tag: 'Em breve',
-    txt: 'Um atendente de IA para responder e agendar pelo seu WhatsApp. Estamos preparando e ainda não está à venda.' }
-];
-
-function Servicos() {
-  return html`
-    <section id="servicos" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-6xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Serviços"
-            titulo=${html`Ser achado e <span className="texto-gradiente">ser escolhido</span>`}
-            sub="Um site que mostra o seu trabalho e um perfil no Google sempre em dia, sem você precisar entender de tecnologia." />
-        <//>
-        <div className="grid gap-4 md:grid-cols-3">
-          ${SERVICOS.map((s, i) => html`
-            <${Reveal} key=${s.nome} delay=${Math.min(i, 6) * 60}
-                       className=${s.grande ? 'md:col-span-2 md:row-span-2' : ''}>
-              <article className=${'card relative h-full rounded-3xl p-7 ' + (s.grande ? 'md:p-9' : '')}>
-                ${s.tag && html`
-                  <span className=${'absolute right-5 top-5 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide ' +
-                      (s.tag === 'Produto principal' ? 'bg-violeta text-white' : s.tag === 'Em breve' ? 'border border-amber-400/40 bg-amber-400/10 text-amber-300' : 'border border-linha bg-surf text-lilas')}>
-                    ${s.tag}
-                  </span>`}
-                <div className=${'mb-5 grid place-items-center rounded-2xl bg-violeta/15 text-violeta ' +
-                    (s.grande ? 'h-14 w-14' : 'h-12 w-12')}>
-                  <${Ico} d=${s.ico} className=${s.grande ? 'h-7 w-7' : 'h-6 w-6'} />
-                </div>
-                <h3 className=${'font-disp font-bold ' + (s.tag ? 'pr-28 ' : '') + (s.grande ? 'text-2xl md:text-3xl' : 'text-lg')}>${s.nome}</h3>
-                <p className=${'mt-3 leading-relaxed text-txt2 ' + (s.grande ? 'text-lg' : 'text-sm')}>${s.txt}</p>
-                ${s.itens && html`
-                  <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-                    ${s.itens.map((it) => html`
-                      <li key=${it} className="flex items-start gap-2.5 text-sm text-txt2">
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-violeta/20 text-violeta">
-                          <${Ico} d=${ICONES.check} className="h-3 w-3" />
-                        </span>${it}
-                      </li>`)}
-                  </ul>`}
-                ${s.href && html`
-                  <a href=${s.href} target=${s.href[0] === '#' ? undefined : '_blank'} rel="noopener"
-                     className=${'mt-6 inline-flex items-center gap-2 font-semibold text-lilas underline decoration-violeta/60 underline-offset-4 transition hover:text-violeta ' +
-                       (s.grande ? 'text-base' : 'text-sm')}>
-                    ${s.cta} <${Ico} d=${ICONES.seta} className="h-4 w-4" />
-                  </a>`}
-              </article>
-            <//>`)}
-        </div>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Peças da calculadora ═══════════════ */
-function Slider({ rotulo, valor, min, max, passo, onChange, formata, dica }) {
-  const pct = ((valor - min) / (max - min)) * 100;
-  const id = 'sl-' + rotulo.replace(/\W+/g, '-').toLowerCase();
-  return html`
-    <div>
-      <div className="mb-3 flex items-baseline justify-between gap-3">
-        <label htmlFor=${id} className="text-sm font-semibold text-txt2">${rotulo}</label>
-        <output htmlFor=${id} className="font-disp text-xl font-bold text-lilas">${formata(valor)}</output>
-      </div>
-      <input id=${id} type="range" min=${min} max=${max} step=${passo} value=${valor}
-             onInput=${(e) => onChange(Number(e.target.value))}
-             onChange=${(e) => onChange(Number(e.target.value))}
-             style=${{ '--pct': pct + '%' }} />
-      ${dica && html`<p className="mt-2 text-xs text-txt3">${dica}</p>`}
-    </div>`;
-}
-
-function CartaoResultado({ rotulo, valor, sufixo, destaque, ativo, formata }) {
-  const v = useNumeroAnimado(valor, ativo);
-  return html`
-    <div className=${'card rounded-2xl p-6 ' + (destaque ? 'border-violeta/70 shadow-[0_0_40px_-14px_rgba(155,92,255,.6)]' : '')}>
-      <p className="text-xs font-semibold uppercase tracking-wider text-txt3">${rotulo}</p>
-      <p className=${'mt-2 font-disp font-extrabold leading-none ' + (destaque ? 'text-4xl text-lilas sm:text-5xl' : 'text-3xl text-txt sm:text-4xl')}>
-        ${formata(v)}${sufixo && html`<span className="ml-1 text-lg font-bold text-txt3">${sufixo}</span>`}
-      </p>
-    </div>`;
-}
-
-/* ═══════════════ Calculadora "quanto o iFood te custa" ═══════════════
-   Compara o que a loja paga ao iFood com levar os clientes que já são dela
-   pro canal próprio: módulo Pedido Direto da SyncTech + motoboy pelo Marca aí.
-   Taxas públicas do iFood em 2026 (guias de mercado; a loja deve conferir no painel dela):
-   - iFood entrega: 23% de comissão + 3,2% de pagamento online, R$ 150/mês;
-   - loja entrega:  12% de comissão + 3,2% de pagamento online, R$ 110/mês;
-   a mensalidade só vale acima de R$ 1.800/mês vendidos no iFood.
-   Premissa honesta: a taxa de entrega que o cliente paga cobre o motoboy nos dois casos,
-   então o frete não entra como custo da loja. O motoboy fica com 100% do frete no Marca aí. */
-const IFOOD = {
-  entrega: { rot: 'O iFood entrega', nota: 'com entrega do iFood', taxa: 0.23,  pagto: 0.032, mensal: 150 },
-  propria: { rot: 'Eu entrego',      nota: 'com entrega própria',  taxa: 0.12,  pagto: 0.032, mensal: 110 }
-};
-const IFOOD_PISO_MENSAL = 1800;
-const CARDAPIO_MES = 147;          // módulo Pedido Direto (pedido sem iFood): R$ 147/mês
-const CARDAPIO_UNICO = 1200;       // e R$ 1.200 uma vez para montar
-const MARCAAI_PCT = 0.15;          // taxa do Marca aí: 15% do frete, paga pela loja
-const MARCAAI_MIN = 1, MARCAAI_MAX = 3;
-const freteMarcaAi = (km) => 8 + Math.max(0, km - 3) * 2;  // mesma tabela do app Marca aí
-const brl2 = (n) => Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-function calcularEconomia({ pedidos, ticket, plano, pct, km }) {
-  const p = IFOOD[plano];
-  const porPedidoIfood = ticket * (p.taxa + p.pagto);
-  const mensalidade = (vendas) => (vendas > IFOOD_PISO_MENSAL ? p.mensal : 0);
-  const hoje = pedidos * porPedidoIfood + mensalidade(pedidos * ticket);
-  const levados = Math.round(pedidos * pct / 100);
-  const ficam = pedidos - levados;
-  const frete = freteMarcaAi(km);
-  const porPedidoMarcaAi = Math.min(MARCAAI_MAX, Math.max(MARCAAI_MIN, frete * MARCAAI_PCT));
-  const depoisIfood = ficam * porPedidoIfood + mensalidade(ficam * ticket);
-  const depoisProprio = levados * porPedidoMarcaAi + CARDAPIO_MES;
-  const depois = depoisIfood + depoisProprio;
-  return { hoje, depois, economiaMes: hoje - depois, economiaAno: (hoje - depois) * 12 - CARDAPIO_UNICO,
-           porPedidoIfood, porPedidoMarcaAi, levados, frete };
-}
-
-function Alternador({ rotulo, opcoes, valor, onChange }) {
-  return html`
-    <fieldset>
-      <legend className="mb-3 text-sm font-semibold text-txt2">${rotulo}</legend>
-      <div className="grid grid-cols-2 gap-2">
-        ${opcoes.map(([v, t]) => html`
-          <button key=${v} type="button" aria-pressed=${valor === v} onClick=${() => onChange(v)}
-                  className=${'rounded-xl border px-4 py-3 text-sm font-bold transition ' +
-                    (valor === v ? 'border-violeta bg-violeta/20 text-txt' : 'border-linha bg-surf/60 text-txt2 hover:border-violeta/60')}>
-            ${t}</button>`)}
-      </div>
-    </fieldset>`;
-}
-
-function CalculadoraIfood() {
-  const [pedidos, setPedidos] = useState(400);
-  const [ticket, setTicket] = useState(55);
-  const [plano, setPlano] = useState('entrega');
-  const [pct, setPct] = useState(40);
-  const [km, setKm] = useState(3);
-  const [ativo, setAtivo] = useState(semMovimento);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (semMovimento) return;
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setAtivo(true); obs.disconnect(); }
-    }, { threshold: 0.25 });
-    obs.observe(el);
-    const rede = setTimeout(() => setAtivo(true), 2500);
-    return () => { obs.disconnect(); clearTimeout(rede); };
-  }, []);
-
-  const r = useMemo(() => calcularEconomia({ pedidos, ticket, plano, pct, km }), [pedidos, ticket, plano, pct, km]);
-  const p = IFOOD[plano];
-  const compensa = r.economiaMes > 0;
-
-  return html`
-    <section id="ifood" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-6xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Delivery próprio"
-            titulo=${html`Quanto o iFood <span className="text-red-400">te custa</span> — e quanto <span className="texto-gradiente">sobra no seu bolso</span>`}
-            sub="Continue no iFood pra ganhar cliente novo. Quem já pede de você, traga pro seu Pedido Direto com motoboy pelo Marca aí." />
-        <//>
-        <${Reveal} delay=${90}>
-          <div ref=${ref} className="card overflow-hidden rounded-3xl p-7 sm:p-10">
-            <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-              <div className="grid content-start gap-8">
-                <${Slider} rotulo="Pedidos de delivery por mês no iFood" valor=${pedidos} min=${50} max=${3000} passo=${10}
-                           onChange=${setPedidos} formata=${num} />
-                <${Slider} rotulo="Ticket médio do pedido" valor=${ticket} min=${20} max=${200} passo=${5}
-                           onChange=${setTicket} formata=${brl} />
-                <${Alternador} rotulo="Quem faz a entrega no iFood hoje?" valor=${plano} onChange=${setPlano}
-                               opcoes=${[['entrega', 'O iFood entrega'], ['propria', 'Eu entrego']]} />
-                <${Slider} rotulo="Pedidos que vão pro seu canal próprio" valor=${pct} min=${10} max=${100} passo=${5}
-                           onChange=${setPct} formata=${(v) => v + '%'}
-                           dica="Os clientes que já pedem de você de novo. O iFood continua trazendo os novos." />
-                <${Slider} rotulo="Distância média da entrega" valor=${km} min=${1} max=${8} passo=${0.5}
-                           onChange=${setKm} formata=${(v) => String(v).replace('.', ',') + ' km'}
-                           dica=${'Frete do motoboy no Marca aí: ' + brl2(r.frete) + ' (100% dele, pago com a taxa de entrega do cliente).'} />
-              </div>
-
-              <div className="grid content-start gap-4 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <${CartaoResultado} rotulo=${compensa ? 'Economia por mês' : 'Diferença por mês'} valor=${r.economiaMes}
-                                      destaque=${true} ativo=${ativo} formata=${brl} />
-                </div>
-                <${CartaoResultado} rotulo="Hoje você paga ao iFood" valor=${r.hoje} ativo=${ativo} formata=${brl} />
-                <${CartaoResultado} rotulo="Com Pedido Direto + Marca aí" valor=${r.depois} ativo=${ativo} formata=${brl} />
-                <div className="sm:col-span-2">
-                  <${CartaoResultado} rotulo="Economia no 1º ano (já descontada a montagem)" valor=${r.economiaAno} ativo=${ativo} formata=${brl} />
-                </div>
-                <div className="card rounded-2xl p-5 sm:col-span-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-txt3">Em cada pedido levado pro seu canal</p>
-                  <div className="mt-3 grid grid-cols-2 gap-4">
-                    <div><p className="text-sm text-txt2">iFood fica com</p>
-                      <p className="font-disp text-2xl font-extrabold text-red-400">${brl2(r.porPedidoIfood)}</p></div>
-                    <div><p className="text-sm text-txt2">Marca aí cobra</p>
-                      <p className="font-disp text-2xl font-extrabold text-lilas">${brl2(r.porPedidoMarcaAi)}</p></div>
-                  </div>
-                </div>
-                ${!compensa && html`<p className="text-sm font-semibold text-txt2 sm:col-span-2">
-                  Com poucos pedidos no seu canal, o Pedido Direto ainda não se paga. Aumente os pedidos levados pro canal próprio ou fale com a gente.</p>`}
-                <p className="text-xs leading-relaxed text-txt3 sm:col-span-2">
-                  Estimativa com as taxas públicas do iFood em 2026 (${p.nota}: ${String(Math.round(p.taxa * 1000) / 10).replace('.', ',')}% de comissão
-                  + 3,2% de pagamento online, mensalidade de ${brl(p.mensal)} acima de ${brl(IFOOD_PISO_MENSAL)}/mês). Confira as suas no painel do iFood.
-                  Do lado da SyncTech: Pedido Direto ${brl(CARDAPIO_MES)}/mês (mais ${brl(CARDAPIO_UNICO)} uma vez para montar) e Marca aí 15% do frete (mínimo ${brl2(MARCAAI_MIN)}, máximo ${brl2(MARCAAI_MAX)} por pedido).
-                  Não é promessa de resultado.
-                </p>
-                <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2">
-                  <${BtnSecundario} href="#contato" className="w-full">Quero economizar<//>
-                  <${BtnPrimario} href="https://marcaai-app.netlify.app/" className="w-full">
-                    Conhecer o Marca aí <${Ico} d=${ICONES.seta} className="h-4 w-4" />
-                  <//>
-                </div>
-              </div>
-            </div>
-          </div>
-        <//>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Processo ═══════════════ */
-const PASSOS = [
-  { t: 'Análise gratuita', d: 'Olhamos como o seu negócio aparece no Google hoje e mostramos o que falta.' },
-  { t: 'Prévia do site', d: 'Montamos uma prévia de graça, com a cara do seu negócio. Você só fecha se gostar.' },
-  { t: 'Site no ar', d: 'Essencial em 5 dias, Premium em 10. Metade ao aceitar, metade quando fica pronto.' },
-  { t: 'Google em Dia', d: 'Todo mês cuidamos das fotos, dos posts e das avaliações, e da manutenção do seu site.' }
-];
-
-function Processo() {
-  return html`
-    <section id="processo" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-6xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Processo"
-            titulo=${html`Do primeiro contato <span className="texto-gradiente">ao site no ar</span>`}
-            sub="Cuidamos de tudo. Você não precisa de conhecimento técnico." />
-        <//>
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          ${PASSOS.map((p, i) => html`
-            <${Reveal} key=${p.t} delay=${i * 90} as="li">
-              <div className="card h-full rounded-3xl p-7">
-                <span className="font-disp text-5xl font-extrabold text-violeta/25">${String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-3 font-disp text-lg font-bold">${p.t}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-txt2">${p.d}</p>
-              </div>
-            <//>`)}
-        </ol>
-
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Segmentos ═══════════════ */
-const SEGMENTOS = [
-  ['Barbearias', ICONES.tesoura], ['Salões', ICONES.coracao], ['Clínicas', ICONES.estetos],
-  ['Restaurantes', ICONES.garfo], ['Academias', ICONES.halter], ['Imobiliárias', ICONES.casa],
-  ['Pet Shops', ICONES.pata], ['Fotógrafos', ICONES.camera], ['Prestadores', ICONES.chave],
-  ['Lojas de Roupa', ICONES.camisa], ['Personais', ICONES.halter], ['Oficinas', ICONES.chave]
-];
-
-function Segmentos() {
-  return html`
-    <section id="segmentos" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-5xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Para quem é"
-            titulo=${html`Para qualquer negócio <span className="texto-gradiente">da sua cidade</span>`}
-            sub="Se o seu cliente procura pelo celular, serve para você." />
-        <//>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          ${SEGMENTOS.map(([nome, ico], i) => html`
-            <${Reveal} key=${nome} delay=${Math.min(i, 8) * 45}>
-              <div className="card flex h-full items-center gap-3 rounded-2xl p-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violeta/15 text-violeta">
-                  <${Ico} d=${ico} className="h-5 w-5" />
-                </span>
-                <span className="font-disp text-sm font-bold">${nome}</span>
-              </div>
-            <//>`)}
-        </div>
-        <${Reveal} delay=${420}>
-          <p className="mt-8 text-center text-sm text-txt3">
-            Não está na lista?
-            <a href=${wa('Olá! Meu negócio não está na lista do site. Vocês atendem meu nicho?')}
-               target="_blank" rel="noopener"
-               className="ml-1 font-semibold text-lilas underline decoration-violeta/60 underline-offset-4 hover:text-violeta">
-              Pergunta no WhatsApp
-            </a>.
-          </p>
-        <//>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Preços ═══════════════
-   Tabela de nov/2026 (docs/estrategia/Tabela-SyncTech-2026-11.md), a mesma
-   do Hub, do agente de WhatsApp e das propostas. Mudou lá, muda aqui. */
-const PRINCIPAIS = [
-  { nome: 'Site Essencial', preco: 'R$ 1.000', sufixo: 'no Pix, uma vez', extra: 'ou R$ 1.100 no cartão em até 12x', dest: false,
-    desc: 'Para quem ainda não tem site e quer começar bem.',
-    inclui: ['Uma página bem feita no celular', 'Serviços ou cardápio, fotos e horário', 'WhatsApp, mapa e Link na Bio', 'Pronto em 5 dias'] },
-  { nome: 'Site Premium', preco: 'R$ 2.000', sufixo: 'no Pix, uma vez', extra: 'ou R$ 2.200 no cartão em até 12x', dest: false,
-    desc: 'Para quem quer se destacar na cidade.',
-    inclui: ['Várias páginas, com animação', 'Uma função exclusiva do seu ramo', 'Preparado para o Google da cidade', 'Pronto em 10 dias'] },
-  { nome: 'Google em Dia', preco: 'R$ 297', sufixo: '/mês', extra: 'manutenção do seu site já inclusa', dest: true,
-    desc: 'Para o seu perfil não ficar parado depois de pronto.',
-    inclui: ['Perfil do Google arrumado', 'Fotos e posts todo mês', 'Resposta às avaliações', 'Manutenção do site, que custaria R$ 120/mês'] }
-];
-
-/* [nome, preço, complemento do preço, o que vem, link opcional] */
-const OUTROS = [
-  ['Anúncios', 'R$ 997', 'por mês, mais a verba',
-   'Anúncio no Instagram, Facebook e Google levando cliente pro seu WhatsApp. Verba sugerida a partir de R$ 20/dia, paga direto à plataforma.'],
-  ['Módulos do ramo', 'a partir de R$ 600', 'uma vez, mais a partir de R$ 97/mês',
-   'Fidelidade, cobrança por Pix, orçamento, vagas de evento, pedido sem iFood e reserva sem Booking.', MODULOS_URL],
-  ['Aplicativo próprio', 'sob orçamento', 'a partir de R$ 850 para construir + R$ 400/mês',
-   'Seu negócio na tela do celular do cliente, com pedido, carrinho e Pix.'],
-  ['Atendente no WhatsApp', 'Em breve', 'ainda não está à venda',
-   'Atendente de IA que responde e agenda pelo WhatsApp. Estamos preparando.']
-];
-
-const REGRAS = [
-  ['Com o Google em Dia, você não paga a manutenção do site', 'A manutenção custa R$ 120/mês, com os 3 primeiros meses inclusos. Enquanto você tiver o Google em Dia, ela já vem nos R$ 297.'],
-  ['Você vê o site antes de fechar', 'A prévia é feita de graça. Gostou, paga metade ao aceitar e metade quando fica pronto.']
-];
-
-function Planos() {
-  return html`
-    <section id="planos" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-6xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Preços"
-            titulo=${html`Seu site e seu Google, <span className="texto-gradiente">com preço claro</span>`}
-            sub="O site você paga uma vez. O Google em Dia é mensal e sem fidelidade: cancela avisando com 30 dias." />
-        <//>
-
-        <div className="grid items-start gap-5 lg:grid-cols-3">
-          ${PRINCIPAIS.map((p, i) => html`
-            <${Reveal} key=${p.nome} delay=${i * 90}>
-              <article className=${'card relative h-full rounded-3xl p-8 ' +
-                  (p.dest ? 'border-violeta shadow-[0_0_54px_-16px_rgba(155,92,255,.85)] lg:-translate-y-3' : '')}>
-                ${p.dest && html`
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-violeta px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white">
-                    Melhor junto com o site
-                  </span>`}
-                <h3 className="font-disp text-xl font-bold">${p.nome}</h3>
-                <p className="mt-2 min-h-[42px] text-sm text-txt2">${p.desc}</p>
-
-                <p className="mt-6 flex flex-wrap items-end gap-x-2 gap-y-1">
-                  <span className="font-disp text-5xl font-extrabold text-txt">${p.preco}</span>
-                  <span className="mb-1.5 text-sm font-semibold text-txt3">${p.sufixo}</span>
-                </p>
-                <p className="mt-2 text-sm text-txt2">${p.extra}</p>
-
-                <div className="my-7 h-px bg-linha"></div>
-
-                <ul className="grid gap-3">
-                  ${p.inclui.map((it) => html`
-                    <li key=${it} className="flex items-start gap-2.5 text-sm text-txt2">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-violeta/20 text-violeta">
-                        <${Ico} d=${ICONES.check} className="h-3 w-3" />
-                      </span>${it}
-                    </li>`)}
-                </ul>
-
-                <a href=${wa('Olá! Vim pelo site da SyncTech e quero saber mais sobre o ' + p.nome + '.')} target="_blank" rel="noopener"
-                   className=${'mt-8 flex justify-center rounded-xl px-5 py-3.5 font-bold transition hover:-translate-y-0.5 ' +
-                     (p.dest ? 'bg-violeta text-white hover:bg-[#8A46F5]' : 'border border-linha bg-surf2 text-txt hover:border-violeta')}>
-                  Quero o ${p.nome}
-                </a>
-              </article>
-            <//>`)}
-        </div>
-
-        <${Reveal} delay=${330}>
-          <div className="mx-auto mt-16 max-w-5xl">
-            <div className="text-center">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-lilas">Para ir além</p>
-              <h3 className="mt-2 font-disp text-2xl font-bold sm:text-3xl">Anúncios, módulos e aplicativo</h3>
-            </div>
-
-            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              ${OUTROS.map(([nome, preco, comp, txt, link]) => html`
-                <div key=${nome} className="card flex flex-col rounded-2xl p-5">
-                  <p className="font-semibold">${nome}</p>
-                  <p className="mt-2 font-disp text-xl font-bold text-lilas">${preco}</p>
-                  <p className="text-xs text-txt3">${comp}</p>
-                  <p className="mt-3 flex-1 text-sm leading-snug text-txt2">${txt}</p>
-                  ${link && html`
-                    <a href=${link} target="_blank" rel="noopener"
-                       className="mt-3 text-sm font-semibold text-lilas underline decoration-violeta/60 underline-offset-4 hover:text-violeta">
-                      Ver as demonstrações
-                    </a>`}
-                </div>`)}
-            </div>
-
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              ${REGRAS.map(([t, d]) => html`
-                <div key=${t} className="rounded-2xl border border-violeta/50 bg-violeta/[.07] p-5">
-                  <p className="flex items-start gap-2.5 font-semibold text-txt">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-violeta/25 text-violeta">
-                      <${Ico} d=${ICONES.check} className="h-3 w-3" />
-                    </span>${t}
-                  </p>
-                  <p className="mt-1.5 pl-7 text-sm leading-snug text-txt2">${d}</p>
-                </div>`)}
-            </div>
-
-            <p className="mt-5 text-center text-xs leading-relaxed text-txt3">
-              Nenhum serviço promete faturamento nem posição no Google: o que garantimos é o trabalho feito. O resultado depende do seu negócio.
-            </p>
-          </div>
-        <//>
-
-        <${Reveal} delay=${400}>
-          <p className="mt-8 text-center text-sm text-txt3">
-            Dúvida sobre o que faz sentido pro seu negócio?
-            <a href="#contato" className="ml-1 font-semibold text-lilas underline decoration-violeta/60 underline-offset-4 hover:text-violeta">
-              Fale com a gente
-            </a>. A análise do seu Google é gratuita.
-          </p>
-        <//>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Caso real ═══════════════ */
-function CasoReal() {
-  const c = PROVA.caso;
-  return html`
-    <section id="depoimentos" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-3xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Resultado real"
-            titulo=${html`Um cliente real, <span className="texto-gradiente">com número de verdade</span>`}
-            sub="Em vez de inventar uma dúzia de histórias, mostramos uma que dá para conferir." />
-        <//>
-        <${Reveal} delay=${90}>
-          <figure className="card rounded-3xl p-8 sm:p-11">
-            <blockquote data-palavras className="font-disp text-xl leading-relaxed text-txt sm:text-2xl">
-              <${Palavras} texto=${c.resumo} />
-            </blockquote>
-            <figcaption className="mt-8 flex items-center gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-violeta/20 font-disp text-sm font-extrabold text-lilas"
-                    aria-hidden="true">${c.iniciais}</span>
-              <span>
-                <span className="block font-disp font-bold">${c.cliente}</span>
-                <span className="block text-sm text-txt3">${c.lugar}</span>
-              </span>
-            </figcaption>
-            <p className="mt-7 rounded-2xl border border-violeta/50 bg-violeta/[.07] px-5 py-4 text-sm font-semibold text-lilas">
-              ${c.resultado}
-            </p>
-          </figure>
-        <//>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ FAQ ═══════════════ */
-const PERGUNTAS = [
-  ['Preciso entender de tecnologia?', 'Não. Você só passa as informações do seu negócio (serviços, horários, fotos e preços) e a gente cuida do resto.'],
-  ['Quanto tempo leva para o site ficar pronto?', 'O Essencial fica pronto em 5 dias e o Premium em 10. Antes disso você vê uma prévia de graça e só fecha se gostar.'],
-  ['O que vem no Google em Dia?', 'Arrumamos seu perfil e, todo mês, cuidamos das fotos, dos posts e das respostas às avaliações. Custa R$ 297 por mês e já inclui a manutenção do seu site.'],
-  ['Vocês garantem o primeiro lugar no Google?', 'Não, e ninguém pode garantir: quem decide a ordem é o Google. O que fazemos é deixar seu perfil e seu site completos, corretos e atualizados.'],
-  ['O que é a manutenção do site?', 'É a hospedagem, a renovação do domínio e as trocas de texto, foto e preço. Custa R$ 120 por mês, com os 3 primeiros meses inclusos. Com o Google em Dia, você não paga por ela.'],
-  ['Posso cancelar quando quiser?', 'Sim. O Google em Dia não tem fidelidade nem multa: é só avisar com 30 dias de antecedência. O site é pago uma vez só. Se cancelar o Google em Dia, a manutenção do site volta a ser cobrada à parte.'],
-  ['Vocês têm atendente automático no WhatsApp?', 'Ainda não está à venda. Estamos preparando. Se tiver interesse, avise no WhatsApp e a gente chama quando estiver pronto.']
-];
-
-function FAQ() {
-  const [aberta, setAberta] = useState(0);
-  return html`
-    <section id="faq" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-3xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Dúvidas frequentes" titulo=${html`Perguntas e <span className="texto-gradiente">respostas</span>`} />
-        <//>
-        <div className="grid gap-3">
-          ${PERGUNTAS.map(([q, a], i) => {
-            const ab = aberta === i;
-            return html`
-              <${Reveal} key=${q} delay=${i * 55}>
-                <div className=${'card overflow-hidden rounded-2xl ' + (ab ? 'border-violeta/70' : '')}>
-                  <h3>
-                    <button type="button" onClick=${() => setAberta(ab ? -1 : i)}
-                            aria-expanded=${ab} aria-controls=${'faq-' + i}
-                            className="flex w-full items-center justify-between gap-4 p-6 text-left font-disp text-base font-bold text-txt">
-                      ${q}
-                      <span className=${'grid h-7 w-7 shrink-0 place-items-center rounded-full bg-violeta/20 text-violeta transition-transform duration-300 ' + (ab ? 'rotate-45' : '')}>
-                        <${Ico} d=${ICONES.mais} className="h-4 w-4" />
-                      </span>
-                    </button>
-                  </h3>
-                  <div id=${'faq-' + i} hidden=${!ab} className="px-6 pb-6 text-sm leading-relaxed text-txt2">${a}</div>
-                </div>
-              <//>`;
-          })}
-        </div>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Contato ═══════════════ */
-function Contato() {
-  const [nome, setNome] = useState('');
-  const [tel, setTel] = useState('');
-  const [site, setSite] = useState(''); // honeypot: campo invisível pra gente, isca pra bot de spam
-  const [erros, setErros] = useState({});
-  const [enviado, setEnviado] = useState(false);
-  const montadoEm = useRef(Date.now());
-
-  const soDigitos = (s) => s.replace(/\D/g, '');
-  const mascarar = (v) => {
-    const d = soDigitos(v).slice(0, 11);
-    if (d.length <= 2) return d;
-    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
-    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
-    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-  };
-
-  const enviar = (e) => {
-    e.preventDefault();
-    /* Honeypot + envio rápido demais = bot de spam. Finge que deu certo, mas não manda
-       nada pro webhook — não vale alertar o script de que foi barrado. */
-    if (site.trim() || Date.now() - montadoEm.current < 1500) {
-      setEnviado(true);
-      return;
-    }
-    const novos = {};
-    if (nome.trim().length < 2) novos.nome = 'Escreve seu nome pra gente saber com quem fala.';
-    const d = soDigitos(tel);
-    if (d.length < 10 || d.length > 11) novos.tel = 'Coloca o WhatsApp com DDD, ex: (31) 98655-1626.';
-    setErros(novos);
-    if (Object.keys(novos).length) return;
-
-    /* Registra o lead no Make.com (Gmail + Google Sheets). keepalive porque
-       logo em seguida a aba pode ir pro WhatsApp e cancelar a requisição. */
-    fetch(LEADS_WEBHOOK, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        tipo: 'lead',
-        nome: nome.trim(),
-        telefone: d,
-        timestamp: new Date().toISOString(),
-        origem: 'Site SyncTech'
-      }),
-      keepalive: true
-    }).catch(function(err){ console.error('Falha ao enviar lead pro webhook:', err); });
-
-    const msg = 'Olá! Vim pelo site da SyncTech.\n\n' +
-                'Nome: ' + nome.trim() + '\n' +
-                'WhatsApp: ' + mascarar(tel) + '\n\n' +
-                'Quero uma análise gratuita do meu Google!';
-    const url = wa(msg);
-    setEnviado(true);
-    /* Se o navegador bloquear o popup, não deixa o usuário na mão. */
-    const janela = window.open(url, '_blank', 'noopener');
-    if (!janela) window.location.href = url;
-  };
-
-  const campo = (id, rot, valor, setar, tipo, ph, auto, erro) => html`
-    <div>
-      <label htmlFor=${id} className="mb-2 block text-sm font-semibold text-txt2">${rot}</label>
-      <input id=${id} type=${tipo} value=${valor} placeholder=${ph} autoComplete=${auto}
-             inputMode=${tipo === 'tel' ? 'numeric' : undefined}
-             aria-invalid=${erro ? 'true' : 'false'} aria-describedby=${erro ? id + '-erro' : undefined}
-             onInput=${(e) => { setar(e.target.value); setErros((x) => Object.assign({}, x, { [id]: undefined })); }}
-             className=${'w-full rounded-xl border bg-base/60 px-4 py-3.5 text-txt placeholder:text-txt3 transition ' +
-               'focus:border-violeta focus:outline-none focus:ring-2 focus:ring-violeta/40 ' +
-               (erro ? 'border-red-400' : 'border-linha')} />
-      ${erro && html`<p id=${id + '-erro'} role="alert" className="mt-2 text-sm text-red-400">${erro}</p>`}
-    </div>`;
-
-  const garantias = ['Sem cartão de crédito', 'Resposta em até 2h', 'Sem fidelidade'];
-
-  return html`
-    <section id="contato" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-5xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Pronto para começar?"
-            titulo=${html`Peça uma análise gratuita <span className="texto-gradiente">do seu Google</span>`}
-            sub="Sem compromisso. Resposta em até 2 horas." />
-        <//>
-        <${Reveal} delay=${90}>
-          <div className="card grid gap-10 rounded-3xl p-8 sm:p-11 lg:grid-cols-2 lg:gap-14">
-            <div>
-              <h3 className="font-disp text-2xl font-bold">O que acontece depois que você envia</h3>
-              <ol className="mt-7 grid gap-5">
-                ${['Abre o WhatsApp com a mensagem já escrita. É só apertar enviar.',
-                   'A gente responde em até 2 horas e olha como o seu negócio aparece no Google.',
-                   'Você recebe o que falta no seu caso, com preço fechado.'].map((t, i) => html`
-                  <li key=${i} className="flex items-start gap-3.5">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-violeta/20 font-disp text-sm font-extrabold text-lilas">${i + 1}</span>
-                    <span className="text-sm leading-relaxed text-txt2">${t}</span>
-                  </li>`)}
-              </ol>
-              <ul className="mt-8 grid gap-2.5">
-                ${garantias.map((g) => html`
-                  <li key=${g} className="flex items-center gap-2.5 text-sm text-txt3">
-                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-violeta/20 text-violeta">
-                      <${Ico} d=${ICONES.check} className="h-3 w-3" />
-                    </span>${g}
-                  </li>`)}
-              </ul>
-            </div>
-
-            <form onSubmit=${enviar} noValidate className="grid content-start gap-5">
-              <div aria-hidden="true" style=${{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
-                <label htmlFor="site">Deixe este campo em branco</label>
-                <input id="site" name="site" type="text" tabIndex="-1" autoComplete="off"
-                       value=${site} onInput=${(e) => setSite(e.target.value)} />
-              </div>
-              ${campo('nome', 'Seu nome', nome, setNome, 'text', 'Ex: Maria Silva', 'name', erros.nome)}
-              ${campo('tel', 'Seu WhatsApp', mascarar(tel), setTel, 'tel', '(31) 98655-1626', 'tel', erros.tel)}
-              <button type="submit"
-                      className="glow-cta mt-1 flex items-center justify-center gap-2 rounded-xl bg-violeta px-6 py-4 font-bold text-white transition hover:bg-[#8A46F5]">
-                Quero minha análise gratuita <${Ico} d=${ICONES.seta} className="h-4 w-4" />
-              </button>
-              <p role="status" aria-live="polite" className="min-h-[20px] text-sm text-txt3">
-                ${enviado
-                  ? html`<span className="font-semibold text-lilas">Abrimos o WhatsApp com sua mensagem pronta.</span> Se não abriu, toque no botão verde no canto da tela.`
-                  : 'Seus dados vão pro WhatsApp da SyncTech e pro nosso cadastro de contato.'}
-              </p>
-            </form>
-          </div>
-        <//>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Rodapé ═══════════════ */
-const RODAPE = [
-  ['Serviços', [
-    ['Site', '#servicos'], ['Google em Dia', '#servicos'], ['Anúncios', '#servicos'],
-    ['Módulos do ramo', '#servicos']]],
-  ['Empresa', [
-    ['Preços', '#planos'], ['Resultado real', '#depoimentos'], ['FAQ', '#faq'], ['Contato', '#contato']]]
-];
-
-function Rodape() {
-  return html`
-    <footer className="relative border-t border-linha bg-surf/40 px-5 py-14">
-      <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-2">
-          <p className="flex items-center gap-1 font-disp text-lg font-extrabold text-txt">
-            Sync<${Ico} d=${ICONES.raio} className="h-4 w-4 fill-violeta text-violeta" />Tech
-          </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-txt2">
-            Você cuida do cliente. A gente cuida do sistema.
-          </p>
-        </div>
-        ${RODAPE.map(([titulo, itens]) => html`
-          <nav key=${titulo} aria-label=${titulo}>
-            <p className="mb-4 font-disp text-sm font-bold text-txt">${titulo}</p>
-            <ul className="grid gap-2.5 text-sm">
-              ${itens.map(([rot, href]) => html`
-                <li key=${rot}><a href=${href} className="text-txt2 transition hover:text-lilas">${rot}</a></li>`)}
-            </ul>
-          </nav>`)}
-      </div>
-      <div className="mx-auto mt-10 max-w-6xl border-t border-linha/60 pt-7">
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <li>
-            <a href=${wa(MSG_SUP)} target="_blank" rel="noopener"
-               className="flex items-center gap-2 text-txt2 transition hover:text-lilas">
-              <${Ico} d=${ICONES.whats} className="h-4 w-4" /> WhatsApp Suporte — (31) 98655-1626
-            </a>
-          </li>
-          <li className="text-txt3">Mariana e Ouro Preto · MG</li>
-        </ul>
-        <div className="mt-6 flex flex-col items-start justify-between gap-2 text-xs text-txt3 sm:flex-row sm:items-center">
-          <p>© ${new Date().getFullYear()} SyncTech Automation. Todos os direitos reservados.</p>
-          <p>Feito para empresas locais do Brasil.</p>
-        </div>
-      </div>
-    </footer>`;
-}
-
-/* ═══════════════ Botão flutuante ═══════════════ */
-function BotaoFlutuante() {
-  const [visivel, setVisivel] = useState(false);
-  useEffect(() => {
-    const f = () => setVisivel(window.scrollY > 420);
-    f();
-    window.addEventListener('scroll', f, { passive: true });
-    return () => window.removeEventListener('scroll', f);
-  }, []);
-  return html`
-    <a href=${wa(MSG_DIAG)} target="_blank" rel="noopener"
-       className=${'fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3.5 font-bold text-[#0A0714] shadow-2xl transition-all duration-300 hover:scale-105 ' +
-         (visivel ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0')}>
-      <${Ico} d=${ICONES.whats} className="h-5 w-5" />
-      <span className="hidden sm:inline">Falar agora</span>
-      <span className="sr-only sm:hidden">Falar agora no WhatsApp</span>
-    </a>`;
-}
-
-/* ═══════════════ App ═══════════════ */
-function App() {
-  return html`
-    <${React.Fragment}>
-      <${BarraProgresso} />
-      <${Navbar} />
-      <main>
-        <${Hero} />
-        <${Marquee} />
-        <${Servicos} />
-        <${CalculadoraIfood} />
-        <${Processo} />
-        <${Segmentos} />
-        <${Planos} />
-        <${CasoReal} />
-        <${FAQ} />
-        <${Contato} />
-      </main>
-      <${Rodape} />
-      <${BotaoFlutuante} />
-    <//>`;
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
-})();
-</script>
+  <button class="ponto pino" data-m="0" data-de="0" data-ate="30" type="button"><span class="so-leitor">Marcador no mapa. </span><i>É aqui que o cliente te encontra.</i></button></div>
+</section>
+
+<section class="cena" id="busca" data-a="34" data-b="45" data-k="45" data-l="110">
+  <div class="fixo"><div class="texto">
+    <h2>Quando o cliente procura, ele encontra quem?</h2>
+    <p>Ele não procura seu Instagram. Ele procura “clínica perto de mim”. Se o seu Google está incompleto, ele chama o concorrente.</p>
+    <div class="abas" role="group" aria-label="Escolha um ramo" id="ramoBusca">
+      <button type="button" aria-pressed="true">Clínica</button><button type="button" aria-pressed="false">Estética</button><button type="button" aria-pressed="false">Barbearia</button>
+    </div>
+  </div>
+  <div class="fone-lugar"><div class="fone" id="fone">
+    <p class="campo-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span id="termo">clínica perto de mim</span></p>
+    <div class="achado bom"><b id="outro">Outra clínica da rua</b><span>Aberto até 18h · 400 m</span><div class="minis"><img src="cena/fotos/estetica-p.webp" alt="" width="160" height="110" loading="lazy"><img src="cena/fotos/fachada-p.webp" alt="" width="160" height="110" loading="lazy"></div><div class="feito"><span>Site</span><span>Chamar</span><span>Rota</span></div></div>
+    <div class="achado ruim"><b id="seu">Sua clínica</b><span>Horário não informado</span><div class="minis"><i>Sem foto</i></div><span>Sem site, sem botão para chamar</span></div>
+    <small>Exemplo ilustrativo</small>
+  </div></div></div>
+</section>
+
+<section class="cena" id="problema" data-a="51" data-b="66" data-k="60" data-l="130">
+  <div class="fixo"><div class="texto">
+    <h2>Não é falta de cliente. <em>É falta de caminho.</em></h2>
+    <p>O cliente desiste antes de chamar. Quase sempre por um destes três motivos:</p>
+    <ul class="itens">
+      <li><button type="button" data-f="54" data-m="2">Horário errado perde a visita</button><p>Ele chega, encontra a porta fechada e não volta a tentar.</p></li>
+      <li><button type="button" data-f="60" data-m="1">Foto antiga afasta</button><p>A fachada mudou, o serviço melhorou, mas no Google ainda está a foto de anos atrás.</p></li>
+      <li><button type="button" data-f="65" data-m="3">Sem botão, sem conversa</button><p>Site que não abre no celular e WhatsApp escondido fazem o cliente ir para o próximo da lista.</p></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="cena" id="servicos" data-a="75" data-b="85" data-k="82" data-l="120">
+  <div class="fixo"><div class="texto">
+    <h2>Primeiro, a gente arruma sua vitrine no Google.</h2>
+    <p>Categoria certa, serviços, fotos, horário, área atendida e caminho direto para o WhatsApp. Sem promessa de posição: organização séria, todo mês.</p>
+    <p class="miudo">Arraste a linha para ver o antes e o depois.</p>
+  </div>
+  <div class="compara" id="compara">
+    <div class="ficha antes"><img src="cena/fotos/fachada-m.webp" alt="" width="720" height="405" loading="lazy"><div><b>Clinica</b><span>Categoria: empresa</span><span>Horário não informado</span><span>Sem site</span><span class="apagado">Nenhuma foto do dono</span></div></div>
+    <div class="ficha depois"><img src="cena/fotos/fachada-m.webp" alt="" width="720" height="405" loading="lazy"><div><b>Clínica da Ladeira</b><span>Clínica médica · Centro</span><span>Aberto agora · fecha às 18h</span><span>Fotos e serviços em dia</span><span class="linha-bot"><i>Chamar no WhatsApp</i><i>Site</i><i>Rota</i></span></div></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar o perfil antes e depois de arrumado">
+    <span class="puxa" aria-hidden="true"></span>
+    <small>Clínica fictícia, só para mostrar</small>
+  </div></div>
+</section>
+
+<section class="cena" id="site" data-a="104" data-b="106.4" data-k="106" data-l="160">
+  <div class="fixo"><div class="texto">
+    <h2>Depois, o site recebe quem chegou.</h2>
+    <p>Serviços claros, fotos reais, mapa, horário e WhatsApp em toda tela. Escolha o ramo e veja na parede:</p>
+    <div class="abas" role="group" aria-label="Ramo do site de exemplo" id="ramoSite">
+      <button type="button" aria-pressed="true">Clínica</button><button type="button" aria-pressed="false">Estética</button><button type="button" aria-pressed="false">Restaurante</button><button type="button" aria-pressed="false">Loja</button>
+    </div>
+    <label class="nome-teste">Coloque o nome do seu negócio<input id="nomeTeste" type="text" maxlength="28" autocomplete="off" placeholder="Ex.: Espaço Aurora"></label>
+  </div>
+  <div class="tela" id="tela" aria-live="off">
+    <div class="tela-topo"><b data-nome>Clínica da Ladeira</b><span>Serviços</span><span>Fotos</span><span>Onde fica</span></div>
+    <div class="tela-corpo"><div><strong id="telaFrase"></strong><span class="tela-bot">Chamar no WhatsApp</span></div><img id="telaFoto" src="cena/fotos/fachada-m.webp" alt="" width="720" height="405" loading="lazy"></div>
+    <ul id="telaItens"></ul>
+  </div></div>
+</section>
+
+<section class="cena" id="sistemas" data-a="120" data-b="148" data-k="131" data-l="190">
+  <div class="fixo"><div class="texto">
+    <h2>Você cuida do cliente. <em>A gente cuida do sistema.</em></h2>
+    <p>Um módulo por vez, conforme o seu negócio precisa. A partir de R$ 600, mais R$ 97 por mês.</p>
+    <ul class="itens">
+      <li><button type="button" data-f="124" data-m="6">Reserva</button><p>O hóspede reserva no seu site, com sinal no Pix e sem comissão de aplicativo.</p></li>
+      <li><button type="button" data-f="131" data-m="7">Orçamento</button><p>Proposta pronta em 2 minutos, com a cara do seu negócio.</p></li>
+      <li><button type="button" data-f="138" data-m="9">Vagas de evento</button><p>Pacotes, vagas que restam e quem já pagou o sinal, tudo numa lista só.</p></li>
+      <li><button type="button" data-f="146" data-m="8">Cobrança</button><p>Lembra antes do vencimento, manda a chave Pix e mostra quem já pagou.</p></li>
+    </ul>
+    <p class="miudo"><a href="https://synctech-sistemas.pages.dev" target="_blank" rel="noopener">Abrir as demonstrações</a> · Atendente no WhatsApp: em breve.</p>
+  </div></div>
+</section>
+
+<section class="cena" id="como" data-a="155" data-b="168" data-k="166" data-l="170">
+  <div class="fixo"><div class="texto">
+    <h2>Começa com uma análise, não com um contrato.</h2>
+    <ol class="itens passos">
+      <li><button type="button" data-f="157" data-m="10">Você chama</button><p>Manda o nome do negócio no WhatsApp. Só isso.</p></li>
+      <li><button type="button" data-f="161" data-m="11">A gente olha</button><p>Abrimos seu Google e apontamos o que está travando.</p></li>
+      <li><button type="button" data-f="164" data-m="12">Você vê</button><p>Recebe uma prévia grátis do site e decide com calma.</p></li>
+      <li><button type="button" data-f="167" data-m="13">Vai para o ar</button><p>Aprovou, a gente monta, publica e acompanha.</p></li>
+    </ol>
+  </div></div>
+</section>
+
+<div class="papel">
+
+<section class="bloco teste" id="teste">
+  <div class="cabeca"><h2>Como sua empresa aparece no Google?</h2>
+  <p>Pegue o celular, procure o nome do seu negócio e responda. Leva um minuto e o resultado sai na hora.</p></div>
+  <form id="formTeste">
+    <fieldset><legend>O horário está certo, inclusive no feriado?</legend></fieldset>
+    <fieldset><legend>Tem fotos deste ano?</legend></fieldset>
+    <fieldset><legend>Os serviços aparecem com nome e descrição?</legend></fieldset>
+    <fieldset><legend>Tem um site que abre bem no celular?</legend></fieldset>
+    <fieldset><legend>Dá para chamar no WhatsApp com um toque?</legend></fieldset>
+    <fieldset><legend>As avaliações têm resposta?</legend></fieldset>
+  </form>
+  <div class="resultado" id="resultado" role="status"><p class="placar"><b>0</b> de 6 em dia</p><p id="falta">Responda as perguntas para ver o que arrumar primeiro.</p><a class="btn cheio" id="waTeste" href="https://wa.me/5531986551626?text=Quero%20a%20an%C3%A1lise%20gratuita%20do%20meu%20Google." target="_blank" rel="noopener">Pedir a análise gratuita</a></div>
+</section>
+
+<section class="bloco" id="planos">
+  <div class="cabeca"><h2>Preço fechado, prazo dito antes.</h2><p>O site você paga uma vez. O Google em Dia é mensal e sem fidelidade.</p></div>
+  <div class="precos">
+    <article><h3>Site Essencial</h3><p>Uma página completa: serviços, fotos, mapa, horário e WhatsApp. Pronto em 5 dias.</p><p class="valor"><b>R$ 1.000</b><span>no Pix, ou R$ 1.100 no cartão em até 12x</span></p><a class="btn vazado" href="https://wa.me/5531986551626?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SyncTech%20e%20quero%20saber%20mais%20sobre%20o%20Site%20Essencial." target="_blank" rel="noopener">Quero o Essencial</a></article>
+    <article><h3>Site Premium</h3><p>Mais páginas, movimento, uma função própria do seu ramo e preparo para o Google. Pronto em 10 dias.</p><p class="valor"><b>R$ 2.000</b><span>no Pix, ou R$ 2.200 no cartão em até 12x</span></p><a class="btn vazado" href="https://wa.me/5531986551626?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SyncTech%20e%20quero%20saber%20mais%20sobre%20o%20Site%20Premium." target="_blank" rel="noopener">Quero o Premium</a></article>
+    <article class="forte"><h3>Google em Dia</h3><p>Perfil cuidado todo mês: fotos, posts e resposta às avaliações. A manutenção do site já vem inclusa.</p><p class="valor"><b>R$ 297</b><span>por mês, cancela avisando com 30 dias</span></p><a class="btn cheio" href="https://wa.me/5531986551626?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SyncTech%20e%20quero%20saber%20mais%20sobre%20o%20Google%20em%20Dia." target="_blank" rel="noopener">Quero o Google em Dia</a></article>
+    <article><h3>Anúncios</h3><p>Gestão de campanhas locais no Instagram, Facebook e Google, com relatório simples.</p><p class="valor"><b>R$ 997</b><span>por mês, mais a verba paga direto à plataforma</span></p><a class="btn vazado" href="https://wa.me/5531986551626?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SyncTech%20e%20quero%20saber%20mais%20sobre%20os%20An%C3%BAncios." target="_blank" rel="noopener">Quero anunciar</a></article>
+  </div>
+  <div class="regras">
+    <p><b>Você vê antes de fechar.</b> A prévia do site é grátis. Gostou, paga metade ao aceitar e metade quando fica pronto.</p>
+    <p><b>Manutenção do site.</b> R$ 120 por mês, com os 3 primeiros meses inclusos. Com o Google em Dia, você não paga por ela.</p>
+    <p><b>Módulos e aplicativo.</b> Módulo a partir de R$ 600, mais a partir de R$ 97 por mês. Aplicativo próprio sob orçamento.</p>
+  </div>
+</section>
+
+<section class="bloco largo" id="quem">
+  <figure class="rua"><img src="cena/fotos/rua.webp" srcset="cena/fotos/rua-m.webp 1000w, cena/fotos/rua.webp 2000w" sizes="100vw" alt="Rua de pedra com lojas abertas, casarões coloniais e a serra ao fundo" width="2000" height="857" loading="lazy"><figcaption><h2>Feito para quem atende gente de verdade.</h2></figcaption></figure>
+  <div class="ramos">
+    <div class="ramo-lista" role="group" aria-label="Escolha seu ramo" id="ramos">
+      <button type="button" aria-pressed="true" data-foto="fachada" data-alt="Fachada de uma clínica em casa colonial de esquina" data-dor="“Me ligam para perguntar o endereço que já devia estar no Google.”">Clínicas</button>
+      <button type="button" aria-pressed="false" data-foto="estetica" data-alt="Recepção clara de um espaço de estética, com plantas e espelho" data-dor="“A cliente pergunta preço e horário no direct e eu respondo só à noite.”">Estética</button>
+      <button type="button" aria-pressed="false" data-foto="barbearia" data-alt="Barbearia de bairro com duas cadeiras e luz da janela" data-dor="“No sábado lota, na terça fica vazio, e a agenda está no caderno.”">Barbearias</button>
+      <button type="button" aria-pressed="false" data-foto="restaurante" data-alt="Pessoa arrumando as mesas de um restaurante antes de abrir" data-dor="“O turista passa na porta e não sabe se a cozinha está aberta.”">Restaurantes</button>
+      <button type="button" aria-pressed="false" data-foto="pousada" data-alt="Hóspede chegando com a mala a uma pousada com jardim" data-dor="“Toda reserva vem do aplicativo, e a comissão vai junto.”">Pousadas</button>
+      <button type="button" aria-pressed="false" data-foto="balcao" data-alt="Balcão de uma loja de bairro cheio de produtos" data-dor="“Tenho o produto, mas quem procura no celular acha a loja da outra cidade.”">Lojas</button>
+    </div>
+    <div class="ramo-foto"><img id="ramoFoto" src="cena/fotos/fachada-m.webp" alt="Fachada de uma clínica em casa colonial de esquina" width="720" height="405" loading="lazy"><p id="ramoDor">“Me ligam para perguntar o endereço que já devia estar no Google.”</p></div>
+  </div>
+</section>
+
+<section class="bloco volta">
+  <div><h2>Dê a volta na rua.</h2><p>A loja de toldo roxo é a sua. Arraste a maquete para os lados e veja como ela se destaca quando alguém procura.</p></div>
+  <div class="giro" id="giro" role="slider" tabindex="0" aria-label="Girar a maquete da rua" aria-valuemin="0" aria-valuemax="35" aria-valuenow="18"><canvas width="960" height="720"></canvas><span aria-hidden="true">arraste para girar</span></div>
+</section>
+
+<section class="bloco gente" id="falar">
+  <img src="cena/fotos/mesa.webp" srcset="cena/fotos/mesa-m.webp 720w, cena/fotos/mesa.webp 1500w" sizes="(max-width: 860px) 100vw, 55vw" alt="Mesa de trabalho com notebook, caderno, café e pão de queijo, e a cidade pela janela" width="1500" height="844" loading="lazy">
+  <div><h2>Você fala com gente, não com um robô de suporte.</h2>
+  <p>A SyncTech monta site, Google e sistema para negócio local, com atendimento direto e explicação em português claro.</p>
+  <p class="prova">Na Barbearia Martins, em Mariana, um plano de postagens no Instagram trouxe <b>18% mais seguidores em 23 dias</b> (10/08 a 02/09/2026).</p>
+  <a class="btn vazado" href="https://wa.me/5531986551626?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20SyncTech." target="_blank" rel="noopener">Falar com a SyncTech</a></div>
+</section>
+
+<section class="bloco duvidas" id="faq">
+  <h2>Perguntas que todo mundo faz</h2>
+  <div>
+    <details><summary>Preciso já ter site?</summary><p>Não. A gente começa pelo Google e monta o site em seguida.</p></details>
+    <details><summary>Vocês garantem primeiro lugar no Google?</summary><p>Não. Ninguém sério garante isso: quem decide a ordem é o Google. A gente deixa seu perfil e seu site completos, corretos e atualizados, e acompanha.</p></details>
+    <details><summary>A prévia é grátis mesmo?</summary><p>É. Você vê a ideia do site antes de decidir e só fecha se gostar.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>Site Essencial em 5 dias. Site Premium em 10 dias, depois de receber fotos e informações.</p></details>
+    <details><summary>O que é a manutenção do site?</summary><p>É a hospedagem, a renovação do domínio e as trocas de texto, foto e preço. Custa R$ 120 por mês, com os 3 primeiros meses inclusos. Com o Google em Dia, você não paga por ela.</p></details>
+    <details><summary>Posso cancelar quando quiser?</summary><p>Sim. O Google em Dia não tem fidelidade nem multa: é só avisar com 30 dias de antecedência. Se cancelar, a manutenção do site volta a ser cobrada à parte.</p></details>
+    <details><summary>E o atendente no WhatsApp?</summary><p>Está em breve. Hoje, o caminho é site, Google e WhatsApp organizado.</p></details>
+  </div>
+</section>
+
+</div>
+
+<section class="cena" id="contato" data-a="172" data-b="188" data-k="186" data-l="60" data-volta="169">
+  <div class="fixo"><div class="texto">
+    <h2>Seu negócio, <em>fácil de achar.</em></h2>
+    <p>Peça a análise gratuita do seu Google e veja, sem compromisso, o que a gente arrumaria primeiro.</p>
+    <form id="lead" novalidate>
+      <p class="isca" aria-hidden="true"><label>Deixe este campo em branco<input name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+      <label>Seu nome<input name="nome" type="text" autocomplete="name" aria-describedby="erroNome"></label><p class="erro" id="erroNome" role="alert"></p>
+      <label>Seu WhatsApp<input name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(31) 90000-0000" aria-describedby="erroTel"></label><p class="erro" id="erroTel" role="alert"></p>
+      <button class="btn cheio" type="submit">Quero a análise gratuita</button>
+      <p class="miudo" role="status" id="aviso">Seus dados vão para o WhatsApp da SyncTech e para o nosso cadastro de contato.</p>
+    </form>
+  </div></div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p><b>SyncTech Automation</b>, Mariana e Ouro Preto (MG).<br>Você cuida do cliente. A gente cuida do sistema.</p>
+  <p><a href="https://www.instagram.com/synctechautomation" target="_blank" rel="noopener">@synctechautomation</a><a href="https://wa.me/5531986551626?text=Ol%C3%A1%21%20Preciso%20de%20suporte%20com%20a%20SyncTech%20Automation." target="_blank" rel="noopener">WhatsApp (31) 98655-1626</a><a href="#planos">Preços</a><a href="#faq">Dúvidas</a></p>
+  <p class="miudo">A maquete, as fotos e os negócios de exemplo desta página são ilustrativos.</p>
+</footer>
+
+<a class="zap" id="zap" href="https://wa.me/5531986551626?text=Quero%20a%20an%C3%A1lise%20gratuita%20do%20meu%20Google." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.9 7L4 20l1.3-4A8 8 0 1 1 20 11.7z"/></svg>Chamar no WhatsApp</a>
 </body>
 </html>
