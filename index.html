@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239B5CFF'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SyncTech Automation | Atendimento no automático 24h</title>
-<meta name="description" content="Atendente de IA no WhatsApp, site próprio e Google em dia para pequenos negócios de Mariana, Ouro Preto e região. Atendente pronto em 7 dias, a partir de R$497/mês.">
+<title>SyncTech Automation | Site e Google para negócios locais</title>
+<meta name="description" content="Site profissional e perfil do Google cuidado todo mês para negócios de Mariana, Ouro Preto e região. Prévia do site grátis antes de fechar.">
 <meta name="theme-color" content="#0A0714">
 <link rel="canonical" href="https://pacoquinhagamer02-max.github.io/synctech-automation/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="SyncTech Automation | Atendimento no automático 24h">
-<meta property="og:description" content="Atendente de IA no WhatsApp, site próprio e Google em dia para pequenos negócios de Mariana, Ouro Preto e região. Atendente pronto em 7 dias, a partir de R$497/mês.">
+<meta property="og:title" content="SyncTech Automation | Site e Google para negócios locais">
+<meta property="og:description" content="Site profissional e perfil do Google cuidado todo mês para negócios de Mariana, Ouro Preto e região. Prévia do site grátis antes de fechar.">
 <meta property="og:url" content="https://pacoquinhagamer02-max.github.io/synctech-automation/">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -205,7 +205,7 @@ const { useState, useEffect, useRef, useMemo } = React;
 const WPP = '5531986551626';
 const LEADS_WEBHOOK = 'https://hook.eu1.make.com/c3qeo8m738xliljs1vn8th1bea340ggg';
 const wa = (msg) => 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg);
-const MSG_DIAG = 'Olá! Quero saber mais sobre a SyncTech Automation.';
+const MSG_DIAG = 'Olá! Quero uma análise gratuita do meu Google.';
 const MSG_SUP  = 'Olá! Preciso de suporte com a SyncTech Automation.';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -216,28 +216,27 @@ const MSG_SUP  = 'Olá! Preciso de suporte com a SyncTech Automation.';
    ═══════════════════════════════════════════════════════════════════ */
 const PROVA = {
   destaquesMarquee: [
-    'Case real: +18% em 23 dias',
-    'Setup em 7 dias',
-    'Atendimento 24/7',
-    'Atendente de IA no WhatsApp',
-    'Site próprio',
-    'Agendamento',
+    'Site profissional',
     'Google em Dia',
+    'Prévia do site grátis',
+    'Fotos e posts no Google',
+    'Resposta às avaliações',
+    'Módulos do seu ramo',
     'Anúncios',
-    'Feito no Brasil'
+    'Mariana, Ouro Preto e região'
   ],
   stats: [
-    ['+18%',   'Crescimento real em 23 dias'],
-    ['24h',    'Atendimento contínuo'],
-    ['R$497',  'A partir de, por mês'],
-    ['7 dias', 'Para estar no ar']
+    ['5 dias', 'Site Essencial pronto'],
+    ['R$ 0',   'Prévia do site antes de fechar'],
+    ['R$ 297', 'Google em Dia, por mês'],
+    ['+18%',   'Seguidores em 23 dias (Barbearia Martins)']
   ],
   caso: {
     cliente: 'Barbearia Martins',
     lugar: 'Mariana/MG · Cliente ativo',
     iniciais: 'BM',
-    resumo: 'Depois de automatizar o atendimento e ligar tráfego pago segmentado, a barbearia cresceu em seguidores e agendamentos em pouco mais de três semanas — sem aumentar o investimento em anúncio.',
-    resultado: '+18% em seguidores e agendamentos em 23 dias · 10x ROAS médio em Meta Ads'
+    resumo: 'Com um plano de postagens no Instagram, a barbearia aumentou o número de seguidores em 18% em pouco mais de três semanas.',
+    resultado: '+18% em seguidores no Instagram em 23 dias (10/08 a 02/09/2026)'
   }
 };
 
@@ -396,7 +395,7 @@ function BarraProgresso() {
 
 /* ═══════════════ Navbar ═══════════════ */
 const LINKS = [
-  ['Serviços', '#servicos'], ['Calculadora', '#calculadora'], ['iFood x Você', '#ifood'], ['Processo', '#processo'],
+  ['Serviços', '#servicos'], ['iFood x Você', '#ifood'], ['Processo', '#processo'],
   ['Preços', '#planos'], ['FAQ', '#faq'], ['Contato', '#contato']
 ];
 
@@ -429,7 +428,7 @@ function Navbar() {
         </ul>
         <div className="flex items-center gap-3">
           <a href="#contato" className="hidden rounded-xl bg-violeta px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#8A46F5] sm:inline-flex">
-            Diagnóstico grátis
+            Análise grátis
           </a>
           <button type="button" onClick=${() => setAberto((v) => !v)}
                   className="rounded-lg border border-linha p-2 text-txt lg:hidden"
@@ -451,7 +450,7 @@ function Navbar() {
         </ul>
         <a href="#contato" onClick=${() => setAberto(false)}
            className="mt-3 flex justify-center rounded-xl bg-violeta px-5 py-3 font-bold text-white">
-          Diagnóstico grátis
+          Análise grátis
         </a>
       </div>
     </header>`;
@@ -475,45 +474,36 @@ function Marquee() {
 }
 
 /* ═══════════════ Hero ═══════════════ */
-function MockWhatsApp() {
-  const msgs = [
-    { de: 'cliente', txt: 'Olá! Quanto custa um corte e qual horário tem amanhã?', h: '14:22' },
-    { de: 'bot', h: '14:22', linhas: [
-      'Olá! Temos os seguintes serviços:', '',
-      'Corte Masculino — R$45 (45 min)', 'Corte + Barba — R$70 (75 min)', '',
-      'Para amanhã temos: 09:00 · 11:00 · 14:30 · 16:00', '', 'Qual serviço e horário prefere?'] },
-    { de: 'cliente', txt: 'Corte + barba às 14h30!', h: '14:23' },
-    { de: 'bot', h: '14:23', linhas: ['Agendado com sucesso!', 'Amanhã · 14h30', 'Corte + Barba · R$70', '', 'Você recebe um lembrete na véspera. Até lá!'] }
+function MockGoogle() {
+  const itens = [
+    [ICONES.camera,  'Fotos atualizadas', 'Quem procura vê como seu negócio é hoje.'],
+    [ICONES.relogio, 'Horário e telefone certos', 'Ninguém dá viagem perdida.'],
+    [ICONES.estrela, 'Avaliações respondidas', 'O cliente vê que tem gente cuidando.'],
+    [ICONES.site,    'Botão para o seu site', 'Serviços, mapa e WhatsApp num toque.']
   ];
   return html`
     <div data-tilt className="card relative w-full max-w-sm rounded-3xl p-5 shadow-2xl">
-      <div className="mb-4 flex items-center gap-3 border-b border-linha/70 pb-4">
-        <div className="grid h-10 w-10 place-items-center rounded-full bg-violeta/20 text-violeta">
-          <${Ico} d=${ICONES.whats} className="h-5 w-5" />
-        </div>
-        <div className="min-w-0">
-          <p className="truncate font-disp text-sm font-bold">SyncTech Atende</p>
-          <p className="flex items-center gap-1.5 text-xs text-txt3">
-            <span className="pontinho-vivo h-1.5 w-1.5 rounded-full bg-emerald-400"></span>online agora
-          </p>
-        </div>
+      <div className="flex items-center gap-2 rounded-full border border-linha bg-base/60 px-4 py-2.5 text-sm text-txt2">
+        <${Ico} d=${ICONES.mapa} className="h-4 w-4 shrink-0" /> o seu serviço perto de mim
       </div>
-      <div className="flex flex-col gap-2.5">
-        ${msgs.map((m, i) => html`
-          <div key=${i} className=${'msg-anim max-w-[88%] rounded-2xl border px-3.5 py-2.5 text-sm leading-relaxed ' +
-              (m.de === 'bot'
-                ? 'self-end rounded-br-md border-violeta/40 bg-violeta/25 text-txt'
-                : 'self-start rounded-bl-md border-linha bg-surf2 text-txt2')}
-               style=${{ animationDelay: (0.25 + i * 0.32) + 's' }}>
-            ${m.linhas
-              ? m.linhas.map((l, j) => html`<span key=${j} className="block">${l || html`<br/>`}</span>`)
-              : m.txt}
-            <span className="mt-1 block text-[10px] text-txt3">${m.h}</span>
-          </div>`)}
+      <div className="mt-5 border-b border-linha/70 pb-4">
+        <p className="font-disp text-lg font-bold">Seu negócio aqui</p>
+        <p className="mt-1 text-sm text-txt3">Mariana, MG</p>
       </div>
-      <div className="mt-4 flex items-center gap-2 rounded-full border border-linha bg-base/60 px-4 py-2.5 text-xs text-txt3">
-        <${Ico} d=${ICONES.balao} className="h-4 w-4" /> Respondido em segundos, sem ninguém no celular
-      </div>
+      <ul className="mt-4 flex flex-col gap-2.5">
+        ${itens.map(([ico, t, d], i) => html`
+          <li key=${t} className="msg-anim flex items-start gap-3 rounded-2xl border border-linha bg-surf2 px-3.5 py-3"
+              style=${{ animationDelay: (0.25 + i * 0.32) + 's' }}>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violeta/20 text-violeta">
+              <${Ico} d=${ico} className="h-4 w-4" />
+            </span>
+            <span className="text-sm leading-snug">
+              <strong className="block text-txt">${t}</strong>
+              <span className="text-txt2">${d}</span>
+            </span>
+          </li>`)}
+      </ul>
+      <p className="mt-4 text-center text-xs text-txt3">Exemplo ilustrativo de um perfil bem cuidado</p>
     </div>`;
 }
 
@@ -522,35 +512,35 @@ function Hero() {
     <section id="topo" className="relative px-5 pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-44">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
         <${Reveal}>
-          <${Badge} vivo=${true}>Hub de automação para empresas locais — feito no Brasil<//>
+          <${Badge} vivo=${true}>Site e Google para negócios de Mariana, Ouro Preto e região<//>
           <h1 className="mt-6 font-disp text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.1rem]">
-            <span className="linha texto-gradiente">Seu negócio atendendo 24 horas por dia</span><br/>
-            <span className="linha text-txt">no automático.</span>
+            <span className="linha texto-gradiente">Seu negócio,</span><br/>
+            <span className="linha text-txt">fácil de achar.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-txt2">
-            Um atendente de IA que responde seu WhatsApp, um site que te representa e o Google
-            trazendo cliente novo — tudo pra seu negócio crescer enquanto você descansa.
+            Fazemos o site do seu negócio e cuidamos do seu perfil no Google todo mês.
+            Você cuida do cliente. A gente cuida do sistema.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <${BtnPrimario} href="#contato" glow=${true}>
-              Diagnóstico gratuito <${Ico} d=${ICONES.seta} className="h-4 w-4" />
+              Analisar meu Google grátis <${Ico} d=${ICONES.seta} className="h-4 w-4" />
             <//>
-            <${BtnSecundario} href="agendamento/" externo=${true}>
-              <${Ico} d=${ICONES.agenda} className="h-4 w-4" /> Ver demo ao vivo
+            <${BtnSecundario} href="#planos">
+              Ver preços
             <//>
           </div>
-          <p className="mt-5 text-sm text-txt3">Sem cartão de crédito · Resposta em até 2h · Configuração em 7 dias</p>
+          <p className="mt-5 text-sm text-txt3">Sem cartão de crédito · Resposta em até 2h · Site pronto em 5 ou 10 dias</p>
 
           <div className="mt-8 flex items-center gap-3.5 rounded-2xl border border-linha bg-surf/50 p-4">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-violeta/25 font-disp text-sm font-extrabold text-lilas"
                   aria-hidden="true">BM</span>
             <p className="text-sm leading-relaxed text-txt2">
-              <strong className="text-txt">+18% em seguidores e agendamentos</strong> em 23 dias — case real: Barbearia Martins
+              <strong className="text-txt">+18% em seguidores no Instagram</strong> em 23 dias. Cliente real: Barbearia Martins
             </p>
           </div>
         <//>
         <${Reveal} delay=${140} className="flex justify-center lg:justify-end">
-          <${MockWhatsApp} />
+          <${MockGoogle} />
         <//>
       </div>
 
@@ -571,25 +561,24 @@ function Hero() {
 
 /* ═══════════════ Serviços — a oferta de nov/2026 ═══════════════
    Fonte única: docs/estrategia/Tabela-SyncTech-2026-11.md. Mudou lá, muda aqui. */
-const ATENDE_URL = 'https://synctech-sistemas.pages.dev/atende/';
 const MODULOS_URL = 'https://synctech-sistemas.pages.dev';
 
 const SERVICOS = [
-  { ico: ICONES.whats, nome: 'SyncTech Atende — atendente de IA no WhatsApp', tag: 'Produto principal', grande: true,
-    txt: 'Responde seus clientes no WhatsApp a qualquer hora, por texto e por áudio, agenda horário e lembra o cliente na véspera. Quando o caso pede uma pessoa, passa a conversa pra você.',
-    itens: ['Responde em segundos, de madrugada, domingo e feriado', 'Agenda, confirma e lembra na véspera', 'Chama de novo quem pediu preço e não fechou', 'API oficial do WhatsApp: nada de QR code'],
-    href: ATENDE_URL, cta: 'Conhecer o SyncTech Atende' },
-  { ico: ICONES.site, nome: 'Site do seu negócio',
-    txt: 'Essencial: uma página bem feita no celular, com serviços ou cardápio, WhatsApp, mapa e Link na Bio, pronta em 5 dias. Premium: várias páginas, animação e uma função exclusiva do seu ramo, pronto em 10 dias.' },
-  { ico: ICONES.caixa, nome: 'Módulos do seu ramo',
-    txt: 'Sistemas prontos que encaixam no site ou no atendente: fidelidade no celular, cobrança por Pix, orçamento em 2 minutos, vagas de evento, pedido sem iFood e reserva sem Booking.',
-    href: MODULOS_URL, cta: 'Ver as demonstrações' },
+  { ico: ICONES.site, nome: 'Site do seu negócio', tag: 'Produto principal', grande: true,
+    txt: 'O cliente abre no celular, entende o que você faz e chama no WhatsApp. Essencial: uma página, pronta em 5 dias. Premium: várias páginas, animação e uma função exclusiva do seu ramo, pronto em 10 dias.',
+    itens: ['Serviços ou cardápio, fotos e horário', 'WhatsApp e mapa num toque', 'Feito para abrir bem no celular', 'Prévia grátis antes de fechar'],
+    href: '#planos', cta: 'Ver os preços' },
   { ico: ICONES.mapa, nome: 'Google em Dia',
-    txt: 'Seu perfil do Google arrumado e cuidado todo mês: fotos, posts e resposta às avaliações, pra aparecer quando procuram na sua cidade.' },
+    txt: 'Seu perfil do Google arrumado e cuidado todo mês: fotos, posts e resposta às avaliações. A manutenção do seu site já vem inclusa.' },
   { ico: ICONES.alvo, nome: 'Anúncios',
     txt: 'Anúncio no Instagram, no Facebook e no Google levando cliente novo direto pro seu WhatsApp. A verba vai direto pra plataforma.' },
+  { ico: ICONES.caixa, nome: 'Módulos do seu ramo',
+    txt: 'Sistemas que a gente adapta ao seu negócio e encaixa no site: fidelidade no celular, cobrança por Pix, orçamento em 2 minutos, vagas de evento, pedido sem iFood e reserva sem Booking.',
+    href: MODULOS_URL, cta: 'Ver as demonstrações' },
   { ico: ICONES.celular, nome: 'Aplicativo próprio', tag: 'Sob orçamento',
-    txt: 'Seu negócio vira aplicativo na tela do cliente, sem loja de aplicativo: pedido, carrinho e Pix num toque.' }
+    txt: 'Seu negócio vira aplicativo na tela do cliente, sem loja de aplicativo: pedido, carrinho e Pix num toque.' },
+  { ico: ICONES.whats, nome: 'Atendente no WhatsApp', tag: 'Em breve',
+    txt: 'Um atendente de IA para responder e agendar pelo seu WhatsApp. Estamos preparando e ainda não está à venda.' }
 ];
 
 function Servicos() {
@@ -597,9 +586,9 @@ function Servicos() {
     <section id="servicos" className="relative px-5 py-24 lg:py-32">
       <div className="mx-auto max-w-6xl">
         <${Reveal}>
-          <${TituloSecao} tag="O hub completo"
-            titulo=${html`Atender, ser achado e <span className="texto-gradiente">vender mais</span>`}
-            sub="Um atendente de IA no seu WhatsApp, um site que te representa e o Google trazendo cliente novo — sem você precisar de equipe técnica." />
+          <${TituloSecao} tag="Serviços"
+            titulo=${html`Ser achado e <span className="texto-gradiente">ser escolhido</span>`}
+            sub="Um site que mostra o seu trabalho e um perfil no Google sempre em dia, sem você precisar entender de tecnologia." />
         <//>
         <div className="grid gap-4 md:grid-cols-3">
           ${SERVICOS.map((s, i) => html`
@@ -627,7 +616,7 @@ function Servicos() {
                       </li>`)}
                   </ul>`}
                 ${s.href && html`
-                  <a href=${s.href} target="_blank" rel="noopener"
+                  <a href=${s.href} target=${s.href[0] === '#' ? undefined : '_blank'} rel="noopener"
                      className=${'mt-6 inline-flex items-center gap-2 font-semibold text-lilas underline decoration-violeta/60 underline-offset-4 transition hover:text-violeta ' +
                        (s.grande ? 'text-base' : 'text-sm')}>
                     ${s.cta} <${Ico} d=${ICONES.seta} className="h-4 w-4" />
@@ -639,10 +628,7 @@ function Servicos() {
     </section>`;
 }
 
-/* ═══════════════ Calculadora de ROI ═══════════════ */
-const CUSTO_MES = 497;        // SyncTech Atende Essencial, o de entrada. Tem de acompanhar ATENDE[0].mensal.
-const CUSTO_IMPLANTACAO = 997; // implantação do Atende Essencial, paga uma vez. Acompanha ATENDE[0].implantacao.
-
+/* ═══════════════ Peças da calculadora ═══════════════ */
 function Slider({ rotulo, valor, min, max, passo, onChange, formata, dica }) {
   const pct = ((valor - min) / (max - min)) * 100;
   const id = 'sl-' + rotulo.replace(/\W+/g, '-').toLowerCase();
@@ -669,93 +655,6 @@ function CartaoResultado({ rotulo, valor, sufixo, destaque, ativo, formata }) {
         ${formata(v)}${sufixo && html`<span className="ml-1 text-lg font-bold text-txt3">${sufixo}</span>`}
       </p>
     </div>`;
-}
-
-function Calculadora() {
-  const [clientes, setClientes] = useState(250);
-  const [ticket, setTicket] = useState(70);
-  const [retorno, setRetorno] = useState(40);
-  const [horas, setHoras] = useState(2);
-  const [ativo, setAtivo] = useState(semMovimento);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (semMovimento) return;
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setAtivo(true); obs.disconnect(); }
-    }, { threshold: 0.25 });
-    obs.observe(el);
-    const rede = setTimeout(() => setAtivo(true), 2500);
-    return () => { obs.disconnect(); clearTimeout(rede); };
-  }, []);
-
-  const r = useMemo(() => {
-    /* Ganho extra = recuperação de quem ficava sem resposta (15%)
-       + reativação de quem não voltava (8% dos que não retornam).
-       Horas economizadas ficam de fora do dinheiro de propósito: somar
-       hora como se fosse receita infla o número sem lastro. */
-    const porResposta = clientes * 0.15 * ticket;
-    const porReativacao = clientes * ((100 - retorno) / 100) * 0.08 * ticket;
-    const ganhoMes = porResposta + porReativacao;
-    const horasAno = horas * 22 * 12;
-    const sobraAno = (ganhoMes - CUSTO_MES) * 12 - CUSTO_IMPLANTACAO;
-    const roi = ((ganhoMes - CUSTO_MES) / CUSTO_MES) * 100;
-    return { ganhoMes, horasAno, sobraAno, roi };
-  }, [clientes, ticket, retorno, horas]);
-
-  return html`
-    <section id="calculadora" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-6xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Calculadora de ROI"
-            titulo=${html`Quanto você ganha <span className="texto-gradiente">com a automação</span>`}
-            sub="Arraste os números do seu negócio e veja a estimativa na hora." />
-        <//>
-        <${Reveal} delay=${90}>
-          <div ref=${ref} className="card overflow-hidden rounded-3xl p-7 sm:p-10">
-            <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-              <div className="grid content-start gap-8">
-                <${Slider} rotulo="Clientes atendidos por mês" valor=${clientes} min=${20} max=${300} passo=${5}
-                           onChange=${setClientes} formata=${num} />
-                <${Slider} rotulo="Ticket médio" valor=${ticket} min=${20} max=${500} passo=${10}
-                           onChange=${setTicket} formata=${brl} />
-                <${Slider} rotulo="Taxa de retorno atual" valor=${retorno} min=${10} max=${80} passo=${5}
-                           onChange=${setRetorno} formata=${(v) => v + '%'}
-                           dica="Quanto menor, mais gente tem pra reativar." />
-                <${Slider} rotulo="Horas por dia respondendo" valor=${horas} min=${0.5} max=${8} passo=${0.5}
-                           onChange=${setHoras} formata=${(v) => String(v).replace('.', ',') + 'h'} />
-              </div>
-
-              <div className="grid content-start gap-4 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <${CartaoResultado} rotulo="Ganho extra estimado por mês" valor=${r.ganhoMes}
-                                      destaque=${true} ativo=${ativo} formata=${brl} />
-                </div>
-                <${CartaoResultado} rotulo="Retorno sobre o investimento" valor=${r.roi} sufixo="%"
-                                    ativo=${ativo} formata=${num} />
-                <${CartaoResultado} rotulo="Horas devolvidas por ano" valor=${r.horasAno} sufixo="h"
-                                    ativo=${ativo} formata=${num} />
-                <div className="sm:col-span-2">
-                  <${CartaoResultado} rotulo=${'Sobra no 1º ano, já pagando o Atende Essencial (' + brl(CUSTO_MES) + '/mês + ' + brl(CUSTO_IMPLANTACAO) + ' de implantação)'}
-                                      valor=${r.sobraAno} ativo=${ativo} formata=${brl} />
-                </div>
-                <p className="text-xs leading-relaxed text-txt3 sm:col-span-2">
-                  Estimativa calculada a partir dos números que você informou — não é promessa de
-                  resultado. O que a SyncTech garante é a operação rodando, não o faturamento do seu negócio.
-                </p>
-                <div className="sm:col-span-2">
-                  <${BtnPrimario} href="#contato" className="w-full">
-                    Quero validar esses números <${Ico} d=${ICONES.seta} className="h-4 w-4" />
-                  <//>
-                </div>
-              </div>
-            </div>
-          </div>
-        <//>
-      </div>
-    </section>`;
 }
 
 /* ═══════════════ Calculadora "quanto o iFood te custa" ═══════════════
@@ -903,17 +802,10 @@ function CalculadoraIfood() {
 
 /* ═══════════════ Processo ═══════════════ */
 const PASSOS = [
-  { t: 'Diagnóstico gratuito', d: 'Conversamos sobre o seu negócio, mapeamos os processos e identificamos onde a automação gera mais resultado.' },
-  { t: 'Configuramos tudo', d: 'Montamos o atendente, ensinamos as respostas do seu negócio, personalizamos com a identidade da sua marca e testamos antes de lançar.' },
-  { t: 'Lançamento assistido', d: 'Ativamos o sistema e acompanhamos os primeiros 30 dias. Suporte via WhatsApp para qualquer ajuste.' },
-  { t: 'Resultados em 15 dias', d: 'Mais agendamentos, mais leads e mais vendas nas primeiras semanas. Medimos tudo e otimizamos continuamente.' }
-];
-
-const LINHA_TEMPO = [
-  ['Dia 1',    'Diagnóstico',  'Reunião de 30 min para mapear seu negócio'],
-  ['Dia 2–4',  'Configuração', 'Montamos o atendente, a agenda e as respostas'],
-  ['Dia 5–6',  'Testes',       'Simulamos clientes reais e ajustamos fluxos'],
-  ['Dia 7',    'Lançamento',   'Sistema ativo 24h com suporte na largada']
+  { t: 'Análise gratuita', d: 'Olhamos como o seu negócio aparece no Google hoje e mostramos o que falta.' },
+  { t: 'Prévia do site', d: 'Montamos uma prévia de graça, com a cara do seu negócio. Você só fecha se gostar.' },
+  { t: 'Site no ar', d: 'Essencial em 5 dias, Premium em 10. Metade ao aceitar, metade quando fica pronto.' },
+  { t: 'Google em Dia', d: 'Todo mês cuidamos das fotos, dos posts e das avaliações, e da manutenção do seu site.' }
 ];
 
 function Processo() {
@@ -922,7 +814,7 @@ function Processo() {
       <div className="mx-auto max-w-6xl">
         <${Reveal}>
           <${TituloSecao} tag="Processo"
-            titulo=${html`Do diagnóstico ao ar em <span className="texto-gradiente">menos de 7 dias</span>`}
+            titulo=${html`Do primeiro contato <span className="texto-gradiente">ao site no ar</span>`}
             sub="Cuidamos de tudo. Você não precisa de conhecimento técnico." />
         <//>
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -936,105 +828,6 @@ function Processo() {
             <//>`)}
         </ol>
 
-        <${Reveal} delay=${380}>
-          <ol className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            ${LINHA_TEMPO.map(([dia, titulo, desc]) => html`
-              <li key=${dia} className="rounded-2xl border border-linha bg-surf/40 p-5">
-                <span className="inline-flex rounded-full bg-violeta/20 px-3 py-1 font-disp text-xs font-extrabold text-lilas">${dia}</span>
-                <p className="mt-3 font-disp text-sm font-bold">${titulo}</p>
-                <p className="mt-1.5 text-xs leading-relaxed text-txt3">${desc}</p>
-              </li>`)}
-          </ol>
-        <//>
-      </div>
-    </section>`;
-}
-
-/* ═══════════════ Comparativo ═══════════════ */
-const COLUNAS = [
-  ['SyncTech', 'a partir de R$497/mês · implantação feita por nós'],
-  ['Trinks / Booksy', 'R$150/mês · ferramenta, você opera'],
-  ['WhatsApp manual', 'R$0/mês · o custo é o seu tempo']
-];
-
-/* v = tem, x = não tem, ~ = limitado */
-const COMPARA = [
-  ['Agendamento online 24/7',        ['v','Incluso'], ['v','Incluso'],         ['x','Não tem']],
-  ['Lembretes automáticos',          ['v','Incluso'], ['v','Incluso'],         ['x','Manual e esquece']],
-  ['Atendente de IA no WhatsApp 24h', ['v','Incluso'], ['x','Não tem'],         ['x','Você responde tudo']],
-  ['Pede avaliação Google sozinho',  ['v','No Profissional'], ['x','Não tem'],  ['x','Não tem']],
-  ['Setup feito por especialista',   ['v','Incluso'], ['x','Autoatendimento'], ['x','Você mesmo']],
-  ['Suporte em português',           ['v','Incluso'], ['~','Limitado'],        ['x','Não tem']]
-];
-
-const DIFERENCIAIS = [
-  ['Atendente de IA no WhatsApp — único no mercado local', 'Trinks e Booksy não têm atendente de IA no WhatsApp. A SyncTech responde o cliente às 2h da manhã, por texto ou áudio, tira a dúvida e agenda — sem você tocar no celular.'],
-  ['Avaliação no Google — automática', 'Depois de cada atendimento, o atendente pede avaliação ao cliente (no Atende Profissional e no Completo). Nenhum concorrente brasileiro faz isso de forma integrada.'],
-  ['Setup em 7 dias — feito pra você', 'Trinks e Booksy são autoatendimento: você aprende, configura e resolve bug. Na SyncTech, a nossa equipe cuida de tudo.']
-];
-
-function Celula([tipo, texto]) {
-  const estilo = {
-    v: ['bg-violeta/25 text-violeta', ICONES.check, 'font-semibold text-txt'],
-    x: ['bg-red-500/15 text-red-400', ICONES.x, 'text-txt3'],
-    '~': ['bg-amber-500/15 text-amber-400', ICONES.relogio, 'text-txt2']
-  }[tipo];
-  return html`
-    <span className=${'flex items-center gap-2.5 text-sm ' + estilo[2]}>
-      <span className=${'grid h-5 w-5 shrink-0 place-items-center rounded-full ' + estilo[0]}>
-        <${Ico} d=${estilo[1]} className="h-3 w-3" />
-      </span>${texto}
-    </span>`;
-}
-
-function Comparativo() {
-  return html`
-    <section id="comparativo" className="relative px-5 py-24 lg:py-32">
-      <div className="mx-auto max-w-5xl">
-        <${Reveal}>
-          <${TituloSecao} tag="Por que a SyncTech"
-            titulo=${html`O que os outros <span className="text-red-400">não têm</span> — e a <span className="texto-gradiente">SyncTech tem</span>`}
-            sub="Trinks e Booksy fazem agendamento. A SyncTech faz agendamento + atendente de IA no WhatsApp + avaliação no Google, tudo automático." />
-        <//>
-        <${Reveal} delay=${90}>
-          <div className="card scrollbar-fina overflow-x-auto rounded-3xl">
-            <table className="w-full min-w-[680px] border-collapse text-left">
-              <caption className="sr-only">Comparação entre SyncTech, Trinks/Booksy e atendimento manual pelo WhatsApp</caption>
-              <thead>
-                <tr className="border-b border-linha">
-                  <th scope="col" className="p-5 text-sm font-semibold text-txt3">Funcionalidade</th>
-                  ${COLUNAS.map(([nome, preco], i) => html`
-                    <th key=${nome} scope="col" className="p-5">
-                      <span className=${'block font-disp text-base font-bold ' + (i === 0 ? 'text-lilas' : 'text-txt2')}>${nome}</span>
-                      <span className="text-xs font-normal text-txt3">${preco}</span>
-                    </th>`)}
-                </tr>
-              </thead>
-              <tbody>
-                ${COMPARA.map((linha, i) => html`
-                  <tr key=${linha[0]} className=${i < COMPARA.length - 1 ? 'border-b border-linha/50' : ''}>
-                    <th scope="row" className="p-5 text-sm font-semibold text-txt">${linha[0]}</th>
-                    <td className="p-5">${Celula(linha[1])}</td>
-                    <td className="p-5">${Celula(linha[2])}</td>
-                    <td className="p-5">${Celula(linha[3])}</td>
-                  </tr>`)}
-              </tbody>
-            </table>
-          </div>
-        <//>
-
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          ${DIFERENCIAIS.map(([t, d], i) => html`
-            <${Reveal} key=${t} delay=${i * 80}>
-              <div className="card h-full rounded-2xl p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-violeta/15 text-violeta">
-                  <${Ico} d=${ICONES.raio} className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-disp text-base font-bold">${t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-txt2">${d}</p>
-              </div>
-            <//>`)}
-        </div>
       </div>
     </section>`;
 }
@@ -1054,7 +847,7 @@ function Segmentos() {
         <${Reveal}>
           <${TituloSecao} tag="Para quem é"
             titulo=${html`Para qualquer negócio <span className="texto-gradiente">da sua cidade</span>`}
-            sub="Se o seu cliente marca horário ou pede pelo celular, encaixa." />
+            sub="Se o seu cliente procura pelo celular, serve para você." />
         <//>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           ${SEGMENTOS.map(([nome, ico], i) => html`
@@ -1074,7 +867,7 @@ function Segmentos() {
                target="_blank" rel="noopener"
                className="ml-1 font-semibold text-lilas underline decoration-violeta/60 underline-offset-4 hover:text-violeta">
               Pergunta no WhatsApp
-            </a> — o sistema é personalizado na configuração.
+            </a>.
           </p>
         <//>
       </div>
@@ -1084,40 +877,33 @@ function Segmentos() {
 /* ═══════════════ Preços ═══════════════
    Tabela de nov/2026 (docs/estrategia/Tabela-SyncTech-2026-11.md), a mesma
    do Hub, do agente de WhatsApp e das propostas. Mudou lá, muda aqui. */
-const ATENDE = [
-  { chave: 'essencial', nome: 'Essencial', mensal: 497, implantacao: 997, conversas: 300, dest: false,
-    desc: 'Pra parar de perder quem manda mensagem fora do horário.',
-    inclui: ['Atende 24h por texto e áudio', 'Agenda, confirma e lembra o cliente na véspera',
-             'Passa a conversa pra você quando precisa'] },
-  { chave: 'profissional', nome: 'Profissional', mensal: 997, implantacao: 1497, conversas: 800, dest: true,
-    desc: 'Pra fazer quem pediu preço voltar e fechar.',
-    inclui: ['Tudo do Essencial', 'Recupera orçamento: chama de novo em 2, 7 e 20 dias',
-             'Pede avaliação no Google depois do atendimento', 'Relatório do mês'] },
-  { chave: 'completo', nome: 'Completo', mensal: 1497, implantacao: 1997, conversas: 2000, dest: false,
-    desc: 'Pra trazer de volta quem sumiu e atender turista.',
-    inclui: ['Tudo do Profissional', 'Campanha mensal para cliente sumido',
-             'Atende em português, inglês e espanhol', 'Google em Dia incluso'] }
+const PRINCIPAIS = [
+  { nome: 'Site Essencial', preco: 'R$ 1.000', sufixo: 'no Pix, uma vez', extra: 'ou R$ 1.100 no cartão em até 12x', dest: false,
+    desc: 'Para quem ainda não tem site e quer começar bem.',
+    inclui: ['Uma página bem feita no celular', 'Serviços ou cardápio, fotos e horário', 'WhatsApp, mapa e Link na Bio', 'Pronto em 5 dias'] },
+  { nome: 'Site Premium', preco: 'R$ 2.000', sufixo: 'no Pix, uma vez', extra: 'ou R$ 2.200 no cartão em até 12x', dest: false,
+    desc: 'Para quem quer se destacar na cidade.',
+    inclui: ['Várias páginas, com animação', 'Uma função exclusiva do seu ramo', 'Preparado para o Google da cidade', 'Pronto em 10 dias'] },
+  { nome: 'Google em Dia', preco: 'R$ 297', sufixo: '/mês', extra: 'manutenção do seu site já inclusa', dest: true,
+    desc: 'Para o seu perfil não ficar parado depois de pronto.',
+    inclui: ['Perfil do Google arrumado', 'Fotos e posts todo mês', 'Resposta às avaliações', 'Manutenção do site, que custaria R$ 120/mês'] }
 ];
 
 /* [nome, preço, complemento do preço, o que vem, link opcional] */
 const OUTROS = [
-  ['Site Essencial', 'R$ 1.000', 'no Pix, uma vez (R$ 1.100 no cartão em até 12x)',
-   'Uma página bem feita no celular: serviços ou cardápio, fotos, WhatsApp, mapa, horário e Link na Bio. Pronto em 5 dias.'],
-  ['Site Premium', 'R$ 2.000', 'no Pix, uma vez (R$ 2.200 no cartão em até 12x)',
-   'Várias páginas, animação, uma função exclusiva do seu ramo e pronto pro Google da cidade. Pronto em 10 dias.'],
-  ['Módulos do ramo', 'a partir de R$ 600', 'uma vez, mais a partir de R$ 97/mês',
-   'Fidelidade, cobrança por Pix, orçamento, vagas de evento, pedido sem iFood e reserva sem Booking.', MODULOS_URL],
-  ['Google em Dia', 'R$ 297', 'por mês',
-   'Perfil do Google cuidado todo mês: fotos, posts, resposta às avaliações. Já vem no Atende Completo.'],
   ['Anúncios', 'R$ 997', 'por mês, mais a verba',
    'Anúncio no Instagram, Facebook e Google levando cliente pro seu WhatsApp. Verba sugerida a partir de R$ 20/dia, paga direto à plataforma.'],
+  ['Módulos do ramo', 'a partir de R$ 600', 'uma vez, mais a partir de R$ 97/mês',
+   'Fidelidade, cobrança por Pix, orçamento, vagas de evento, pedido sem iFood e reserva sem Booking.', MODULOS_URL],
   ['Aplicativo próprio', 'sob orçamento', 'a partir de R$ 850 para construir + R$ 400/mês',
-   'Seu negócio na tela do celular do cliente, com pedido, carrinho e Pix.']
+   'Seu negócio na tela do celular do cliente, com pedido, carrinho e Pix.'],
+  ['Atendente no WhatsApp', 'Em breve', 'ainda não está à venda',
+   'Atendente de IA que responde e agenda pelo WhatsApp. Estamos preparando.']
 ];
 
 const REGRAS = [
-  ['Cliente do Atende não paga a manutenção do site', 'O site tem manutenção de R$ 120/mês (os 3 primeiros meses inclusos). Com o Atende, ela sai de graça.'],
-  ['Site e Atende juntos: R$ 300 de desconto', 'Fechou os dois de uma vez, a implantação do Atende fica R$ 300 mais barata.']
+  ['Com o Google em Dia, você não paga a manutenção do site', 'A manutenção custa R$ 120/mês, com os 3 primeiros meses inclusos. Enquanto você tiver o Google em Dia, ela já vem nos R$ 297.'],
+  ['Você vê o site antes de fechar', 'A prévia é feita de graça. Gostou, paga metade ao aceitar e metade quando fica pronto.']
 ];
 
 function Planos() {
@@ -1126,29 +912,27 @@ function Planos() {
       <div className="mx-auto max-w-6xl">
         <${Reveal}>
           <${TituloSecao} tag="Preços"
-            titulo=${html`Um atendente que não dorme, <span className="texto-gradiente">a partir de R$ 497/mês</span>`}
-            sub="Custa bem menos que uma recepcionista e trabalha de madrugada, domingo e feriado. Sem fidelidade: cancela avisando com 30 dias." />
+            titulo=${html`Seu site e seu Google, <span className="texto-gradiente">com preço claro</span>`}
+            sub="O site você paga uma vez. O Google em Dia é mensal e sem fidelidade: cancela avisando com 30 dias." />
         <//>
 
         <div className="grid items-start gap-5 lg:grid-cols-3">
-          ${ATENDE.map((p, i) => html`
-            <${Reveal} key=${p.chave} delay=${i * 90}>
+          ${PRINCIPAIS.map((p, i) => html`
+            <${Reveal} key=${p.nome} delay=${i * 90}>
               <article className=${'card relative h-full rounded-3xl p-8 ' +
                   (p.dest ? 'border-violeta shadow-[0_0_54px_-16px_rgba(155,92,255,.85)] lg:-translate-y-3' : '')}>
                 ${p.dest && html`
                   <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-violeta px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white">
-                    O mais escolhido
+                    Melhor junto com o site
                   </span>`}
-                <p className="text-xs font-extrabold uppercase tracking-wider text-lilas">SyncTech Atende</p>
-                <h3 className="mt-1 font-disp text-xl font-bold">${p.nome}</h3>
+                <h3 className="font-disp text-xl font-bold">${p.nome}</h3>
                 <p className="mt-2 min-h-[42px] text-sm text-txt2">${p.desc}</p>
 
                 <p className="mt-6 flex flex-wrap items-end gap-x-2 gap-y-1">
-                  <span className="font-disp text-5xl font-extrabold text-txt">${brl(p.mensal)}</span>
-                  <span className="mb-1.5 text-sm font-semibold text-txt3">/mês</span>
+                  <span className="font-disp text-5xl font-extrabold text-txt">${p.preco}</span>
+                  <span className="mb-1.5 text-sm font-semibold text-txt3">${p.sufixo}</span>
                 </p>
-                <p className="mt-2 text-sm text-txt2">+ ${brl(p.implantacao)} de implantação, uma vez</p>
-                <p className="mt-1 text-xs text-txt3">Até ${num(p.conversas)} conversas por mês</p>
+                <p className="mt-2 text-sm text-txt2">${p.extra}</p>
 
                 <div className="my-7 h-px bg-linha"></div>
 
@@ -1161,30 +945,23 @@ function Planos() {
                     </li>`)}
                 </ul>
 
-                <a href=${ATENDE_URL} target="_blank" rel="noopener"
+                <a href=${wa('Olá! Vim pelo site da SyncTech e quero saber mais sobre o ' + p.nome + '.')} target="_blank" rel="noopener"
                    className=${'mt-8 flex justify-center rounded-xl px-5 py-3.5 font-bold transition hover:-translate-y-0.5 ' +
                      (p.dest ? 'bg-violeta text-white hover:bg-[#8A46F5]' : 'border border-linha bg-surf2 text-txt hover:border-violeta')}>
-                  Ver o Atende ${p.nome}
+                  Quero o ${p.nome}
                 </a>
               </article>
             <//>`)}
         </div>
 
-        <${Reveal} delay=${270}>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-txt3">
-            Nos três: pronto em 7 dias, só pela API oficial do WhatsApp, conversa além da franquia a R$ 0,60
-            e sem fidelidade (cancela avisando com 30 dias).
-          </p>
-        <//>
-
         <${Reveal} delay=${330}>
           <div className="mx-auto mt-16 max-w-5xl">
             <div className="text-center">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-lilas">Junto com o Atende, ou sozinho</p>
-              <h3 className="mt-2 font-disp text-2xl font-bold sm:text-3xl">Site, módulos, Google e anúncios</h3>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-lilas">Para ir além</p>
+              <h3 className="mt-2 font-disp text-2xl font-bold sm:text-3xl">Anúncios, módulos e aplicativo</h3>
             </div>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               ${OUTROS.map(([nome, preco, comp, txt, link]) => html`
                 <div key=${nome} className="card flex flex-col rounded-2xl p-5">
                   <p className="font-semibold">${nome}</p>
@@ -1212,8 +989,7 @@ function Planos() {
             </div>
 
             <p className="mt-5 text-center text-xs leading-relaxed text-txt3">
-              Site: metade ao aceitar, metade quando fica pronto. A prévia do site é feita de graça antes de fechar.
-              Nenhum serviço promete faturamento: o que garantimos é a operação rodando todo dia — o resultado depende do seu negócio.
+              Nenhum serviço promete faturamento nem posição no Google: o que garantimos é o trabalho feito. O resultado depende do seu negócio.
             </p>
           </div>
         <//>
@@ -1223,7 +999,7 @@ function Planos() {
             Dúvida sobre o que faz sentido pro seu negócio?
             <a href="#contato" className="ml-1 font-semibold text-lilas underline decoration-violeta/60 underline-offset-4 hover:text-violeta">
               Fale com a gente
-            </a> — fazemos um diagnóstico gratuito.
+            </a>. A análise do seu Google é gratuita.
           </p>
         <//>
       </div>
@@ -1238,8 +1014,8 @@ function CasoReal() {
       <div className="mx-auto max-w-3xl">
         <${Reveal}>
           <${TituloSecao} tag="Resultado real"
-            titulo=${html`Um cliente real, <span className="texto-gradiente">já no automático</span>`}
-            sub="A SyncTech é nova. Em vez de inventar uma dúzia de cases, aqui está o único cliente que já rodamos — com os números de verdade." />
+            titulo=${html`Um cliente real, <span className="texto-gradiente">com número de verdade</span>`}
+            sub="Em vez de inventar uma dúzia de histórias, mostramos uma que dá para conferir." />
         <//>
         <${Reveal} delay=${90}>
           <figure className="card rounded-3xl p-8 sm:p-11">
@@ -1265,12 +1041,13 @@ function CasoReal() {
 
 /* ═══════════════ FAQ ═══════════════ */
 const PERGUNTAS = [
-  ['Preciso ter conhecimento técnico para usar?', 'Não. Cuidamos de toda a configuração, do A ao Z. Você só precisa nos passar as informações do seu negócio (serviços, horários, preços). Em 7 dias está tudo funcionando sem você precisar saber nada de tecnologia.'],
-  ['Como funciona o atendente de IA no WhatsApp? Vou perder meu número?', 'É o SyncTech Atende. Ele usa a API oficial do WhatsApp, o caminho autorizado pela Meta (dona do WhatsApp). Nada de QR code ou aplicativo paralelo, que é o que faz número ser bloqueado. Na maioria dos casos dá pra manter o número que seus clientes já conhecem. Fica pronto em 7 dias e não tem fidelidade: pra cancelar, é só avisar com 30 dias.'],
-  ['Quanto tempo leva para ter resultado?', 'O atendente e a agenda começam a funcionar assim que ativados, na primeira semana. No nosso caso real (Barbearia Martins), o crescimento em seguidores e agendamentos apareceu em 23 dias.'],
-  ['Posso cancelar quando quiser?', 'Sim. Não tem fidelidade nem multa: é só avisar com 30 dias de antecedência. A implantação do atendente e o site são pagos uma vez só, no começo; depois fica só a mensalidade.'],
-  ['O sistema funciona para qualquer tipo de negócio?', 'Sim. O sistema foi desenhado pra negócios locais que atendem por WhatsApp e agenda — barbearia, clínica, salão, padaria, pet shop, academia, entre outros. É personalizado pro seu negócio específico durante a configuração.'],
-  ['O que acontece se o atendente errar ou não souber responder?', 'O atendente percebe quando não consegue resolver e passa a conversa pra você com um aviso. O cliente nunca fica sem resposta. E a gente vai ajustando as respostas do seu negócio pra isso acontecer cada vez menos.']
+  ['Preciso entender de tecnologia?', 'Não. Você só passa as informações do seu negócio (serviços, horários, fotos e preços) e a gente cuida do resto.'],
+  ['Quanto tempo leva para o site ficar pronto?', 'O Essencial fica pronto em 5 dias e o Premium em 10. Antes disso você vê uma prévia de graça e só fecha se gostar.'],
+  ['O que vem no Google em Dia?', 'Arrumamos seu perfil e, todo mês, cuidamos das fotos, dos posts e das respostas às avaliações. Custa R$ 297 por mês e já inclui a manutenção do seu site.'],
+  ['Vocês garantem o primeiro lugar no Google?', 'Não, e ninguém pode garantir: quem decide a ordem é o Google. O que fazemos é deixar seu perfil e seu site completos, corretos e atualizados.'],
+  ['O que é a manutenção do site?', 'É a hospedagem, a renovação do domínio e as trocas de texto, foto e preço. Custa R$ 120 por mês, com os 3 primeiros meses inclusos. Com o Google em Dia, você não paga por ela.'],
+  ['Posso cancelar quando quiser?', 'Sim. O Google em Dia não tem fidelidade nem multa: é só avisar com 30 dias de antecedência. O site é pago uma vez só. Se cancelar o Google em Dia, a manutenção do site volta a ser cobrada à parte.'],
+  ['Vocês têm atendente automático no WhatsApp?', 'Ainda não está à venda. Estamos preparando. Se tiver interesse, avise no WhatsApp e a gente chama quando estiver pronto.']
 ];
 
 function FAQ() {
@@ -1357,7 +1134,7 @@ function Contato() {
     const msg = 'Olá! Vim pelo site da SyncTech.\n\n' +
                 'Nome: ' + nome.trim() + '\n' +
                 'WhatsApp: ' + mascarar(tel) + '\n\n' +
-                'Quero um diagnóstico gratuito para automatizar meu negócio!';
+                'Quero uma análise gratuita do meu Google!';
     const url = wa(msg);
     setEnviado(true);
     /* Se o navegador bloquear o popup, não deixa o usuário na mão. */
@@ -1385,17 +1162,17 @@ function Contato() {
       <div className="mx-auto max-w-5xl">
         <${Reveal}>
           <${TituloSecao} tag="Pronto para começar?"
-            titulo=${html`Automatize seu negócio <span className="texto-gradiente">ainda essa semana</span>`}
-            sub="Diagnóstico 100% gratuito e sem compromisso. Resposta em até 2 horas." />
+            titulo=${html`Peça uma análise gratuita <span className="texto-gradiente">do seu Google</span>`}
+            sub="Sem compromisso. Resposta em até 2 horas." />
         <//>
         <${Reveal} delay=${90}>
           <div className="card grid gap-10 rounded-3xl p-8 sm:p-11 lg:grid-cols-2 lg:gap-14">
             <div>
               <h3 className="font-disp text-2xl font-bold">O que acontece depois que você envia</h3>
               <ol className="mt-7 grid gap-5">
-                ${['Abre o WhatsApp com a mensagem já escrita — é só apertar enviar.',
-                   'A gente responde em até 2 horas e marca o diagnóstico de 30 minutos.',
-                   'Você recebe o que dá pra automatizar no seu caso, com preço fechado.'].map((t, i) => html`
+                ${['Abre o WhatsApp com a mensagem já escrita. É só apertar enviar.',
+                   'A gente responde em até 2 horas e olha como o seu negócio aparece no Google.',
+                   'Você recebe o que falta no seu caso, com preço fechado.'].map((t, i) => html`
                   <li key=${i} className="flex items-start gap-3.5">
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-violeta/20 font-disp text-sm font-extrabold text-lilas">${i + 1}</span>
                     <span className="text-sm leading-relaxed text-txt2">${t}</span>
@@ -1421,7 +1198,7 @@ function Contato() {
               ${campo('tel', 'Seu WhatsApp', mascarar(tel), setTel, 'tel', '(31) 98655-1626', 'tel', erros.tel)}
               <button type="submit"
                       className="glow-cta mt-1 flex items-center justify-center gap-2 rounded-xl bg-violeta px-6 py-4 font-bold text-white transition hover:bg-[#8A46F5]">
-                Quero diagnóstico gratuito <${Ico} d=${ICONES.seta} className="h-4 w-4" />
+                Quero minha análise gratuita <${Ico} d=${ICONES.seta} className="h-4 w-4" />
               </button>
               <p role="status" aria-live="polite" className="min-h-[20px] text-sm text-txt3">
                 ${enviado
@@ -1438,8 +1215,8 @@ function Contato() {
 /* ═══════════════ Rodapé ═══════════════ */
 const RODAPE = [
   ['Serviços', [
-    ['SyncTech Atende', '#servicos'], ['Site', '#servicos'], ['Módulos do ramo', '#servicos'],
-    ['Google em Dia', '#servicos'], ['Anúncios', '#servicos']]],
+    ['Site', '#servicos'], ['Google em Dia', '#servicos'], ['Anúncios', '#servicos'],
+    ['Módulos do ramo', '#servicos']]],
   ['Empresa', [
     ['Preços', '#planos'], ['Resultado real', '#depoimentos'], ['FAQ', '#faq'], ['Contato', '#contato']]]
 ];
@@ -1453,7 +1230,7 @@ function Rodape() {
             Sync<${Ico} d=${ICONES.raio} className="h-4 w-4 fill-violeta text-violeta" />Tech
           </p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-txt2">
-            Hub de automação para empresas locais. Vendendo mais, atendendo melhor.
+            Você cuida do cliente. A gente cuida do sistema.
           </p>
         </div>
         ${RODAPE.map(([titulo, itens]) => html`
@@ -1512,10 +1289,8 @@ function App() {
         <${Hero} />
         <${Marquee} />
         <${Servicos} />
-        <${Calculadora} />
         <${CalculadoraIfood} />
         <${Processo} />
-        <${Comparativo} />
         <${Segmentos} />
         <${Planos} />
         <${CasoReal} />
